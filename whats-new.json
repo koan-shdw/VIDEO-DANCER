@@ -2,6 +2,17 @@
  "app": "Video Dancer",
  "versions": [
   {
+   "v": "0.38.1",
+   "date": "2026-11-09",
+   "lines": [
+    "Gemini Omni Flash 1.2 takes the place of Omni 1.0 and 1.1, on your Google key: text to video, references, and a start frame with an optional end frame. 3 to 15 seconds, 360p to 4K.",
+    "References on Omni 1.2: up to six pictures and three 3 second videos, named Image 1 and Video 1 in the prompt. A clip over 10 seconds takes one video ref and no end frame.",
+    "The Video Editor starts on Omni 1.2: edit takes up to 15 seconds. Extend has a length dropdown, auto or 3 to 10 seconds added, up to 30 seconds in all.",
+    "Beats, takes and Video Editor drafts made on Omni 1.0 or 1.1 open on 1.2.",
+    "Morphic and PromptWise join the Bridge: a login row each in the Bridge panel, Settings → Connections and the setup wizard. Sign in only for now: their models are not in the app yet."
+   ]
+  },
+  {
    "v": "0.37.1",
    "date": "2026-11-07",
    "lines": [

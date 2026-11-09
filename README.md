@@ -29,7 +29,7 @@ Let's start by tackling the biggest headache: managing references. In tools like
 
 Local-first. Your files, your disk. And every way to render, side by side in one dropdown:
 
-- **Seedance 2 and 2.5** through fal, ByteDance's own ModelArk, Astria, or your **Bridge logins** (Higgsfield, Runway, Magnific, Pika: sign into the account, renders spend its subscription credits, no API key). Plus **Gemini Omni Flash 1.1** on fal or straight from Google.
+- **Seedance 2 and 2.5** through fal, ByteDance's own ModelArk, Astria, or your **Bridge logins** (Higgsfield, Runway, Magnific, Pika: sign into the account, renders spend its subscription credits, no API key). Plus **Gemini Omni Flash 1.2** straight from Google on your own key.
 - **LTX 2.5 locally**, free on your own NVIDIA GPU, sound included, with a live **lora shelf**: browse Civitai, pull the official Lightricks adapters, drop in your own files, stack them with strength sliders.
 - **Krea 2 locally**, image generation on the same GPU: two refs (scene and subject), a LoRA stack, a sidebar that reads your LoRA folders and browses Civitai, and a PNG reader that lifts the prompt and LoRAs out of any Comfy render.
 - **Bridge (auto)** spends from whichever of your logged-in accounts holds the most credit, and the Bridge panel shows the whole pool: every account's balance, one stacked bar, estimated render minutes.
@@ -312,7 +312,7 @@ Every way to render, side by side in one dropdown. **MODEL** picks the model; **
 - **Seedance 2 / 2.5 (ModelArk)**: direct from ByteDance at the official token rate (the price shown is worked out from it and assumes 16:9); 2.5 renders native 30-second clips at 480p to 1080p. Image and audio refs, 10-bit 4K on 2.0; no real human faces in reference images (their policy).
 - **Seedance 2 (Astria)**: text-to-video and first/last-frame i2v on Astria plan credits.
 - **Seedance 2 / 2.5 (Bridge logins)**: through your Higgsfield, Runway, Magnific or Pika account (see Bridge below).
-- **Gemini Omni Flash 1.1 (fal)**: text-to-video, ref2v (up to ten image refs and three video refs of three seconds each), i2v with an optional end frame. 360p to 4K, 3–10 seconds, audio always on, no seed. It's also the engine behind vid2vid, and on your Google key it extends a clip by 3 to 10 seconds.
+- **Gemini Omni Flash 1.2 (your Google key)**: text-to-video, ref2v (up to six image refs, and three video refs of three seconds each, one on a clip over 10 seconds), i2v with an optional end frame (on clips of 10 seconds or less). 360p to 4K, 3–15 seconds, audio always on, no seed. It's also the engine behind vid2vid, and it extends a clip by 3 to 10 seconds.
 - **Models folder**: **change** at the top of the Models card picks where downloads go. It applies on the next start; files already there stay where they are.
 - **LTX 2.5 (local)**: renders on your own NVIDIA GPU, free, sound included. The Models panel installs everything once: a private Python runtime, the engine, and your pick of sizes from quality (int8) down to minimum (Q2), plus the full dev bf16 model. Multi-subject reference images ride in through MSR.
 - **MiniMax H3 (local)**: a second video engine on your own NVIDIA GPU, installed from its own area of the Models card. Refs, 4 to 15 seconds, an upscale switch, and LoRAs from the same side panel Image Gen uses.
@@ -332,7 +332,7 @@ Every way to render, side by side in one dropdown. **MODEL** picks the model; **
 
 Log in instead of pasting keys. The Bridge panel connects your supplier ACCOUNTS: press login on a row and that supplier's own sign-in page opens in the browser; the app stays signed in afterwards and renders spend that account's subscription credits.
 
-- **Suppliers**: Higgsfield and Runway (proven live), Magnific and Pika (their paid tiers required; the rows say so), Artlist and ElevenLabs (their login goes through the app's own public page; not proven live yet).
+- **Suppliers**: Higgsfield and Runway (proven live), Magnific and Pika (their paid tiers required; the rows say so), Artlist and ElevenLabs (their login goes through the app's own public page; not proven live yet), Morphic (its login goes through the app's own public page) and PromptWise (a PromptWise plan required): sign in only, no models yet, not proven live yet.
 - **The pool**: each account's credits in the supplier's own words, one stacked bar of who holds what share, and estimated render minutes at 480/720/1080 (marked est; estimates sharpen as real renders teach real rates).
 - **Bridge (auto)**: pick Bridge as the via and the app spends from whichever logged-in account holds the most credit. The Queue names the account it picked.
 - **The conversation**: while a Bridge render runs, the app and the supplier talk in faint speech bubbles behind the Queue: the ask, the reply, the job accepted, in plain words.
@@ -346,17 +346,17 @@ Log in instead of pasting keys. The Bridge panel connects your supplier ACCOUNTS
 The roll of the dice, tamed. When a take is 90% there, you don't burn money re-rolling the whole shot. You tell it what to change. *"Remove the ball. Keep everything else the same."*
 
 - **Ways in**: hit **⑂** on any take in Clip Gen or on a rendered block on the timeline, or right-click a Library video → **⑂ edit v2v**. The Video Editor opens with that video as the source, and a trimmed block's trims ride in as the edit window.
-- **The window**: edits take up to 10 seconds at a time (15 on Kling O3 Edit). The bar under the picture shows the video's frames, with play, mute and timecode on one row. Drag the edges of the amber window to trim it, the middle to slide it. Only the window uploads.
-- **Model, via and mode**: Clip Gen's model and via rows, then the mode. **edit** is a frame-true word edit of the window, prompt only (Kling O3 Edit keeps the original audio; call the source @Video1). **extend** adds 3 to 10 seconds to the end. **lip-sync** re-times the mouths to a voice, no words. **re-gen** sends the source to Seedance as @video1 with the full reference suite, on fal or your Higgsfield Bridge login. Switching keeps every input; ones the model can't use grey out.
+- **The window**: edits take up to 15 seconds at a time. The bar under the picture shows the video's frames, with play, mute and timecode on one row. Drag the edges of the amber window to trim it, the middle to slide it. Only the window uploads.
+- **Model, via and mode**: Clip Gen's model and via rows, then the mode. **edit** is a frame-true word edit of the window, prompt only (Kling O3 Edit keeps the original audio; call the source @Video1). **extend** adds 3 to 10 seconds to the end (pick the length or leave it on auto), up to 30 seconds in all. **lip-sync** re-times the mouths to a voice, no words. **re-gen** sends the source to Seedance as @video1 with the full reference suite, on fal or your Higgsfield Bridge login. Switching keeps every input; ones the model can't use grey out.
 - **Words work best short**: ending with "Keep everything else the same." protects the rest of the shot.
 - **Takes in a sidebar**: every generation is a take card in the **takes** sidebar, the source first, each branch under "from original" or "from T1". Click a card and Generate branches from it. Nothing touches the Bin or Library until you take a result out.
 - **Keep a result**: drag its card onto empty Bin space (a new clip), onto a clip card (a new take) or onto the timeline (a new clip at the drop point). Right-click a card for the same bakes, including **bake → Library videos**, where the result can become `@video1` for the next generation.
 - **◉ primary** (Library-video sources): right-click a card and the Library entry wears that render, every @video ref follows it, and it reverts to the original anytime.
 - **Generate now and ＋ Queue**: pinned at the bottom, the button names the model and the price. Jobs show in the Queue with live status; one already sent to the supplier is rescued after a quit or a crash, one still waiting is offered back as a Queue row.
 - **Chain it**: hit ⑂ on an edit's take to edit the edit. Every step keeps its own takes.
-- **Cost**: Omni edits $0.10 per output second, Kling O3 Edit about $0.17 per output second, shown before you commit.
+- **Cost**: Omni edits about $0.07 per output second at 720p ($0.023 at 360p, $0.10 at 1080p, $0.21 at 4K) plus under a cent per second sent, Kling O3 Edit about $0.17 per output second, shown before you commit.
 
-Both edit engines run through your fal key. Omni: Voice editing isn't supported by the model, and editing your own uploaded footage is unavailable in the EEA, Switzerland, and the UK (editing generated video works everywhere).
+Omni runs on your Google key, Kling O3 Edit on your fal key. Omni: Voice editing isn't supported by the model, and editing or extending your own uploaded footage is unavailable in the EEA, Switzerland, and the UK (generated video works everywhere).
 
 ---
 
@@ -551,7 +551,7 @@ Bring your own keys, watch your fal balance live, and keep everything stored on 
 - **Astria API key**: Seedance 2 on your Astria plan credits (see Models above).
 - **Bridge logins**: no keys at all: the **Bridge panel** signs into Higgsfield, Runway, Magnific and Pika accounts on their own sites, and renders bill those subscriptions' credits (see Generation and models above).
 - **Anthropic API key**: powers the **Co-Director** copilot (or switch it to the Claude Code bridge under Settings → Co-Director). The same lane answers supplier questions on Bridge renders.
-- **Google AI key**: lets the Co-Director watch video and Score Gen compose from footage (Gemini Flash). A **GEM** chip shows what the watching has cost.
+- **Google AI key**: runs Gemini Omni Flash 1.2 in Clip Gen and the Video Editor, and lets the Co-Director watch video and Score Gen compose from footage (Gemini Flash). A **GEM** chip shows what the watching has cost.
 - **Voice VIA**: the Voice card names the supplier beside MODEL. Seed Audio runs through **fal**, using your saved fal key and fal credits. Image and clone-sample uploads preserve their file type; access errors identify the failed step and suggest checking the key and balance.
 - **ElevenLabs key**: the Music v2 score door.
 - **Score VIA**: Score Gen shows whether the selected model uses fal credits, ElevenLabs music credits or a local runtime. Missing keys are explained before rendering. Installed local models leave the editor in front when selected.
@@ -694,6 +694,14 @@ Turn the timeline into a finished MP4. Full re-encode, music mix, and storyboard
 - **Timeline settings**: rename the timeline and set its aspect (16:9, 9:16, 1:1, 4:3, 3:4, or 21:9), with a clip count and total duration.
 
 ---
+
+## New in 0.38.1
+
+- Gemini Omni Flash 1.2 takes the place of Omni 1.0 and 1.1, on your Google key: text to video, references, and a start frame with an optional end frame. 3 to 15 seconds, 360p to 4K.
+- References on Omni 1.2: up to six pictures and three 3 second videos, named Image 1 and Video 1 in the prompt. A clip over 10 seconds takes one video ref and no end frame.
+- The Video Editor starts on Omni 1.2: edit takes up to 15 seconds. Extend has a length dropdown, auto or 3 to 10 seconds added, up to 30 seconds in all.
+- Beats, takes and Video Editor drafts made on Omni 1.0 or 1.1 open on 1.2.
+- Morphic and PromptWise join the Bridge: a login row each in the Bridge panel, Settings → Connections and the setup wizard. Sign in only for now: their models are not in the app yet.
 
 ## New in 0.37.1
 

@@ -8,7 +8,15 @@
 > expand only when the user asks. The user may be mid-task inside the app. Prefer "click X,
 > then Y" over theory.
 
-*Covers Video Dancer v0.37.1 (2026-11-07).*
+*Covers Video Dancer v0.38.1 (2026-11-09).*
+
+## New in 0.38.1
+
+- Gemini Omni Flash 1.2 takes the place of Omni 1.0 and 1.1, on your Google key: text to video, references, and a start frame with an optional end frame. 3 to 15 seconds, 360p to 4K.
+- References on Omni 1.2: up to six pictures and three 3 second videos, named Image 1 and Video 1 in the prompt. A clip over 10 seconds takes one video ref and no end frame.
+- The Video Editor starts on Omni 1.2: edit takes up to 15 seconds. Extend has a length dropdown, auto or 3 to 10 seconds added, up to 30 seconds in all.
+- Beats, takes and Video Editor drafts made on Omni 1.0 or 1.1 open on 1.2.
+- Morphic and PromptWise join the Bridge: a login row each in the Bridge panel, Settings → Connections and the setup wizard. Sign in only for now: their models are not in the app yet.
 
 ## New in 0.37.1
 
@@ -374,7 +382,8 @@ plain text where it is not. A banner reminds the user until at least one supplie
 connected; any one supplier unlocks cloud rendering.
 
 - **fal.ai (recommended).** One key powers everything: Seedance 2 (with video and audio
-  references), Seedance 2.5, Omni video edits, and image generation.
+  references), Seedance 2.5, Kling O3 video edits, and image generation. Gemini Omni Flash 1.2
+  runs on the Google AI key.
   Pay-per-use in dollars. Key at fal.ai → **Settings → Keys** (format `id:secret`). An optional
   fal **admin** (billing-scope) key shows the live $ balance in the header.
 - **BytePlus ModelArk.** Seedance 2 and 2.5 direct from ByteDance: image and audio refs, first/last
@@ -387,7 +396,8 @@ connected; any one supplier unlocks cloud rendering.
 - **Higgsfield (key).** Their developer API still doesn't serve Seedance; use the Bridge login
   below instead. The key field stays for the day their API ships it. A connected key gets an
   `HF ↗` chip.
-- **Google AI (Gemini).** Lets the Co-Director WATCH video: ask "how's the latest render?" and
+- **Google AI (Gemini).** Runs Gemini Omni Flash 1.2 in Clip Gen and the Video Editor (edit and
+  extend), billed by Google on this key. Lets the Co-Director WATCH video: ask "how's the latest render?" and
   it hands the take to Gemini Flash and answers from what it saw. Score Gen's compose reads the
   footage the same way. Key at aistudio.google.com (Get API key). Without it the Co-Director
   reads still frames instead, with no motion or sound. A connected key gets a `GEM` chip
@@ -417,7 +427,9 @@ and renders spend that account's subscription credits. No API keys anywhere on t
 
 - **Suppliers**: Higgsfield and Runway (both proven live), Magnific and Pika (they require
   their paid tiers; the rows say so plainly), Artlist and ElevenLabs (their login goes through
-  the app's own public page; not proven live yet).
+  the app's own public page; not proven live yet), Morphic (its login goes through the app's
+  own public page) and PromptWise (a PromptWise plan required): sign in only, no models yet,
+  not proven live yet.
 - **The pool**: the top of the panel shows each account's credits in the supplier's own words,
   one stacked bar of who holds what share, and estimated render minutes at 480/720/1080
   (marked est; estimates sharpen as real renders teach real rates).
@@ -641,9 +653,11 @@ pinned into every prompt.
 - **MODEL · VIA**: the dropdown is split in two: MODEL picks the model, VIA picks who runs it
   (fal, ModelArk, Astria, a Bridge login, or Bridge auto). The via pick is remembered per
   model. A pick the app can't honor refuses before spending; it never reroutes on its own.
-- **Gemini Omni Flash (fal)**: text-to-video, ref2v (up to 10 refs), i2v. Always 720p, 16:9 or
-  9:16, 3–10s, audio always on (steer it in the prompt: "no dialogue", "calm music"). Prose
-  prompts. It also powers the Video Editor's EDIT mode.
+- **Gemini Omni Flash 1.2 (Google key)**: text-to-video, ref2v (up to 6 image refs, named
+  "Image 1", "Image 2"; up to 3 video refs of 3 s each, named "Video 1", one only on a clip over
+  10 s), i2v with an optional end frame (on clips of 10 s or less). 360p to 4K, 16:9 or 9:16,
+  3–15s, audio always on (steer it in the prompt: "no dialogue", "calm music"). Prose prompts.
+  It also powers the Video Editor's EDIT and EXTEND modes.
 - **MiniMax H3 (local)**: the second local video engine, on the same bundled engine as LTX.
   Installs from its own area of the Models card; refs, 4 to 15 seconds, an upscale switch, and
   LoRAs from the Image Gen side panel (it sits beside Clip Gen for the local engines). Its own
@@ -1064,8 +1078,9 @@ a running job is already billing, so cancelling is best-effort.
   Co-Director's route; the English stays the recipe and the take keeps what was sent. Clip Gen's
   generated box has **EN | 中** tabs to see what goes out, and **中 chinese on/off** to send English.
 - **Costs**: every engine shows a dollar estimate before rendering; ModelArk and Seedance 2.5
-  bill tokens, so theirs is worked out from the token rate and assumes 16:9. Omni video edits
-  bill $0.10 per output second. The SPND chip tracks per-project spend.
+  bill tokens, so theirs is worked out from the token rate and assumes 16:9. Omni 1.2 bills per
+  output second by size ($0.023 at 360p, $0.0695 at 720p, $0.104 at 1080p, $0.209 at 4K), and
+  an edit or extend adds about $0.0087 per second sent. The SPND chip tracks per-project spend.
 
 ## 12. Image Editor and Image Gen
 
@@ -1180,16 +1195,17 @@ clips.)
 - **Ways in**: **⑂** on any take (Clip Gen take row, or a rendered timeline block), or
   right-click a Library video → **⑂ edit v2v**. The tree opens rooted on that video. A timeline
   block's trims ride in as the edit window.
-- **The window**: edits take up to 10 seconds at a time (15 on Kling O3 Edit). Slide the amber window along the
+- **The window**: edits take up to 15 seconds at a time. Slide the amber window along the
   source (drag the edges to trim, drag the middle to move) to pick exactly which part gets
   edited. Only the windowed piece uploads.
 - **Model, via and mode**: Clip Gen's model and via rows, then the mode. Switching keeps every
   input; ones the model can't use grey out.
   - **edit**: a frame-true word edit of the window, prompt only. *"Remove the ball. Keep
-    everything else the same."* Gemini Omni Flash, roughly $0.14 per second all-in; Kling O3
-    Edit, 3 to 15 seconds, keeps the original audio, call the source @Video1, about $0.17 per
-    output second.
-  - **extend**: adds 3 to 10 seconds to the end of the video, prompt only.
+    everything else the same."* Gemini Omni Flash 1.2 on the Google key, up to 15 seconds,
+    360p to 4K out, roughly $0.08 per second all-in at 720p; Kling O3 Edit, 3 to 15 seconds,
+    keeps the original audio, call the source @Video1, about $0.17 per output second.
+  - **extend**: adds 3 to 10 seconds to the end of the video (a length, or auto), prompt only,
+    up to 30 seconds in all. A video it made itself continues from its session on Google.
   - **lip-sync**: re-times the mouths to a voice, no words. When the voice and video lengths
     differ: cut off, loop, bounce, silence or remap.
   - **re-gen** (Seedance): the source rides as `@video1` with the full reference suite around
