@@ -8,7 +8,20 @@
 > expand only when the user asks. The user may be mid-task inside the app. Prefer "click X,
 > then Y" over theory.
 
-*Covers Video Dancer v0.38.1 (2026-11-09).*
+*Covers Video Dancer v0.39.0 (2026-12-02).*
+
+## New in 0.39.0
+
+- Reshoot: right-click a video in the Library, a clip in the Bin, a take or a timeline block → reshoot, or drop a video on the previs studio. The app reads how far every pixel is and where the lens was, free on your own NVIDIA GPU, and opens the video as a previs you can film again with new cameras. Up to 160 frames in one go. Its two models download from the Models card’s Reshoot row (1.2 GB).
+- Blank areas: what the original lens never saw is black from a new camera. A camera view’s bar says how much of the frame is blank at the playhead, a switch hatches it, and the shot’s check has the line and a graph you can click.
+- In a reshoot’s studio the capture has its own inspector, and its picture runs along its row on the strip. A camera that keeps on or rides the capture picks its part: the subject, or the original lens. The pick tool sets an orbit’s or a crane’s pivot, or what is sharp, from a click on the scene in any view.
+- Clip Gen sends a reshoot as a pair: the new camera as video 1 and the original as video 2, cut to the same moments, with a line that asks for the camera from the first and the people, the place and the light from the second. Your own videos start at video 3. Where two videos do not fit the engine, the take goes alone and the line says why.
+- still → Image Edit, first in a camera view’s menu in a reshoot: the frame at the playhead lands in the Library and opens in the Image Editor with a line that asks for the black areas to be painted. A blank switch hatches them over the picture.
+- Two new previs exports, for a model or another tool: a shot’s camera path as JSON, and a reshoot’s capture as a 3D reference, a splat file a frame with its depth video.
+- Iris-Z small makes depth on your own NVIDIA GPU, free. A depth model row in the Effects panel’s mask section picks the model and its size, ↻ again remakes a depth pass with it, and make depth video has a second line that runs on this PC. It downloads from the Models card (about 21 GB).
+- MiniMax H3-Image on your own NVIDIA GPU, free, under Krea 2: text to image at 4, 8 or 16 megapixels in Image Gen, and edits in the Image Editor with your image plus up to 15 references, named Picture 1 and on. The rewrite switch runs its prompt expander first. Its licence covers the world except the EU, the UK, South Korea and the USA.
+- ACE Studio writes scores, on Windows: pick ACE Studio in the Score card and the span’s footage, your style and every beat go to the ACE Studio app on this PC, whose Video Composer writes the music on your ACE credits. The music comes back as a take. open in ACE Studio, on the timeline block or the Library tile, opens its project there, and a save comes back as a new take.
+- Previs: every previs take gets a depth video, and Clip Gen sends a previs as cards, video or depth. The scene check is measured in the bake: the whole list sits in the studio’s Inspector and the preflight names the camera’s faults. An element set to effect is left out of the check.
 
 ## New in 0.38.1
 
@@ -532,6 +545,10 @@ the Co-Director panel header; the **Tether** is a small floating window (Shift+D
   produce a duplicate. Selecting a span is required when the score has several on that timeline.
   **VIA** names the supplier: MiniMax Music 3, Sonilo and Beatoven use fal; **ElevenLabs Music v2**
   uses its separate key and music credits; ACE-Step and MiniMax Local use installed runtimes.
+  **ACE Studio** (Windows) runs the ACE Studio app on this PC on its own ACE credits: the span
+  renders small and goes to its Video Composer with the style and every beat, and the music comes
+  back as a take with its ACE project. **open in ACE Studio**, on the timeline block or the
+  Library tile, opens that project there; a save comes back as a new take.
   Compose's watching and Co-Director connections are separate from music generation credits.
   **Queue** freezes the current beats and settings. Sonilo scores the selected span directly;
   its beats remain notes. ElevenLabs supports lyrics with instrumental unticked. Its plan keeps
@@ -702,6 +719,17 @@ pinned into every prompt.
 - **Krea 2 (local, image)**: the Models card's image section installs the official turbo rows
   (fp8, int8, nvfp4, bf16), the essentials, and Civitai checkpoints. Image Gen renders them on
   the same bundled engine (see §12); its LoRAs live in the panel's own sidebar, not the shelf.
+- **MiniMax H3-Image (local, image)**: a second image model on the same engine, under Krea 2 in
+  the Models card's image section: three sizes (full bf16, quality int8, small), its VAE, the
+  text encoder it shares with MiniMax H3 (one download for both) and an optional prompt
+  expander. Text to image in Image Gen, edits in the Image Editor (see §12). Its licence covers
+  the world except the EU, the UK, South Korea and the USA.
+- **Iris-Z small (local, depth)**: a depth model on your own NVIDIA GPU, with its own engine row
+  in the Models card (about 21 GB in all). It makes the Effects depth pass and **make depth
+  video** on this PC, free; about 3 s a frame at 512 and 11 s at 1024 on a 16 GB card. Its
+  weights are under the FLUX Non-Commercial licence.
+- **Reshoot (local)**: one Models card row holding the two models a reshoot runs on, Depth
+  Anything 3 Base and MoGe-2 (1.2 GB). See PREVIS in §9.
 - Every engine declares its own modes, durations, resolutions, ref limits, seed support and
   pricing; the UI adapts, and prompts compile per engine (Seedance gets YAML, Gemini gets clean
   prose).
@@ -821,7 +849,10 @@ filmstrip frames filling the blocks edge to edge.
   **head switching**, **colour degrade**, **ink outlines**, **motion echo**,
   **depth fog**, **depth slit-scan**, **datamosh**, and **subject / depth masks**, each with blend
   modes. Every effect has its own **mask** row (off, subject (AI), depth (AI)) with its own
-  settings; off is the whole picture. Scan lines, chroma shift, lens blur, depth fog, datamosh
+  settings; off is the whole picture. The mask section's **depth model** row picks what makes the
+  depth: Depth Anything V2, or **Iris-Z small** on your own NVIDIA GPU at 512 or 1024 (not on
+  disk yet: the button says it downloads first); **↻ again** remakes a depth pass with the pick.
+  Scan lines, chroma shift, lens blur, depth fog, datamosh
   and depth slit-scan have a **look** slider: whole numbers are the looks, from the first to the
   newest (the default), and values between blend the two. The **depth range** box (on the depth
   masks, lens blur, depth fog and depth slit-scan) shows the depth at the playhead, far left to
@@ -908,11 +939,18 @@ filmstrip frames filling the blocks edge to edge.
 - **Camera only**: an element’s inspector opens with **where it shows: everywhere | camera only**. Camera only is a wireframe in the work views that clicks pass through (a roof you work under), and solid on camera, in the bake and on the cards. Its side bar row carries a box mark.
 - Keys: set them on the strip and move, copy or delete them there. Drag a path’s points and an actor’s body in the perspective view. Press **?** for the shortcuts card.
 - Shots keep the take grammar (flag, colour, disable); the padlock stops every way of moving the shot camera. **Coverage** adds a master, two singles and two overs on two selected subjects in one go.
-- **Export** from the strip: the animatic, storyboard sheets (PDF) or the shot list (CSV).
+- **Export** from the strip: the animatic, storyboard sheets (PDF) or the shot list (CSV). For a model or another tool: the selected shot’s **camera path** (JSON: every frame’s place, turn and lens, in the scene or, in a reshoot, from the source camera) and, in a reshoot, the capture as a **3D reference** (a .ply splat file a frame with its depth video, in a folder of their own).
 - **Cards**: a posed still for each camera run, on pages of up to six, sent as storyboard pages instead of the grey video. Clip Gen’s **CARDS** row keeps every version and sends the newest. Stand-ins dress from a character sheet, figures take colours, and a panel key in the prompt says who is who.
+- **Cards, video or depth**: every previs take gets a depth video, and Clip Gen sends a previs as **cards | video | depth**.
+- **Scene check**: measured in the bake. The whole list sits in the studio’s Inspector, and Clip Gen’s preflight names the camera’s faults. An element set to **effect** is left out of the check.
 - Each card keeps its time and its camera line (`CAM FACING SE | 35 mm | 1.6 m eye level`). Before a render, the preflight says when the cards and the beats disagree. Redraw a set drawn before 0.35.0 to add them.
 - North and east: the studio floor shows N, E, S and W in the work views, with the grid. Send a compass plate (§4, Sheet Gen) with the cards and the prompt names the plate view behind each card: NE sits between the north and east views; a camera looking straight up or down has none.
 - The Co-Director reads and edits a previs scene with you, builds one from your words, draws its cards and lays it on the PREVIS track under its clip. Send to project carries a previs; export and gens wait for shots still baking.
+- **Reshoot**: film a video again with new cameras. Right-click a video in the Library, a clip in the Bin, a take or a timeline block → **reshoot**, or drop a video on the studio. The app reads how far every pixel is and where the lens was, free on your own NVIDIA GPU, and opens the video as a previs that holds it as a **capture**. One reshoot takes up to 160 frames (6.7 s at 24 fps); a longer video asks which part, and a drop on the studio always asks. The Queue row shows its four steps. Its two models download from the Models card’s **Reshoot** row (1.2 GB); with them missing, the click opens that download.
+- **In a reshoot**: add cameras, key them and cut shots as in any previs. The capture has its own inspector, and its picture runs along its row on the strip. A camera that keeps on or rides the capture picks **its part**: the subject, or the original lens. The **pick** tool sets an orbit’s or a crane’s pivot, or what is sharp, from a click on the scene in any view. The capture’s subject and background switches are greyed for now, with the reason.
+- **Blank areas**: what the original lens never saw is black from a new camera. A camera view’s bar says how much of the frame is blank at the playhead, a switch hatches it, and the shot’s check has the line and a graph (a click jumps there).
+- **A reshoot in Clip Gen**: the new camera goes as `@video1` and the original as `@video2` by itself, cut to the same moments, with a line that asks for the camera from the first and the people, the place and the light from the second, and for the black areas to be painted. Your own videos start at `@video3`. Where two videos do not fit the engine at the clip’s length, the take goes alone and the line says why.
+- **still → Image Edit**: first in a camera view’s menu in a reshoot. The frame at the playhead lands in the Library and opens in the Image Editor with the line “Paint the black areas with what belongs there. Keep everything else exactly as it is.” in the change box. A **blank** switch hatches those areas over the picture. Nothing generates until you press Generate.
 
 ### Subtitles
 
@@ -1109,8 +1147,9 @@ original card reverts), **save to Library**, **open in ▸**, **reveal file** an
 - **Grow canvas**: pull any edge outward to enlarge the frame around the image (fix tight crops
   without replacing the file).
 - **Model card** (every dial under its label): **model** = Nano Banana 2, Nano Banana 2.1, Nano Banana
-  Pro, GPT Image 2, GPT Image 2.5 Flare or Sunburst, Seedream 5.0 Pro, Seedream 5.0 Flash or
-  Krea 3. **via** = who serves it (fal, ModelArk, Google, Venice or a Bridge login). **size**,
+  Pro, GPT Image 2, GPT Image 2.5 Flare or Sunburst, Seedream 5.0 Pro, Seedream 5.0 Flash,
+  Krea 3 or MiniMax H3-Image. **via** = who serves it (fal, ModelArk, Google, Venice, a Bridge
+  login, or this PC for H3-Image). **size**,
   **quality**, GPT Image 2.5's **background**, Nano Banana 2.1's **thinking** (high first; Venice
   and Runway take none) and Krea 3's **rewrite** switch are the picked model's own dials; a dial
   the model lacks stays visible, greyed, with the reason on hover. GPT Image 2 and Seedream 5.0 Pro
@@ -1121,6 +1160,11 @@ original card reverts), **save to Library**, **open in ▸**, **reveal file** an
   strip's order); a line under the prompt box lists which is which. **rewrite** on (the default)
   lets Krea rewrite the prompt before it draws, so the same seed won't repeat an image; off sends
   the words exactly. Each variant is its own call to fal; the ones that land are kept if one fails.
+- **MiniMax H3-Image** (this PC only, free): the image you edit plus up to 15 references, each
+  wearing its picture number; a click on one types `<Picture 2>` into the prompt, and picture 1
+  is the image you edit. Sizes are 4, 8 or 16 megapixels; **via** picks the installed size.
+  **rewrite** runs its prompt expander first (its own download in the Models card). From 8
+  pictures up a line warns that the read takes long: on a 16 GB card 2 pictures take about 45 s.
 - **select** (canvas toolbar, beside compare / crop / draw): choose **box** or **lasso**, drag on
   the image. Outside dims, the edge is a dashed line. The model still receives the WHOLE image;
   only the selection changes. GPT Image 2 gets the selection as a real mask. Every other model
@@ -1158,7 +1202,9 @@ Clip Gen's grammar: prompt with @mentions and trigger-word chips, two refs (scen
 a boost number under each, a REFS switch; off = plain text-to-image), model (official Krea 2
 rows or Civitai checkpoints, installed from the Models card's image section), aspect, size
 (1 to 2 MP), renders (1 to 4), seed, and the LoRA stack (two slots with 0-2 weight sliders,
-the fixed unleashed row, a LORA switch). ▶ Generate adds a take; ＋ Queue lines renders up one
+the fixed unleashed row, a LORA switch). **MiniMax H3-Image** sits last in the model list:
+text to image at 4, 8 or 16 megapixels, with Krea 2's refs, LoRAs and unleashed greyed while it
+is picked. ▶ Generate adds a take; ＋ Queue lines renders up one
 at a time, each with the prompt and settings it had when it was queued (change the prompt,
 loras or anything else and queue again freely while one renders). Takes: ★ keeper, drag to the Library, open in Image Editor, open in an external
 editor, reveal, delete; each remembers exactly what ran. If the engine crashes mid-render the
