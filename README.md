@@ -195,7 +195,7 @@ Premiere's Lumetri Color in its own **Colour** panel. Right-click a block → **
 - **Reshoot**: film a video again with new cameras. Right-click a video in the Library, a clip in the Bin, a take or a timeline block → **reshoot**, or drop a video on the studio. The app reads how far every pixel is and where the lens was, free on your own NVIDIA GPU, and opens the video as a previs that holds it as a **capture**. One reshoot takes up to 160 frames; a longer video asks which part. Its two models download from the Models card’s **Reshoot** row (1.2 GB).
 - **In a reshoot**: add cameras, key them and cut shots as in any previs. The capture has its own inspector, and its picture runs along its row on the strip. A camera that keeps on or rides the capture picks **its part**: the subject, or the original lens. The **pick** tool sets an orbit’s or a crane’s pivot, or what is sharp, from a click on the scene in any view.
 - **Blank areas**: what the original lens never saw is black from a new camera. A camera view’s bar says how much of the frame is blank at the playhead, a switch hatches it, and the shot’s check has the line and a graph (a click jumps there).
-- **A reshoot in Clip Gen**: the new camera goes as `@video1` and the original as `@video2`, cut to the same moments, with a line that asks for the camera from the first and the people, the place and the light from the second. Your own videos start at `@video3`. Where two videos do not fit the engine, the take goes alone and the line says why.
+- **A reshoot in Clip Gen**: the new camera goes as `@video1` and the original as `@video2`, cut to the same moments, with a line that asks for the camera from the first and the people, the place and the light from the second. It starts as its **depth pass**; the pair’s switch sends its picture or its cards instead. Your own videos start at `@video3`. Where two videos do not fit the engine, the take goes alone and the line says why.
 - **still → Image Edit**: first in a camera view’s menu in a reshoot. The frame at the playhead lands in the Library and opens in the Image Editor with a line that asks for the black areas to be painted. A **blank** switch hatches them over the picture.
 
 ---
@@ -708,7 +708,7 @@ Turn the timeline into a finished MP4. Full re-encode, music mix, and storyboard
 
 ---
 
-## New in 0.39.0
+## New in 0.39.1
 
 - Reshoot: right-click a video in the Library, a clip in the Bin, a take or a timeline block → reshoot, or drop a video on the previs studio. The app reads how far every pixel is and where the lens was, free on your own NVIDIA GPU, and opens the video as a previs you can film again with new cameras. Up to 160 frames in one go. Its two models download from the Models card’s Reshoot row (1.2 GB).
 - Blank areas: what the original lens never saw is black from a new camera. A camera view’s bar says how much of the frame is blank at the playhead, a switch hatches it, and the shot’s check has the line and a graph you can click.
@@ -720,6 +720,7 @@ Turn the timeline into a finished MP4. Full re-encode, music mix, and storyboard
 - MiniMax H3-Image on your own NVIDIA GPU, free, under Krea 2: text to image at 4, 8 or 16 megapixels in Image Gen, and edits in the Image Editor with your image plus up to 15 references, named Picture 1 and on. The rewrite switch runs its prompt expander first. Its licence covers the world except the EU, the UK, South Korea and the USA.
 - ACE Studio writes scores, on Windows: pick ACE Studio in the Score card and the span’s footage, your style and every beat go to the ACE Studio app on this PC, whose Video Composer writes the music on your ACE credits. The music comes back as a take. open in ACE Studio, on the timeline block or the Library tile, opens its project there, and a save comes back as a new take.
 - Previs: every previs take gets a depth video, and Clip Gen sends a previs as cards, video or depth. The scene check is measured in the bake: the whole list sits in the studio’s Inspector and the preflight names the camera’s faults. An element set to effect is left out of the check.
+- A reshoot starts on depth in Clip Gen: the new camera goes as its depth pass, with the original as video 2. Its switch still sends video or cards. A previs with no video in it starts on video, as before.
 
 ## New in 0.38.1
 

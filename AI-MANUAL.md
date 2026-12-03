@@ -8,9 +8,9 @@
 > expand only when the user asks. The user may be mid-task inside the app. Prefer "click X,
 > then Y" over theory.
 
-*Covers Video Dancer v0.39.0 (2026-12-02).*
+*Covers Video Dancer v0.39.1 (2026-12-03).*
 
-## New in 0.39.0
+## New in 0.39.1
 
 - Reshoot: right-click a video in the Library, a clip in the Bin, a take or a timeline block → reshoot, or drop a video on the previs studio. The app reads how far every pixel is and where the lens was, free on your own NVIDIA GPU, and opens the video as a previs you can film again with new cameras. Up to 160 frames in one go. Its two models download from the Models card’s Reshoot row (1.2 GB).
 - Blank areas: what the original lens never saw is black from a new camera. A camera view’s bar says how much of the frame is blank at the playhead, a switch hatches it, and the shot’s check has the line and a graph you can click.
@@ -22,6 +22,7 @@
 - MiniMax H3-Image on your own NVIDIA GPU, free, under Krea 2: text to image at 4, 8 or 16 megapixels in Image Gen, and edits in the Image Editor with your image plus up to 15 references, named Picture 1 and on. The rewrite switch runs its prompt expander first. Its licence covers the world except the EU, the UK, South Korea and the USA.
 - ACE Studio writes scores, on Windows: pick ACE Studio in the Score card and the span’s footage, your style and every beat go to the ACE Studio app on this PC, whose Video Composer writes the music on your ACE credits. The music comes back as a take. open in ACE Studio, on the timeline block or the Library tile, opens its project there, and a save comes back as a new take.
 - Previs: every previs take gets a depth video, and Clip Gen sends a previs as cards, video or depth. The scene check is measured in the bake: the whole list sits in the studio’s Inspector and the preflight names the camera’s faults. An element set to effect is left out of the check.
+- A reshoot starts on depth in Clip Gen: the new camera goes as its depth pass, with the original as video 2. Its switch still sends video or cards. A previs with no video in it starts on video, as before.
 
 ## New in 0.38.1
 
@@ -941,7 +942,7 @@ filmstrip frames filling the blocks edge to edge.
 - Shots keep the take grammar (flag, colour, disable); the padlock stops every way of moving the shot camera. **Coverage** adds a master, two singles and two overs on two selected subjects in one go.
 - **Export** from the strip: the animatic, storyboard sheets (PDF) or the shot list (CSV). For a model or another tool: the selected shot’s **camera path** (JSON: every frame’s place, turn and lens, in the scene or, in a reshoot, from the source camera) and, in a reshoot, the capture as a **3D reference** (a .ply splat file a frame with its depth video, in a folder of their own).
 - **Cards**: a posed still for each camera run, on pages of up to six, sent as storyboard pages instead of the grey video. Clip Gen’s **CARDS** row keeps every version and sends the newest. Stand-ins dress from a character sheet, figures take colours, and a panel key in the prompt says who is who.
-- **Cards, video or depth**: every previs take gets a depth video, and Clip Gen sends a previs as **cards | video | depth**.
+- **Cards, video or depth**: every previs take gets a depth video, and Clip Gen sends a previs as **cards | video | depth**. A reshoot starts on **depth**; any other previs starts on **video**.
 - **Scene check**: measured in the bake. The whole list sits in the studio’s Inspector, and Clip Gen’s preflight names the camera’s faults. An element set to **effect** is left out of the check.
 - Each card keeps its time and its camera line (`CAM FACING SE | 35 mm | 1.6 m eye level`). Before a render, the preflight says when the cards and the beats disagree. Redraw a set drawn before 0.35.0 to add them.
 - North and east: the studio floor shows N, E, S and W in the work views, with the grid. Send a compass plate (§4, Sheet Gen) with the cards and the prompt names the plate view behind each card: NE sits between the north and east views; a camera looking straight up or down has none.
@@ -949,7 +950,7 @@ filmstrip frames filling the blocks edge to edge.
 - **Reshoot**: film a video again with new cameras. Right-click a video in the Library, a clip in the Bin, a take or a timeline block → **reshoot**, or drop a video on the studio. The app reads how far every pixel is and where the lens was, free on your own NVIDIA GPU, and opens the video as a previs that holds it as a **capture**. One reshoot takes up to 160 frames (6.7 s at 24 fps); a longer video asks which part, and a drop on the studio always asks. The Queue row shows its four steps. Its two models download from the Models card’s **Reshoot** row (1.2 GB); with them missing, the click opens that download.
 - **In a reshoot**: add cameras, key them and cut shots as in any previs. The capture has its own inspector, and its picture runs along its row on the strip. A camera that keeps on or rides the capture picks **its part**: the subject, or the original lens. The **pick** tool sets an orbit’s or a crane’s pivot, or what is sharp, from a click on the scene in any view. The capture’s subject and background switches are greyed for now, with the reason.
 - **Blank areas**: what the original lens never saw is black from a new camera. A camera view’s bar says how much of the frame is blank at the playhead, a switch hatches it, and the shot’s check has the line and a graph (a click jumps there).
-- **A reshoot in Clip Gen**: the new camera goes as `@video1` and the original as `@video2` by itself, cut to the same moments, with a line that asks for the camera from the first and the people, the place and the light from the second, and for the black areas to be painted. Your own videos start at `@video3`. Where two videos do not fit the engine at the clip’s length, the take goes alone and the line says why.
+- **A reshoot in Clip Gen**: the new camera goes as `@video1` and the original as `@video2` by itself, cut to the same moments, with a line that asks for the camera from the first and the people, the place and the light from the second. It starts as its **depth pass** (the pair’s switch reads **depth**). Switch it to **video** to send the new camera’s picture: the line then also asks for the black areas to be painted. Your own videos start at `@video3`. Where two videos do not fit the engine at the clip’s length, the take goes alone and the line says why.
 - **still → Image Edit**: first in a camera view’s menu in a reshoot. The frame at the playhead lands in the Library and opens in the Image Editor with the line “Paint the black areas with what belongs there. Keep everything else exactly as it is.” in the change box. A **blank** switch hatches those areas over the picture. Nothing generates until you press Generate.
 
 ### Subtitles

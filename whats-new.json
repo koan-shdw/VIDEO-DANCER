@@ -2,8 +2,8 @@
  "app": "Video Dancer",
  "versions": [
   {
-   "v": "0.39.0",
-   "date": "2026-12-02",
+   "v": "0.39.1",
+   "date": "2026-12-03",
    "lines": [
     "Reshoot: right-click a video in the Library, a clip in the Bin, a take or a timeline block → reshoot, or drop a video on the previs studio. The app reads how far every pixel is and where the lens was, free on your own NVIDIA GPU, and opens the video as a previs you can film again with new cameras. Up to 160 frames in one go. Its two models download from the Models card’s Reshoot row (1.2 GB).",
     "Blank areas: what the original lens never saw is black from a new camera. A camera view’s bar says how much of the frame is blank at the playhead, a switch hatches it, and the shot’s check has the line and a graph you can click.",
@@ -14,7 +14,8 @@
     "Iris-Z small makes depth on your own NVIDIA GPU, free. A depth model row in the Effects panel’s mask section picks the model and its size, ↻ again remakes a depth pass with it, and make depth video has a second line that runs on this PC. It downloads from the Models card (about 21 GB).",
     "MiniMax H3-Image on your own NVIDIA GPU, free, under Krea 2: text to image at 4, 8 or 16 megapixels in Image Gen, and edits in the Image Editor with your image plus up to 15 references, named Picture 1 and on. The rewrite switch runs its prompt expander first. Its licence covers the world except the EU, the UK, South Korea and the USA.",
     "ACE Studio writes scores, on Windows: pick ACE Studio in the Score card and the span’s footage, your style and every beat go to the ACE Studio app on this PC, whose Video Composer writes the music on your ACE credits. The music comes back as a take. open in ACE Studio, on the timeline block or the Library tile, opens its project there, and a save comes back as a new take.",
-    "Previs: every previs take gets a depth video, and Clip Gen sends a previs as cards, video or depth. The scene check is measured in the bake: the whole list sits in the studio’s Inspector and the preflight names the camera’s faults. An element set to effect is left out of the check."
+    "Previs: every previs take gets a depth video, and Clip Gen sends a previs as cards, video or depth. The scene check is measured in the bake: the whole list sits in the studio’s Inspector and the preflight names the camera’s faults. An element set to effect is left out of the check.",
+    "A reshoot starts on depth in Clip Gen: the new camera goes as its depth pass, with the original as video 2. Its switch still sends video or cards. A previs with no video in it starts on video, as before."
    ]
   },
   {
