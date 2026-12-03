@@ -2,6 +2,19 @@
  "app": "Video Dancer",
  "versions": [
   {
+   "v": "0.40.0",
+   "date": "2026-12-03",
+   "lines": [
+    "MAGI-2, Sand AI’s video model, is in Clip Gen: 4 to 30 seconds at 1080p, its sound made with the picture. Words alone, a start frame with an optional end frame, or up to 10 pictures, 5 videos and 5 sounds as references.",
+    "VIA picks who runs it: Sand AI on your own Sand AI key at $0.08 a second, your Higgsfield login in the Bridge on its plan credits, or a Higgsfield API key. Not proven live yet: the first take on each is the test.",
+    "Sand AI is a new supplier: paste its key in Settings or the setup wizard. Get a key ↗ opens platform.sand.ai.",
+    "A rewrite switch in Clip Gen, beside the seed: on, MAGI-2 on Sand AI rewrites your prompt before it renders; off sends your words exactly. Greyed on every other model.",
+    "MAGI-2 reads its references by the order sent, so a mention goes out as Image 1, Video 1 or Audio 1.",
+    "The Video Editor’s re-gen runs on MAGI-2 too: the source rides as a video reference, and the length, size and aspect dials show MAGI-2’s own values.",
+    "Sand AI has no cancel: ✕ in the Queue ends the wait, and a job that finishes anyway lands the next time the project opens."
+   ]
+  },
+  {
    "v": "0.39.1",
    "date": "2026-12-03",
    "lines": [

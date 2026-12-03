@@ -8,7 +8,17 @@
 > expand only when the user asks. The user may be mid-task inside the app. Prefer "click X,
 > then Y" over theory.
 
-*Covers Video Dancer v0.39.1 (2026-12-03).*
+*Covers Video Dancer v0.40.0 (2026-12-03).*
+
+## New in 0.40.0
+
+- MAGI-2, Sand AI’s video model, is in Clip Gen: 4 to 30 seconds at 1080p, its sound made with the picture. Words alone, a start frame with an optional end frame, or up to 10 pictures, 5 videos and 5 sounds as references.
+- VIA picks who runs it: Sand AI on your own Sand AI key at $0.08 a second, your Higgsfield login in the Bridge on its plan credits, or a Higgsfield API key. Not proven live yet: the first take on each is the test.
+- Sand AI is a new supplier: paste its key in Settings or the setup wizard. Get a key ↗ opens platform.sand.ai.
+- A rewrite switch in Clip Gen, beside the seed: on, MAGI-2 on Sand AI rewrites your prompt before it renders; off sends your words exactly. Greyed on every other model.
+- MAGI-2 reads its references by the order sent, so a mention goes out as Image 1, Video 1 or Audio 1.
+- The Video Editor’s re-gen runs on MAGI-2 too: the source rides as a video reference, and the length, size and aspect dials show MAGI-2’s own values.
+- Sand AI has no cancel: ✕ in the Queue ends the wait, and a job that finishes anyway lands the next time the project opens.
 
 ## New in 0.39.1
 
@@ -407,9 +417,12 @@ connected; any one supplier unlocks cloud rendering.
   16:9. A connected ModelArk gets an `ARK ↗` console chip in the header.
 - **Astria.** Seedance 2 on Astria plan credits: text-to-video and first/last-frame i2v. No
   reference images over their API.
-- **Higgsfield (key).** Their developer API still doesn't serve Seedance; use the Bridge login
-  below instead. The key field stays for the day their API ships it. A connected key gets an
-  `HF ↗` chip.
+- **Higgsfield (key).** Runs MAGI-2 through Higgsfield's API at $0.08 a second, one job at a
+  time. Their page lists the model as "Contact sales": a key without it is refused. Not proven
+  live yet. Their developer API still doesn't serve Seedance; use the Bridge login below for
+  that. A connected key gets an `HF ↗` chip.
+- **Sand AI.** MAGI-2 on its maker's own API: pay-per-use in dollars, $0.08 a second, five jobs
+  at once. Key at platform.sand.ai (API keys). Not proven live yet. No chip in the header.
 - **Google AI (Gemini).** Runs Gemini Omni Flash 1.2 in Clip Gen and the Video Editor (edit and
   extend), billed by Google on this key. Lets the Co-Director WATCH video: ask "how's the latest render?" and
   it hands the take to Gemini Flash and answers from what it saw. Score Gen's compose reads the
@@ -448,8 +461,9 @@ and renders spend that account's subscription credits. No API keys anywhere on t
   one stacked bar of who holds what share, and estimated render minutes at 480/720/1080
   (marked est; estimates sharpen as real renders teach real rates).
 - **Engines**: every login adds its Seedance rows to the model dropdown as "(... Bridge)"
-  picks. **Bridge (auto)** spends from whichever logged-in account holds the most credit, and
-  the Queue names the account it picked.
+  picks, and a Higgsfield login adds MAGI-2 (Higgsfield Bridge). **Bridge (auto)** spends from
+  whichever logged-in account holds the most credit, and the Queue names the account it
+  picked. MAGI-2 has no Bridge (auto) pick.
 - **The conversation**: while a Bridge render runs, the app and the supplier talk in faint
   speech bubbles behind the Queue: the ask, the reply, the job accepted, in plain words.
 - **Claude answers questions**: some suppliers reply with a question instead of a render (a
@@ -669,13 +683,33 @@ pinned into every prompt.
 - **Seedance 2 / 2.5 (Bridge)**: the auto pick. The model is fixed; the app spends from
   whichever logged-in Bridge account holds the most credit and the Queue names it.
 - **MODEL · VIA**: the dropdown is split in two: MODEL picks the model, VIA picks who runs it
-  (fal, ModelArk, Astria, a Bridge login, or Bridge auto). The via pick is remembered per
-  model. A pick the app can't honor refuses before spending; it never reroutes on its own.
+  (fal, ModelArk, Astria, Sand AI, the Higgsfield API, a Bridge login, or Bridge auto). The
+  via pick is remembered per model. A pick the app can't honor refuses before spending; it
+  never reroutes on its own.
 - **Gemini Omni Flash 1.2 (Google key)**: text-to-video, ref2v (up to 6 image refs, named
   "Image 1", "Image 2"; up to 3 video refs of 3 s each, named "Video 1", one only on a clip over
   10 s), i2v with an optional end frame (on clips of 10 s or less). 360p to 4K, 16:9 or 9:16,
   3–15s, audio always on (steer it in the prompt: "no dialogue", "calm music"). Prose prompts.
   It also powers the Video Editor's EDIT and EXTEND modes.
+- **MAGI-2 (Sand AI)**: Sand AI's video model on your Sand AI key. 4 to 30 whole seconds, 1080p
+  only, 16:9, 9:16, 1:1, 4:3, 3:4 or 21:9, its sound made with the picture (an **audio**
+  switch). Text-to-video, i2v with an optional end frame, or ref2v: up to 10 pictures, 5 videos
+  and 5 sounds, 20 files in all; a video or a sound of 2 s at least, 30 s of each kind in all;
+  a video reference is an MP4 or a MOV. It reads references by the order sent, so a mention
+  goes out as "Image 1", "Video 1", "Audio 1". Prose prompts. A seed, and a **rewrite** switch
+  beside it in Clip Gen: on (the default), MAGI-2 rewrites the prompt before it renders; off
+  sends the words exactly; the switch is greyed, with the reason, on every other model. $0.08
+  a second. Five jobs at once. No cancel on Sand AI: ✕ in the Queue ends the app's wait, and a
+  job that finishes anyway is collected the next time the project opens. "auto" is not a
+  MAGI-2 length or aspect: the form asks for a pick. Not proven live yet.
+- **MAGI-2 (Higgsfield Bridge)**: the same model through a Higgsfield LOGIN (Bridge panel,
+  §3), on that account's plan credits, with no dollar estimate. One MAGI-2 job at a time. No
+  seed and no audio switch. Not proven live yet: the first take is the test.
+- **MAGI-2 (Higgsfield)**: the same model through a Higgsfield API key (Settings), $0.08 a
+  second, one job at a time, with a seed and the audio switch. A video reference must be an
+  mp4. Higgsfield lists the model as "Contact sales": a key without it is refused. Not proven
+  live yet.
+- **MAGI-2 has no edit, extend or lip-sync**: in the Video Editor it re-gens only.
 - **MiniMax H3 (local)**: the second local video engine, on the same bundled engine as LTX.
   Installs from its own area of the Models card; refs, 4 to 15 seconds, an upscale switch, and
   LoRAs from the Image Gen side panel (it sits beside Clip Gen for the local engines). Its own
@@ -1255,9 +1289,12 @@ clips.)
     up to 30 seconds in all. A video it made itself continues from its session on Google.
   - **lip-sync**: re-times the mouths to a voice, no words. When the voice and video lengths
     differ: cut off, loop, bounce, silence or remap.
-  - **re-gen** (Seedance): the source rides as `@video1` with the full reference suite around
+  - **re-gen** (Seedance, MAGI-2): the source rides as `@video1` with the full reference suite around
     it: image refs, extra videos, audio windows, plus output duration / resolution / aspect
     (up to 1080p on Seedance 2.5). Runs on fal or on your Higgsfield Bridge login (Seedance 2 / 2.5).
+    MAGI-2 re-gens on Sand AI, your Higgsfield login or a Higgsfield API key: the source rides
+    as a video reference, the dials show MAGI-2's own lengths, size and aspects, and the window
+    still takes up to 15 seconds. No rewrite switch there.
 - **The bar** under the picture shows the video's frames with play, mute and timecode on one
   row; the window's brackets stay dim until it is trimmed.
 - **Every generation is a take card** in the **takes** sidebar (the Image Editor's grammar).
@@ -1384,6 +1421,7 @@ Ctrl on a flush edge = rolling trim. All suppressed while typing in a field.
 
 Unsigned installers; macOS has no auto-update. Seedance 2.5 is token-billed, so its price is
 an estimate that assumes 16:9. ModelArk video refs aren't wired; Higgsfield's developer API has
-no Seedance engine yet (the Bridge login does). Video edits (EDIT mode) come back fixed at 720p / 16:9 / 24fps and window sources
+no Seedance engine yet (the Bridge login does). MAGI-2 is not proven live yet on any of its
+three ways, has no edit, extend or lip-sync, and a Sand AI job cannot be cancelled. Video edits (EDIT mode) come back fixed at 720p / 16:9 / 24fps and window sources
 longer than 10s. Waiting queue jobs don't auto-resume after a quit (they persist and offer a
 re-queue; a render already sent to the supplier is rescued).

@@ -29,7 +29,7 @@ Let's start by tackling the biggest headache: managing references. In tools like
 
 Local-first. Your files, your disk. And every way to render, side by side in one dropdown:
 
-- **Seedance 2 and 2.5** through fal, ByteDance's own ModelArk, Astria, or your **Bridge logins** (Higgsfield, Runway, Magnific, Pika: sign into the account, renders spend its subscription credits, no API key). Plus **Gemini Omni Flash 1.2** straight from Google on your own key.
+- **Seedance 2 and 2.5** through fal, ByteDance's own ModelArk, Astria, or your **Bridge logins** (Higgsfield, Runway, Magnific, Pika: sign into the account, renders spend its subscription credits, no API key). Plus **Gemini Omni Flash 1.2** straight from Google on your own key, and **MAGI-2** on your Sand AI key or your Higgsfield account.
 - **LTX 2.5 locally**, free on your own NVIDIA GPU, sound included, with a live **lora shelf**: browse Civitai, pull the official Lightricks adapters, drop in your own files, stack them with strength sliders.
 - **Krea 2 locally**, image generation on the same GPU: two refs (scene and subject), a LoRA stack, a sidebar that reads your LoRA folders and browses Civitai, and a PNG reader that lifts the prompt and LoRAs out of any Comfy render.
 - **Bridge (auto)** spends from whichever of your logged-in accounts holds the most credit, and the Bridge panel shows the whole pool: every account's balance, one stacked bar, estimated render minutes.
@@ -227,6 +227,7 @@ Open a single clip to build and generate it. Set the model, mode, and output, wr
 - **Mode (ref2v or i2v)**: switch between reference-to-video and image-to-video. Modes a model doesn't support are greyed out, and your images carry across the switch (the first reference becomes the start frame, and back again).
 - **Output controls**: duration, resolution, and aspect come from the model's real capability list. An "auto" duration is treated as 5 seconds and flagged.
 - **Generate audio**: toggle native audio, or it forces on and reads "audio: always on" for models that require it.
+- **Rewrite**: a switch beside the seed. On, MAGI-2 on Sand AI rewrites your prompt before it renders; off sends your words exactly. It is greyed, with the reason, on every other model.
 - **Freeform prompt**: a resizable box that detects @mentions, collects @-titled references for you, and accepts dropped images and take chips.
 - **@mention autocomplete**: type "@" for up to eight matching Library titles. Pick one to insert it and add it as a reference.
 - **Drag an image into the prompt**: drops the @title at your cursor and adds the reference.
@@ -311,7 +312,7 @@ Every render is a take. Keep them all, compare them, and pick a keeper, without 
 
 ## Models
 
-Every way to render, side by side in one dropdown. **MODEL** picks the model; **VIA** picks who runs it (fal, ModelArk, Astria, Venice, a Bridge login, or Bridge auto). The via choice is remembered per model, and a pick the app can't honor refuses before a cent moves; it never reroutes on its own.
+Every way to render, side by side in one dropdown. **MODEL** picks the model; **VIA** picks who runs it (fal, ModelArk, Astria, Venice, Sand AI, the Higgsfield API, a Bridge login, or Bridge auto). The via choice is remembered per model, and a pick the app can't honor refuses before a cent moves; it never reroutes on its own.
 
 - **Seedance 2 (fal, ref2v)**: up to nine reference images, plus @video and @audio reference slots.
 - **Seedance 2 (fal, i2v)**: a start frame plus an optional end frame.
@@ -320,6 +321,8 @@ Every way to render, side by side in one dropdown. **MODEL** picks the model; **
 - **Seedance 2 (Astria)**: text-to-video and first/last-frame i2v on Astria plan credits.
 - **Seedance 2 / 2.5 (Bridge logins)**: through your Higgsfield, Runway, Magnific or Pika account (see Bridge below).
 - **Gemini Omni Flash 1.2 (your Google key)**: text-to-video, ref2v (up to six image refs, and three video refs of three seconds each, one on a clip over 10 seconds), i2v with an optional end frame (on clips of 10 seconds or less). 360p to 4K, 3–15 seconds, audio always on, no seed. It's also the engine behind vid2vid, and it extends a clip by 3 to 10 seconds.
+- **MAGI-2 (Sand AI, Higgsfield Bridge, Higgsfield API)**: Sand AI's video model. 4 to 30 seconds at 1080p in 16:9, 9:16, 1:1, 4:3, 3:4 or 21:9, its sound made with the picture. Text-to-video, a start frame with an optional end frame, or references: up to 10 pictures, 5 videos and 5 sounds (20 files in all; a video or a sound of 2 seconds at least, 30 seconds of each kind in all). It reads references by the order sent, so a mention goes out as Image 1, Video 1 or Audio 1. Not proven live yet: the first take on each of the three is the test.
+- **MAGI-2's three ways**: on your **Sand AI key**, $0.08 a second, with a seed, the sound switch and the **rewrite** switch, five jobs at once. On your **Higgsfield login** (Bridge), that account's plan credits, one MAGI-2 job at a time, no seed. On a **Higgsfield API key**, $0.08 a second, one job at a time; Higgsfield lists the model as "Contact sales", and a key without it is refused. Sand AI has no cancel: ✕ in the Queue ends the wait, and a job that finishes anyway lands the next time the project opens.
 - **Models folder**: **change** at the top of the Models card picks where downloads go. It applies on the next start; files already there stay where they are.
 - **LTX 2.5 (local)**: renders on your own NVIDIA GPU, free, sound included. The Models panel installs everything once: a private Python runtime, the engine, and your pick of sizes from quality (int8) down to minimum (Q2), plus the full dev bf16 model. Multi-subject reference images ride in through MSR.
 - **MiniMax H3 (local)**: a second video engine on your own NVIDIA GPU, installed from its own area of the Models card. Refs, 4 to 15 seconds, an upscale switch, and LoRAs from the same side panel Image Gen uses.
@@ -357,7 +360,7 @@ The roll of the dice, tamed. When a take is 90% there, you don't burn money re-r
 
 - **Ways in**: hit **⑂** on any take in Clip Gen or on a rendered block on the timeline, or right-click a Library video → **⑂ edit v2v**. The Video Editor opens with that video as the source, and a trimmed block's trims ride in as the edit window.
 - **The window**: edits take up to 15 seconds at a time. The bar under the picture shows the video's frames, with play, mute and timecode on one row. Drag the edges of the amber window to trim it, the middle to slide it. Only the window uploads.
-- **Model, via and mode**: Clip Gen's model and via rows, then the mode. **edit** is a frame-true word edit of the window, prompt only (Kling O3 Edit keeps the original audio; call the source @Video1). **extend** adds 3 to 10 seconds to the end (pick the length or leave it on auto), up to 30 seconds in all. **lip-sync** re-times the mouths to a voice, no words. **re-gen** sends the source to Seedance as @video1 with the full reference suite, on fal or your Higgsfield Bridge login. Switching keeps every input; ones the model can't use grey out.
+- **Model, via and mode**: Clip Gen's model and via rows, then the mode. **edit** is a frame-true word edit of the window, prompt only (Kling O3 Edit keeps the original audio; call the source @Video1). **extend** adds 3 to 10 seconds to the end (pick the length or leave it on auto), up to 30 seconds in all. **lip-sync** re-times the mouths to a voice, no words. **re-gen** sends the source to Seedance as @video1 with the full reference suite, on fal or your Higgsfield Bridge login, or to MAGI-2 as a video reference, on any of its three ways, with MAGI-2's own lengths, size and aspects on the dials. Switching keeps every input; ones the model can't use grey out.
 - **Words work best short**: ending with "Keep everything else the same." protects the rest of the shot.
 - **Takes in a sidebar**: every generation is a take card in the **takes** sidebar, the source first, each branch under "from original" or "from T1". Click a card and Generate branches from it. Nothing touches the Bin or Library until you take a result out.
 - **Keep a result**: drag its card onto empty Bin space (a new clip), onto a clip card (a new take) or onto the timeline (a new clip at the drop point). Right-click a card for the same bakes, including **bake → Library videos**, where the result can become `@video1` for the next generation.
@@ -561,6 +564,7 @@ Bring your own keys, watch your fal balance live, and keep everything stored on 
 - **fal API key**: used for both video and image generation, stored locally.
 - **fal admin key**: a billing-scope key that powers the live credit balance.
 - **Astria API key**: Seedance 2 on your Astria plan credits (see Models above).
+- **Sand AI API key**: MAGI-2 on Sand AI's own API, billed by Sand AI at $0.08 a second (see Models above). **Get a key ↗** opens platform.sand.ai.
 - **Bridge logins**: no keys at all: the **Bridge panel** signs into Higgsfield, Runway, Magnific and Pika accounts on their own sites, and renders bill those subscriptions' credits (see Generation and models above).
 - **Anthropic API key**: powers the **Co-Director** copilot (or switch it to the Claude Code bridge under Settings → Co-Director). The same lane answers supplier questions on Bridge renders.
 - **Google AI key**: runs Gemini Omni Flash 1.2 in Clip Gen and the Video Editor, and lets the Co-Director watch video and Score Gen compose from footage (Gemini Flash). A **GEM** chip shows what the watching has cost.
@@ -707,6 +711,16 @@ Turn the timeline into a finished MP4. Full re-encode, music mix, and storyboard
 - **Timeline settings**: rename the timeline and set its aspect (16:9, 9:16, 1:1, 4:3, 3:4, or 21:9), with a clip count and total duration.
 
 ---
+
+## New in 0.40.0
+
+- MAGI-2, Sand AI’s video model, is in Clip Gen: 4 to 30 seconds at 1080p, its sound made with the picture. Words alone, a start frame with an optional end frame, or up to 10 pictures, 5 videos and 5 sounds as references.
+- VIA picks who runs it: Sand AI on your own Sand AI key at $0.08 a second, your Higgsfield login in the Bridge on its plan credits, or a Higgsfield API key. Not proven live yet: the first take on each is the test.
+- Sand AI is a new supplier: paste its key in Settings or the setup wizard. Get a key ↗ opens platform.sand.ai.
+- A rewrite switch in Clip Gen, beside the seed: on, MAGI-2 on Sand AI rewrites your prompt before it renders; off sends your words exactly. Greyed on every other model.
+- MAGI-2 reads its references by the order sent, so a mention goes out as Image 1, Video 1 or Audio 1.
+- The Video Editor’s re-gen runs on MAGI-2 too: the source rides as a video reference, and the length, size and aspect dials show MAGI-2’s own values.
+- Sand AI has no cancel: ✕ in the Queue ends the wait, and a job that finishes anyway lands the next time the project opens.
 
 ## New in 0.39.1
 
