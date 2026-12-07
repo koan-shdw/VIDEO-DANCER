@@ -712,6 +712,12 @@ Turn the timeline into a finished MP4. Full re-encode, music mix, and storyboard
 
 ---
 
+## New in 0.40.1
+
+- MiniMax H3 installs again. One file of its essentials had been removed from its download address, so every new install stopped there with “download failed (interrupted)”. Click retry in the Models card: the files already downloaded are kept.
+- A model download the server ends now names the file and the reason on its row: the file is gone from its address, the server refused, the server is limiting downloads, or the server failed.
+- A download that ended on a server fault or on a connection that kept dropping went back to “download” with no message. It now shows its error.
+
 ## New in 0.40.0
 
 - MAGI-2, Sand AI’s video model, is in Clip Gen: 4 to 30 seconds at 1080p, its sound made with the picture. Words alone, a start frame with an optional end frame, or up to 10 pictures, 5 videos and 5 sounds as references.
