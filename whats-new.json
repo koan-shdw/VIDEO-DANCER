@@ -2,6 +2,15 @@
  "app": "Video Dancer",
  "versions": [
   {
+   "v": "0.42.0",
+   "date": "2026-12-08",
+   "lines": [
+    "HappyWan, Alibaba’s new video model, is in Clip Gen: 2 to 45 seconds, up to 1080p, with sound. Start from text, a start and end frame, or picture, video and sound references.",
+    "Run it on fal, Venice, a Higgsfield API key or your Higgsfield login. Each has a faster Prime option.",
+    "The Video Editor can edit and extend videos with HappyWan, and re-gen from them."
+   ]
+  },
+  {
    "v": "0.41.0",
    "date": "2026-12-08",
    "lines": [

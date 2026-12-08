@@ -8,7 +8,13 @@
 > expand only when the user asks. The user may be mid-task inside the app. Prefer "click X,
 > then Y" over theory.
 
-*Covers Video Dancer v0.41.0 (2026-12-08).*
+*Covers Video Dancer v0.42.0 (2026-12-08).*
+
+## New in 0.42.0
+
+- HappyWan, Alibaba’s new video model, is in Clip Gen: 2 to 45 seconds, up to 1080p, with sound. Start from text, a start and end frame, or picture, video and sound references.
+- Run it on fal, Venice, a Higgsfield API key or your Higgsfield login. Each has a faster Prime option.
+- The Video Editor can edit and extend videos with HappyWan, and re-gen from them.
 
 ## New in 0.41.0
 
@@ -420,8 +426,8 @@ plain text where it is not. A banner reminds the user until at least one supplie
 connected; any one supplier unlocks cloud rendering.
 
 - **fal.ai (recommended).** One key powers everything: Seedance 2 (with video and audio
-  references), Seedance 2.5, Kling O3 video edits, and image generation. Gemini Omni Flash 1.2
-  runs on the Google AI key.
+  references), Seedance 2.5, HappyWan (clips, edits and extends), Kling O3 video edits, and
+  image generation. Gemini Omni Flash 1.2 runs on the Google AI key.
   Pay-per-use in dollars. Key at fal.ai → **Settings → Keys** (format `id:secret`). An optional
   fal **admin** (billing-scope) key shows the live $ balance in the header.
 - **BytePlus ModelArk.** Seedance 2 and 2.5 direct from ByteDance: image and audio refs, first/last
@@ -433,7 +439,9 @@ connected; any one supplier unlocks cloud rendering.
   reference images over their API.
 - **Higgsfield (key).** Runs MAGI-2 through Higgsfield's API at $0.08 a second, one job at a
   time. Their page lists the model as "Contact sales": a key without it is refused. Not proven
-  live yet. Their developer API still doesn't serve Seedance; use the Bridge login below for
+  live yet. The same key runs HappyWan and HappyWan Prime (clips, edits and extends) at
+  $0.05 / $0.10 / $0.20 a second by size, one job at a time, not proven live yet either.
+  Their developer API still doesn't serve Seedance; use the Bridge login below for
   that. A connected key gets an `HF ↗` chip.
 - **Sand AI.** MAGI-2 on its maker's own API: pay-per-use in dollars, $0.08 a second, five jobs
   at once. Key at platform.sand.ai (API keys). Not proven live yet. No chip in the header.
@@ -476,9 +484,9 @@ and renders spend that account's subscription credits. No API keys anywhere on t
   one stacked bar of who holds what share, and estimated render minutes at 480/720/1080
   (marked est; estimates sharpen as real renders teach real rates).
 - **Engines**: every login adds its Seedance rows to the model dropdown as "(... Bridge)"
-  picks, and a Higgsfield login adds MAGI-2 (Higgsfield Bridge). **Bridge (auto)** spends from
+  picks, and a Higgsfield login adds MAGI-2 and HappyWan (Higgsfield Bridge). **Bridge (auto)** spends from
   whichever logged-in account holds the most credit, and the Queue names the account it
-  picked. MAGI-2 has no Bridge (auto) pick.
+  picked. MAGI-2 and HappyWan have no Bridge (auto) pick.
 - **The conversation**: while a Bridge render runs, the app and the supplier talk in faint
   speech bubbles behind the Queue: the ask, the reply, the job accepted, in plain words.
 - **Claude answers questions**: some suppliers reply with a question instead of a render (a
@@ -717,7 +725,7 @@ pinned into every prompt.
 - **Seedance 2 / 2.5 (Bridge)**: the auto pick. The model is fixed; the app spends from
   whichever logged-in Bridge account holds the most credit and the Queue names it.
 - **MODEL · VIA**: the dropdown is split in two: MODEL picks the model, VIA picks who runs it
-  (fal, ModelArk, Astria, Sand AI, the Higgsfield API, a Bridge login, or Bridge auto). The
+  (fal, ModelArk, Astria, Venice, Sand AI, the Higgsfield API, a Bridge login, or Bridge auto). The
   via pick is remembered per model. A pick the app can't honor refuses before spending; it
   never reroutes on its own.
 - **Gemini Omni Flash 1.2 (Google key)**: text-to-video, ref2v (up to 6 image refs, named
@@ -744,6 +752,29 @@ pinned into every prompt.
   mp4. Higgsfield lists the model as "Contact sales": a key without it is refused. Not proven
   live yet.
 - **MAGI-2 has no edit, extend or lip-sync**: in the Video Editor it re-gens only.
+- **HappyWan (fal)**: Alibaba's video model after Wan 3.0, on your fal key. 2 to 45 whole
+  seconds or **auto** (the model picks, up to 45 s), 480p / 720p / 1080p, 16:9, 9:16, 1:1, 4:3,
+  3:4, 21:9 or auto, its sound made with the picture (an **audio** switch), no seed.
+  Text-to-video, i2v with an optional end frame, or ref2v: up to 50 pictures, 10 videos and 10
+  sounds, 70 files in all; a video or a sound of 2 to 45 s, 45 s of each kind in all. It takes
+  Seedance 2.5's sectioned prompt, the clay previs control and the **中 chinese** switch, and
+  reads references by the order sent, so a mention goes out as "Image 1", "Video 1", "Audio 1".
+  $0.05 / $0.10 / $0.20 a second at 480p / 720p / 1080p, and a video sent is billed by the
+  second at the same rate. On **auto** the estimate shows the most it can cost ("≤") and the
+  ledger books the length that came back. A take that comes back smaller than the size picked
+  says so on its queue row (fal's own pages disagree on whether it serves 1080p). Not proven
+  live yet.
+- **HappyWan (Venice)**: the same model on a Venice key. 2 to 45 s, no auto length. Media rides
+  inside the request, 25 MB a file. No dollar estimate: Venice quotes the price, shown on the
+  queue row before it submits. Not proven live yet.
+- **HappyWan (Higgsfield)**: the same model through a Higgsfield API key (Settings), at fal's
+  prices, one job at a time, no auto length. Not proven live yet.
+- **HappyWan (Higgsfield Bridge)**: the same model through a Higgsfield LOGIN (Bridge panel,
+  §3), on that account's plan credits, with no dollar estimate. No auto length. Proven live on
+  2026-12-08: a 30-second 720p take with four picture references landed.
+- **HappyWan Prime**: each of the four has a Prime row: the same model, faster and dearer
+  ($0.068 / $0.14 / $0.28 a second on fal and on the Higgsfield key).
+- **HappyWan in the Video Editor**: edit, extend and re-gen. No lip-sync.
 - **MiniMax H3 (local)**: the second local video engine, on the same bundled engine as LTX.
   Installs from its own area of the Models card; refs, 4 to 15 seconds, an upscale switch, and
   LoRAs from the Image Gen side panel (it sits beside Clip Gen for the local engines). Its own
@@ -1181,7 +1212,8 @@ a running job is already billing, so cancelling is best-effort.
   down by hand.
 - **SAVES FAILING banner**: a failing disk save is impossible to miss and clears when a save
   lands. Projects living in cloud-synced folders get a one-time notice.
-- **Chinese for Seedance**: a Seedance render sends its prompt in Chinese, translated through the
+- **Chinese for Seedance and HappyWan**: a Seedance or HappyWan render sends its prompt in
+  Chinese (one switch covers both), translated through the
   Co-Director's route; the English stays the recipe and the take keeps what was sent. Clip Gen's
   generated box has **EN | 中** tabs to see what goes out, and **中 chinese on/off** to send English.
 - **Costs**: every engine shows a dollar estimate before rendering; ModelArk and Seedance 2.5
@@ -1310,7 +1342,8 @@ clips.)
 - **Ways in**: **⑂** on any take (Clip Gen take row, or a rendered timeline block), or
   right-click a Library video → **⑂ edit v2v**. The tree opens rooted on that video. A timeline
   block's trims ride in as the edit window.
-- **The window**: edits take up to 15 seconds at a time. Slide the amber window along the
+- **The window**: edits take up to 15 seconds at a time (a HappyWan edit or extend takes 2 to
+  45). Slide the amber window along the
   source (drag the edges to trim, drag the middle to move) to pick exactly which part gets
   edited. Only the windowed piece uploads.
 - **Model, via and mode**: Clip Gen's model and via rows, then the mode. Switching keeps every
@@ -1319,16 +1352,23 @@ clips.)
     everything else the same."* Gemini Omni Flash 1.2 on the Google key, up to 15 seconds,
     360p to 4K out, roughly $0.08 per second all-in at 720p; Kling O3 Edit, 3 to 15 seconds,
     keeps the original audio, call the source @Video1, about $0.17 per output second.
+    HappyWan, on fal, Venice or a Higgsfield API key: a window of 2 to 45 seconds, 480p to
+    1080p out, the same length back with its sound made again; $0.10 a second at 720p on fal
+    and Higgsfield, and the source is billed by the second too.
   - **extend**: adds 3 to 10 seconds to the end of the video (a length, or auto), prompt only,
     up to 30 seconds in all. A video it made itself continues from its session on Google.
+    HappyWan, on fal, Venice or a Higgsfield API key, adds 2 to 45 seconds (auto on fal
+    only) and the new part comes back on its own, as its own take: drag it to the timeline
+    behind the source.
   - **lip-sync**: re-times the mouths to a voice, no words. When the voice and video lengths
     differ: cut off, loop, bounce, silence or remap.
-  - **re-gen** (Seedance, MAGI-2): the source rides as `@video1` with the full reference suite around
+  - **re-gen** (Seedance, MAGI-2, HappyWan): the source rides as `@video1` with the full reference suite around
     it: image refs, extra videos, audio windows, plus output duration / resolution / aspect
     (up to 1080p on Seedance 2.5). Runs on fal or on your Higgsfield Bridge login (Seedance 2 / 2.5).
     MAGI-2 re-gens on Sand AI, your Higgsfield login or a Higgsfield API key: the source rides
     as a video reference, the dials show MAGI-2's own lengths, size and aspects, and the window
-    still takes up to 15 seconds. No rewrite switch there.
+    still takes up to 15 seconds. No rewrite switch there. HappyWan re-gens the same way, on
+    fal, Venice, a Higgsfield API key or your Higgsfield login.
 - **The bar** under the picture shows the video's frames with play, mute and timecode on one
   row; the window's brackets stay dim until it is trimmed.
 - **Every generation is a take card** in the **takes** sidebar (the Image Editor's grammar).
@@ -1456,6 +1496,6 @@ Ctrl on a flush edge = rolling trim. All suppressed while typing in a field.
 Unsigned installers; macOS has no auto-update. Seedance 2.5 is token-billed, so its price is
 an estimate that assumes 16:9. ModelArk video refs aren't wired; Higgsfield's developer API has
 no Seedance engine yet (the Bridge login does). MAGI-2 is not proven live yet on any of its
-three ways, has no edit, extend or lip-sync, and a Sand AI job cannot be cancelled. Video edits (EDIT mode) come back fixed at 720p / 16:9 / 24fps and window sources
+three ways, has no edit, extend or lip-sync, and a Sand AI job cannot be cancelled. HappyWan is proven on the Higgsfield login only: fal, Venice and the Higgsfield key await a first take. Video edits (EDIT mode) come back fixed at 720p / 16:9 / 24fps and window sources
 longer than 10s. Waiting queue jobs don't auto-resume after a quit (they persist and offer a
 re-queue; a render already sent to the supplier is rescued).
