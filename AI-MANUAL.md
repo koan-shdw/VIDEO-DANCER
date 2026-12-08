@@ -8,7 +8,15 @@
 > expand only when the user asks. The user may be mid-task inside the app. Prefer "click X,
 > then Y" over theory.
 
-*Covers Video Dancer v0.40.1 (2026-12-07).*
+*Covers Video Dancer v0.41.0 (2026-12-08).*
+
+## New in 0.41.0
+
+- Suno is in Score, on your own Suno account: log in on the Bridge panel, no API key. A render spends your Suno plan’s credits and makes two takes, and both land. Your style prompt is Suno’s style, the beats ride in it as arrangement notes, and lyrics sing when instrumental is unticked. 15 seconds to 6 minutes.
+- Suno Speech (beta) is in the Voice card on the same login: it reads the line in the voice you describe or in one of your Suno voices, with an optional music bed.
+- A Suno take comes in as a download, so it needs a Suno plan with downloads. On a plan without them (Free) the card says so before anything is made, and no credits are spent. Where your plan counts download credits, bringing a take in uses one. Not proven live yet: the first take that lands is the test.
+- A Suno take keeps its Suno song. Double-click its score block (it wears a SUNO tag), or use open in Suno on the block, the Library tile or the take’s row: the song’s page opens on suno.com, with Suno Studio a step away on the plans that have it. A song you make there comes back as a new take when you say yes.
+- bring in a song from Suno…, on the right-click of any score or voice set to a Suno engine, picks one of your newest Suno songs as a new take. A render Suno made but did not hand over is fetched that way, not made again.
 
 ## New in 0.40.1
 
@@ -462,7 +470,8 @@ and renders spend that account's subscription credits. No API keys anywhere on t
   their paid tiers; the rows say so plainly), Artlist and ElevenLabs (their login goes through
   the app's own public page; not proven live yet), Morphic (its login goes through the app's
   own public page) and PromptWise (a PromptWise plan required): sign in only, no models yet,
-  not proven live yet.
+  not proven live yet. Suno (login proven live): music in Score and speech in Voice (§4). Its
+  credits show on its row and stay out of the video pool.
 - **The pool**: the top of the panel shows each account's credits in the supplier's own words,
   one stacked bar of who holds what share, and estimated render minutes at 480/720/1080
   (marked est; estimates sharpen as real renders teach real rates).
@@ -570,6 +579,25 @@ the Co-Director panel header; the **Tether** is a small floating window (Shift+D
   renders small and goes to its Video Composer with the style and every beat, and the music comes
   back as a take with its ACE project. **open in ACE Studio**, on the timeline block or the
   Library tile, opens that project there; a save comes back as a new take.
+  **Suno** runs on your own Suno account through its LOGIN in the Bridge panel (§3): no API key,
+  your Suno plan's credits, and every take is also saved in your Suno library. One render makes
+  two takes and both land. The style prompt is Suno's style (1000 characters at most), the beats
+  ride in it as arrangement notes, lyrics sing when instrumental is unticked, and the length is 15
+  to 360 seconds. A take comes in as a download, so it needs a Suno plan with downloads: on a plan
+  without them (Free) the card refuses before anything is made, and no credits are spent.
+  **Suno Speech (beta)** in Voice uses the same login: it reads the test line in the voice you
+  describe or in one of your Suno voices, with an optional music bed, two takes a render.
+  A Suno take keeps its Suno song. **Double-click its score block** on the timeline (it wears a
+  SUNO tag), or use **open in Suno** on the block's or the Library tile's right-click, or on the
+  take's row in the Score or Voice card: the song's page opens on suno.com in your browser, and
+  Suno Studio is a step from there on the plans that have it (Premier). Suno's editor is a web
+  page, so nothing made there is watched: what you make is a NEW song in your Suno library. Back
+  in Video Dancer it asks "a new song was made in Suno, want to import it?" and yes lands it as a
+  new take; **bring in a song from Suno…** on the same right-click picks one of your newest songs
+  by hand. Either way the song comes in as a download, under your Suno plan's rules.
+  That line is also on any score or voice SET to a Suno engine, takes or none: when Suno made a
+  render and its download did not come through (the Queue row says so, with the song's link),
+  right-click the score in the Library and bring the song in there. It is not made again.
   Compose's watching and Co-Director connections are separate from music generation credits.
   **Queue** freezes the current beats and settings. Sonilo scores the selected span directly;
   its beats remain notes. ElevenLabs supports lyrics with instrumental unticked. Its plan keeps

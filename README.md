@@ -572,6 +572,7 @@ Bring your own keys, watch your fal balance live, and keep everything stored on 
 - **ElevenLabs key**: the Music v2 score door.
 - **Score VIA**: Score Gen shows whether the selected model uses fal credits, ElevenLabs music credits or a local runtime. Missing keys are explained before rendering. Installed local models leave the editor in front when selected.
 - **ACE Studio (Windows)**: a score engine that runs the ACE Studio app on this PC. The span renders small and goes to its Video Composer with your style and every beat; the music comes back as a take, on your ACE credits. **open in ACE Studio**, on the timeline block or the Library tile, opens the take's project there, and a save comes back as a new take.
+- **Suno (your Suno account)**: a score engine and, in the Voice card, **Suno Speech (beta)**, both on your Suno LOGIN in the Bridge panel: no API key, your Suno plan's credits, two takes a render. A take comes in as a download, so it needs a Suno plan with downloads; on Free the card says so before anything is made. **open in Suno**, on the timeline block, the Library tile or the take's row, opens the take's song on suno.com, and a song made there comes back as a new take. **bring in a song from Suno…** picks one of your newest Suno songs by hand. Not proven live yet: the first take that lands is the test.
 - **Score the selected span**: select the score block before composing or using Sonilo. Compose watches that span once, writes musical beats and sets the recipe length to match. Existing beats get a duplicate. Queued score jobs retain the settings you submitted. ElevenLabs supports lyrics in vocal mode and keeps the requested plan duration.
 - **Take colors stay put**: Score and Voice color stripes remain visible when a different take becomes keeper.
 - **Enter saves** in any key field.
@@ -711,6 +712,14 @@ Turn the timeline into a finished MP4. Full re-encode, music mix, and storyboard
 - **Timeline settings**: rename the timeline and set its aspect (16:9, 9:16, 1:1, 4:3, 3:4, or 21:9), with a clip count and total duration.
 
 ---
+
+## New in 0.41.0
+
+- Suno is in Score, on your own Suno account: log in on the Bridge panel, no API key. A render spends your Suno plan’s credits and makes two takes, and both land. Your style prompt is Suno’s style, the beats ride in it as arrangement notes, and lyrics sing when instrumental is unticked. 15 seconds to 6 minutes.
+- Suno Speech (beta) is in the Voice card on the same login: it reads the line in the voice you describe or in one of your Suno voices, with an optional music bed.
+- A Suno take comes in as a download, so it needs a Suno plan with downloads. On a plan without them (Free) the card says so before anything is made, and no credits are spent. Where your plan counts download credits, bringing a take in uses one. Not proven live yet: the first take that lands is the test.
+- A Suno take keeps its Suno song. Double-click its score block (it wears a SUNO tag), or use open in Suno on the block, the Library tile or the take’s row: the song’s page opens on suno.com, with Suno Studio a step away on the plans that have it. A song you make there comes back as a new take when you say yes.
+- bring in a song from Suno…, on the right-click of any score or voice set to a Suno engine, picks one of your newest Suno songs as a new take. A render Suno made but did not hand over is fetched that way, not made again.
 
 ## New in 0.40.1
 
