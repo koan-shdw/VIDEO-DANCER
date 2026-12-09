@@ -715,6 +715,11 @@ Turn the timeline into a finished MP4. Full re-encode, music mix, and storyboard
 
 ---
 
+## New in 0.43.1
+
+- LoRAs from Civitai in their own folder now work with MiniMax H3 and LTX.
+- A refused render now says which setting failed.
+
 ## New in 0.43.0
 
 - Film grain is a new effect. The picture is rebuilt from grain, with the grain of 15 real film stocks: Kodak Vision3, Tri-X, Kodachrome, Fuji Velvia and more.

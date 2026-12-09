@@ -2,6 +2,14 @@
  "app": "Video Dancer",
  "versions": [
   {
+   "v": "0.43.1",
+   "date": "2026-12-09",
+   "lines": [
+    "LoRAs from Civitai in their own folder now work with MiniMax H3 and LTX.",
+    "A refused render now says which setting failed."
+   ]
+  },
+  {
    "v": "0.43.0",
    "date": "2026-12-09",
    "lines": [

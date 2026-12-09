@@ -8,7 +8,12 @@
 > expand only when the user asks. The user may be mid-task inside the app. Prefer "click X,
 > then Y" over theory.
 
-*Covers Video Dancer v0.43.0 (2026-12-09).*
+*Covers Video Dancer v0.43.1 (2026-12-09).*
+
+## New in 0.43.1
+
+- LoRAs from Civitai in their own folder now work with MiniMax H3 and LTX.
+- A refused render now says which setting failed.
 
 ## New in 0.43.0
 
