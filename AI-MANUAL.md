@@ -8,7 +8,13 @@
 > expand only when the user asks. The user may be mid-task inside the app. Prefer "click X,
 > then Y" over theory.
 
-*Covers Video Dancer v0.42.0 (2026-12-08).*
+*Covers Video Dancer v0.43.0 (2026-12-09).*
+
+## New in 0.43.0
+
+- Film grain is a new effect. The picture is rebuilt from grain, with the grain of 15 real film stocks: Kodak Vision3, Tri-X, Kodachrome, Fuji Velvia and more.
+- Pick the stock and the film format, Super 8 to IMAX. A smaller format gives bigger grain and a softer picture. Amount, size, colour and softness set the rest, and it takes a mask like every effect.
+- The grain is tied to the picture’s height, so the export shows the grain the Monitor shows.
 
 ## New in 0.42.0
 
@@ -947,9 +953,16 @@ filmstrip frames filling the blocks edge to edge.
   **lens blur**, **air**, **push**, **colour** rows, **scan lines**, **tracking roll**,
   **vhs glow**, **chroma bleed**, **chroma shift**, **tape noise**, **dropouts**, **jitter**,
   **head switching**, **colour degrade**, **ink outlines**, **motion echo**,
-  **depth fog**, **depth slit-scan**, **datamosh**, and **subject / depth masks**, each with blend
-  modes. Every effect has its own **mask** row (off, subject (AI), depth (AI)) with its own
-  settings; off is the whole picture. The mask section's **depth model** row picks what makes the
+  **depth fog**, **depth slit-scan**, **datamosh**, **film grain**, and **subject / depth masks**,
+  each with blend modes. Every effect has its own **mask** row (off, subject (AI), depth (AI)) with
+  its own settings; off is the whole picture. **Film grain** rebuilds the picture from the grain of
+  a real film stock: a **stock** row (15 stocks: Kodak Vision3 50D, 200T, 250D and 500T, Fuji
+  Eterna Vivid 160, T-Max 100, Double-X, Tri-X 320 and 400, Tri-X Reversal, Kodachrome 25 and 64,
+  Ektachrome 100, Velvia 50, Provia 100F; a black and white stock gives grey grain), a **format**
+  row (Super 8, 16mm, 35mm, 65mm, IMAX: a smaller format gives bigger grain and a softer picture),
+  and **amount**, **size**, **colour** and **softness** sliders (100% amount and size are true to
+  the stock; it starts on Kodak Vision3 500T, 35mm). The mask section's **depth model** row picks
+  what makes the
   depth: Depth Anything V2, or **Iris-Z small** on your own NVIDIA GPU at 512 or 1024 (not on
   disk yet: the button says it downloads first); **↻ again** remakes a depth pass with the pick.
   Scan lines, chroma shift, lens blur, depth fog, datamosh

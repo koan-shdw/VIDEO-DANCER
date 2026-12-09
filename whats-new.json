@@ -2,6 +2,15 @@
  "app": "Video Dancer",
  "versions": [
   {
+   "v": "0.43.0",
+   "date": "2026-12-09",
+   "lines": [
+    "Film grain is a new effect. The picture is rebuilt from grain, with the grain of 15 real film stocks: Kodak Vision3, Tri-X, Kodachrome, Fuji Velvia and more.",
+    "Pick the stock and the film format, Super 8 to IMAX. A smaller format gives bigger grain and a softer picture. Amount, size, colour and softness set the rest, and it takes a mask like every effect.",
+    "The grain is tied to the picture’s height, so the export shows the grain the Monitor shows."
+   ]
+  },
+  {
    "v": "0.42.0",
    "date": "2026-12-08",
    "lines": [
