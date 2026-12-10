@@ -717,7 +717,7 @@ Turn the timeline into a finished MP4. Full re-encode, music mix, and storyboard
 
 ---
 
-## New in 0.44.0
+## New in 0.44.1
 
 - Reshoot with grey clay. Film a still shot again from a new camera and the model follows a clean grey model of the scene: no black holes where the original never looked, painted back in full colour from your footage.
 - On by default with HappyWan and Seedance 2.5. One click on any other video model, not tested there yet.
