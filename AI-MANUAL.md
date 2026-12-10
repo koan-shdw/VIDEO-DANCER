@@ -12,11 +12,10 @@
 
 ## New in 0.44.0
 
-- Grey clay for a reshoot whose camera stood still. Clip Gen can send the scene as a clean grey clay model filmed by your new camera, with the original beside it. The model takes the camera and the layout from the clay, and the people, the place, the light and the colour from the original.
-- On HappyWan and Seedance 2.5 such a reshoot starts on clay. The original’s first and last frame join the pictures, and a line asks for full colour, never grey. The pair’s switch has clay beside video and depth.
-- Clay is one click on every other model that takes a video. The switch and the line under the refs say it is not tested there.
-- The Previs studio shows a reshoot as clay too: footage or clay on the capture’s look row. The first clay of a capture takes a few minutes to build. A camera that moves stays on footage and depth, as before.
-- A download cancelled in the middle of a write could close the app. It no longer does.
+- Reshoot with grey clay. Film a still shot again from a new camera and the model follows a clean grey model of the scene: no black holes where the original never looked, painted back in full colour from your footage.
+- On by default with HappyWan and Seedance 2.5. One click on any other video model, not tested there yet.
+- Previs can show a reshoot as clay too.
+- Fixed: cancelling a download could crash the app.
 
 ## New in 0.43.1
 
