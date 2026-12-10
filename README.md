@@ -187,15 +187,17 @@ Premiere's Lumetri Color in its own **Colour** panel. Right-click a block → **
 - Shots keep the take grammar (flag, colour, disable); the padlock stops every way of moving the shot camera. **Coverage** adds a master, two singles and two overs on two selected subjects in one go.
 - **Export** from the strip: the animatic, storyboard sheets (PDF) or the shot list (CSV). For a model or another tool: the selected shot’s **camera path** (JSON) and, in a reshoot, the capture as a **3D reference** (a splat file a frame with its depth video).
 - **Cards**: a posed still for each camera run, on pages of up to six, sent as storyboard pages instead of the grey video. Clip Gen’s **CARDS** row keeps every version and sends the newest. Stand-ins dress from a character sheet, figures take colours, and a panel key in the prompt says who is who.
-- **Cards, video or depth**: every previs take gets a depth video, and Clip Gen sends a previs as **cards | video | depth**.
+- **Cards, video or depth**: every previs take gets a depth video, and Clip Gen sends a previs as **cards | video | depth**. A reshoot whose camera stood still adds **clay** (see below).
 - **Scene check**: measured in the bake. The whole list sits in the studio’s Inspector, and Clip Gen’s preflight names the camera’s faults. An element set to **effect** is left out of the check.
 - Each card keeps its time and its camera line (`CAM FACING SE | 35 mm | 1.6 m eye level`). Before a render, the preflight says when the cards and the beats disagree. Redraw a set drawn before 0.35.0 to add them.
 - North and east: the studio floor shows N, E, S and W in the work views, with the grid. Send a compass plate (see Sheet Gen) with the cards and the prompt names the plate view behind each card.
 - The Co-Director reads and edits a previs scene with you, builds one from your words, draws its cards and lays it on the PREVIS track under its clip. Send to project carries a previs; export and gens wait for shots still baking.
 - **Reshoot**: film a video again with new cameras. Right-click a video in the Library, a clip in the Bin, a take or a timeline block → **reshoot**, or drop a video on the studio. The app reads how far every pixel is and where the lens was, free on your own NVIDIA GPU, and opens the video as a previs that holds it as a **capture**. One reshoot takes up to 160 frames; a longer video asks which part. Its two models download from the Models card’s **Reshoot** row (1.2 GB).
 - **In a reshoot**: add cameras, key them and cut shots as in any previs. The capture has its own inspector, and its picture runs along its row on the strip. A camera that keeps on or rides the capture picks **its part**: the subject, or the original lens. The **pick** tool sets an orbit’s or a crane’s pivot, or what is sharp, from a click on the scene in any view.
+- **Look: footage | clay**: on the capture’s inspector. Clay shows the same scene as a clean grey set: the place closed behind the people, the people as clay, grey where the lens saw nothing. It is built once per capture, the first time in a few minutes, and only for a camera that stood still. It changes what the studio shows, not what a clip sends.
 - **Blank areas**: what the original lens never saw is black from a new camera. A camera view’s bar says how much of the frame is blank at the playhead, a switch hatches it, and the shot’s check has the line and a graph (a click jumps there).
 - **A reshoot in Clip Gen**: the new camera goes as `@video1` and the original as `@video2`, cut to the same moments, with a line that asks for the camera from the first and the people, the place and the light from the second. It starts as its **depth pass**; the pair’s switch sends its picture or its cards instead. Your own videos start at `@video3`. Where two videos do not fit the engine, the take goes alone and the line says why.
+- **Grey clay in Clip Gen**: a reshoot whose camera stood still can go as its **clay**. `@video1` is the grey clay filmed by your new camera, `@video2` the original, the original’s first and last frame join the pictures, and the prompt says the clay is only for the camera and the layout and asks for full colour, never grey. On HappyWan and Seedance 2.5 it starts on clay. On every other model that takes a video, **clay** is one click on the pair’s switch, and the switch and the line say it is not tested there. Video or depth takes the clay and the two pictures off again (they stay in the Library); a clay clip keeps its clay when you change the model. A camera that moves gets no clay.
 - **still → Image Edit**: first in a camera view’s menu in a reshoot. The frame at the playhead lands in the Library and opens in the Image Editor with a line that asks for the black areas to be painted. A **blank** switch hatches them over the picture.
 
 ---
@@ -714,6 +716,14 @@ Turn the timeline into a finished MP4. Full re-encode, music mix, and storyboard
 - **Timeline settings**: rename the timeline and set its aspect (16:9, 9:16, 1:1, 4:3, 3:4, or 21:9), with a clip count and total duration.
 
 ---
+
+## New in 0.44.0
+
+- Grey clay for a reshoot whose camera stood still. Clip Gen can send the scene as a clean grey clay model filmed by your new camera, with the original beside it. The model takes the camera and the layout from the clay, and the people, the place, the light and the colour from the original.
+- On HappyWan and Seedance 2.5 such a reshoot starts on clay. The original’s first and last frame join the pictures, and a line asks for full colour, never grey. The pair’s switch has clay beside video and depth.
+- Clay is one click on every other model that takes a video. The switch and the line under the refs say it is not tested there.
+- The Previs studio shows a reshoot as clay too: footage or clay on the capture’s look row. The first clay of a capture takes a few minutes to build. A camera that moves stays on footage and depth, as before.
+- A download cancelled in the middle of a write could close the app. It no longer does.
 
 ## New in 0.43.1
 
