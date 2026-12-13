@@ -8,7 +8,14 @@
 > expand only when the user asks. The user may be mid-task inside the app. Prefer "click X,
 > then Y" over theory.
 
-*Covers Video Dancer v0.45.0 (2026-12-13).*
+*Covers Video Dancer v0.45.1 (2026-12-13).*
+
+## New in 0.45.1
+
+- Drag a take straight into any image or reference slot, from Image Gen, Image Edit or Watched. It’s saved to the Library for you.
+- Take trees: the arrow keys move between takes. In Image Edit, ~ makes the one you’re on primary.
+- Fixed: Image Edit could open on the wrong take. It now opens on the picture’s primary.
+- Fixed: a tall picture in Image Edit pushed the Model and Prompt cards off screen.
 
 ## New in 0.45.0
 

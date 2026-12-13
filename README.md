@@ -719,6 +719,13 @@ Turn the timeline into a finished MP4. Full re-encode, music mix, and storyboard
 
 ---
 
+## New in 0.45.1
+
+- Drag a take straight into any image or reference slot, from Image Gen, Image Edit or Watched. It’s saved to the Library for you.
+- Take trees: the arrow keys move between takes. In Image Edit, ~ makes the one you’re on primary.
+- Fixed: Image Edit could open on the wrong take. It now opens on the picture’s primary.
+- Fixed: a tall picture in Image Edit pushed the Model and Prompt cards off screen.
+
 ## New in 0.45.0
 
 - Nano Banana 3 is in Image Edit and is the new default. Run it on fal, Google or your Higgsfield login.
