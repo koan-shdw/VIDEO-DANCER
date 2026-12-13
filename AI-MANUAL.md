@@ -8,7 +8,17 @@
 > expand only when the user asks. The user may be mid-task inside the app. Prefer "click X,
 > then Y" over theory.
 
-*Covers Video Dancer v0.44.1 (2026-12-10).*
+*Covers Video Dancer v0.45.0 (2026-12-13).*
+
+## New in 0.45.0
+
+- Nano Banana 3 is in Image Edit and is the new default. Run it on fal, Google or your Higgsfield login.
+- Your Higgsfield login now runs every Image Edit model Higgsfield carries: Nano Banana 2.1, GPT Image 2 and 2.5, and MiniMax H3-Image.
+- ★ only stays on the shot you turned it on for. Other shots still show every take.
+- The Open window is new: groups as tabs, search, pins and your own cover for each project.
+- Watched › civit: pick which reactions to show, and ★ shows this project’s starred pictures.
+- Image Gen takes as many LoRAs as you like.
+- Fixed: Civitai downloads with your key always failed.
 
 ## New in 0.44.1
 
@@ -1275,28 +1285,36 @@ original card reverts), **save to Library**, **open in ▸**, **reveal file** an
 - **Grow canvas**: pull any edge outward to enlarge the frame around the image (fix tight crops
   without replacing the file).
 - **Model card** (every dial under its label): **model** = Nano Banana 2, Nano Banana 2.1, Nano Banana
-  Pro, GPT Image 2, GPT Image 2.5 Flare or Sunburst, Seedream 5.0 Pro, Seedream 5.0 Flash,
+  Pro, Nano Banana 3, GPT Image 2, GPT Image 2.5 Flare or Sunburst, Seedream 5.0 Pro, Seedream 5.0 Flash,
   Krea 3 or MiniMax H3-Image. **via** = who serves it (fal, ModelArk, Google, Venice, a Bridge
-  login, or this PC for H3-Image). **size**,
-  **quality**, GPT Image 2.5's **background**, Nano Banana 2.1's **thinking** (high first; Venice
+  login, or this PC for H3-Image). The Higgsfield login serves every model Higgsfield carries: all
+  the Nano Bananas, GPT Image 2 and 2.5, both Seedreams and MiniMax H3-Image (Krea 3 is not on
+  it). **size**,
+  **quality**, GPT Image 2.5's **background**, Nano Banana 2.1's and 3's **thinking** (high first; Venice
   and Runway take none) and Krea 3's **rewrite** switch are the picked model's own dials; a dial
   the model lacks stays visible, greyed, with the reason on hover. GPT Image 2 and Seedream 5.0 Pro
   have no seed, so the seed box greys. The pick is remembered. Hover a take card to see which
   model made that result.
+- **Nano Banana 3** (the first pick): on fal, Google, Venice or the Higgsfield login, 1K, 2K or 4K,
+  with the thinking dial and the wide ratios (4:1, 1:4, 8:1, 1:8). 8K and transparent backgrounds
+  are not offered yet.
 - **Krea 3** (fal only): the image you edit plus up to 7 references, 2K (default) or 1K. The
   prompt names them `<image-1>` (the image you edit), `<image-2>` and on (the references, in the
   strip's order); a line under the prompt box lists which is which. **rewrite** on (the default)
   lets Krea rewrite the prompt before it draws, so the same seed won't repeat an image; off sends
   the words exactly. Each variant is its own call to fal; the ones that land are kept if one fails.
-- **MiniMax H3-Image** (this PC only, free): the image you edit plus up to 15 references, each
+- **MiniMax H3-Image** (this PC, free, or the Higgsfield login on its credits): the image you edit plus up to 15 references, each
   wearing its picture number; a click on one types `<Picture 2>` into the prompt, and picture 1
   is the image you edit. Sizes are 4, 8 or 16 megapixels; **via** picks the installed size.
   **rewrite** runs its prompt expander first (its own download in the Models card). From 8
   pictures up a line warns that the read takes long: on a 16 GB card 2 pictures take about 45 s.
+  On Higgsfield it runs at 1K, 2K or 4K, follows the images' shape, and has no rewrite.
 - **select** (canvas toolbar, beside compare / crop / draw): choose **box** or **lasso**, drag on
   the image. Outside dims, the edge is a dashed line. The model still receives the WHOLE image;
-  only the selection changes. GPT Image 2 gets the selection as a real mask. Every other model
-  is shown the outline in red and one instruction line is added after the prompt (the exact
+  only the selection changes. GPT Image 2 and 2.5 on fal get the selection as a real mask (on
+  Higgsfield they get the outline, like below). Nano Banana 3 on fal
+  gets it as a real mask too, and the app still restores the original pixels outside it (below).
+  Every other model is shown the outline in red and one instruction line is added after the prompt (the exact
   line is printed under the prompt box while a selection exists); when the result lands the app
   keeps only the selected area from it and restores the original pixels everywhere else. The
   model's raw output stays on disk beside the result. A selection locks aspect to the image's
@@ -1320,7 +1338,7 @@ original card reverts), **save to Library**, **open in ▸**, **reveal file** an
   save. A PDF cannot be read: the app says so and asks for a PNG export.
 - **Output controls**: aspect ratio (auto plus the ratios the picked model supports), variants
   (1 to 4 per run), optional seed where the model has one. The price follows the model, size,
-  quality and reference count. The model starts on Nano Banana Pro.
+  quality and reference count. The model starts on Nano Banana 3; a model picked before stays picked.
 - **▶ Generate now / ＋ Queue**: both go through the Queue. Generate now runs at once, ＋ Queue
   waits its turn; press again for another render. Each run lands in the tree and the panel
   jumps to it.
@@ -1329,8 +1347,9 @@ original card reverts), **save to Library**, **open in ▸**, **reveal file** an
 Clip Gen's grammar: prompt with @mentions and trigger-word chips, two refs (scene and subject,
 a boost number under each, a REFS switch; off = plain text-to-image), model (official Krea 2
 rows or Civitai checkpoints, installed from the Models card's image section), aspect, size
-(1 to 2 MP), renders (1 to 4), seed, and the LoRA stack (two slots with 0-2 weight sliders,
-the fixed unleashed row, a LORA switch). **MiniMax H3-Image** sits last in the model list:
+(1 to 2 MP), renders (1 to 4), seed, and the LoRA stack (as many LoRAs as you add, each with
+a 0-2 weight slider, chained in order, the fixed unleashed row, a LORA switch).
+**MiniMax H3-Image** sits last in the model list:
 text to image at 4, 8 or 16 megapixels, with Krea 2's refs, LoRAs and unleashed greyed while it
 is picked. ▶ Generate adds a take; ＋ Queue lines renders up one
 at a time, each with the prompt and settings it had when it was queued (change the prompt,
@@ -1419,15 +1438,32 @@ clips.)
 
 - **New** creates a project folder (images + renders + project file). **Open** shows EVERY
   project the app has opened as a thumbnail grid, newest first, no limit: four across, four
-  rows showing, scroll for more, drag the strip under the cards to make the list taller
-  (remembered). **Click selects, double-click opens.** Right-click a card for open, rename,
-  duplicate, reveal, remove from list, delete (to the Recycle Bin, never a hard delete), and
-  the folder entries. All media imports copy INTO the project folder.
-- **Project folders** (Open window only; nothing on disk moves): right-click a card → **new
-  folder…** puts it in a new folder; ctrl-click or shift-click several first and it becomes
-  **new folder with N**. Drag cards onto a folder row, or use **↪ move to** in the menu.
-  Right-click empty space for a plain new folder; right-click a folder to rename, nest or
-  delete it (its projects drop to the parent, never deleted). Click a folder row to fold it.
+  rows showing, scroll for more. Each card shows the name, the clip and image counts and when
+  the project was last saved; hover it for the folder path. **Click selects, double-click
+  opens.** Right-click a card for open, rename, duplicate, choose cover, pin, reveal, remove
+  from list, delete (to the Recycle Bin, never a hard delete), and the group entries. All
+  media imports copy INTO the project folder.
+- **The Open window's header**: **recent first** is a switch (recent first, or A to Z). The
+  **search** field has the focus when the window opens: type part of a name and it looks
+  through every group; **Enter** opens the first one found. **New project** makes a project
+  without leaving the window.
+- **Project groups** (Open window only; nothing on disk moves) are the tab row under the
+  header, the same row as the Bin's: **ALL** first (every project, where the window opens),
+  one tab per group with its count, then **+ group**. Click a tab = that group; ctrl-click =
+  add another, each under its own heading; drag a tab = reorder. Drag a card onto a tab to
+  file it there, or onto ALL to take it out of its group; ctrl-click or shift-click several
+  cards first and they go together. A card's right-click has **new group…** and **↪ the
+  group names** too. In ALL each filed card wears its group's name. Right-click a tab to
+  rename or delete the group (its projects stay in the list, never deleted). A project made
+  with **New project** while one group's tab is open is filed in that group; the New Project
+  window has a **group** line to change it.
+- **Pin**: the star on a card (it shows on hover) keeps that project first, in either order.
+- **Choose cover…** (right-click a card): pick one of the project's own images as the card's
+  picture. Without a pick the card wears the project's first image; **use automatic picture**
+  goes back to that.
+- **A missing project** (its folder was moved, renamed, or its drive is unplugged) stays as
+  a greyed card. Right-click → **locate…** and pick where the folder is now: the card keeps
+  its place, group, pin and cover. **Remove from this list** drops the card.
 - **Find projects…** (Open window header): pick a folder and every project inside joins the
   list. On first launch the app also looks beside the projects it already knows and adds what
   it finds. **Browse…** opens one project folder. The small **▾** beside Open is a quick list
@@ -1436,8 +1472,9 @@ clips.)
   the project file. The app retries for a few seconds, then writes in place and keeps the full
   copy beside it as `project.json.tmp`. The red "SAVES FAILING" bar appears only when no save
   can land at all; pausing sync clears it.
-- **Playgrounds**: the Open picker carries a shelf of downloadable sample projects. One click
-  downloads (cached) and stamps a fresh copy as a normal project. First one: **1 AM**.
+- **Playgrounds**: the Open window's **SAMPLES** tab (the last one in the row) holds the
+  downloadable sample projects. One click downloads (cached) and stamps a fresh copy as a
+  normal project. First one: **1 AM**.
 - Saves are atomic; undo history runs ~80 steps deep; media files are never silently deleted.
 - **Snapshots** (💾): save a named state of the whole project and restore it later. The working
   copy stays current until the user chooses to restore.

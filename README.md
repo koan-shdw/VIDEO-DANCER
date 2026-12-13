@@ -666,11 +666,13 @@ Almost everything moves by drag: images into prompts, clips onto timelines, take
 Open, save, and switch projects without worry. Saves are atomic, history runs deep, and your media is never quietly deleted.
 
 - **New or open**: create a project folder (with images and renders folders, a starter 16:9 timeline, and a project file) or open an existing one.
-- **Every project, in one window**: **Open** shows every project you have opened as thumbnail cards, newest first, with no limit. Four across and four rows showing; scroll for the rest, or drag the strip under the cards to make the list taller (it remembers). Click selects, double-click opens, right-click renames, duplicates, reveals, removes or deletes.
+- **Every project, in one window**: **Open** shows every project you have opened as thumbnail cards, newest first, with no limit. Each card shows its clip and image counts and when it was last saved. Click selects, double-click opens, right-click renames, duplicates, reveals, removes or deletes. Type in the search field and press Enter to open the first match, switch the order between recent first and A to Z, or press **New project** to start one without leaving the window.
 
   ![recent projects](docs/img/open-grid.png)
 
-- **Project folders**: right-click a card for **new folder**, drag cards onto a folder, or ctrl-click several and file them together. Folders fold, nest and are remembered. They live in the Open window only; nothing on disk moves.
+- **Project groups**: sort your projects into groups with the tab row under the header, the same row as the Bin's. **+ group** makes one; drag a card onto a tab to file it, or ctrl-click several and drag them together. Ctrl-click a second tab to see two groups at once. A project made while a group's tab is open lands in that group. Groups live in the Open window only; nothing on disk moves.
+- **Pins and covers**: the star on a card keeps that project first. Right-click a card and **choose cover…** to pick which of its images the card wears; without a pick it uses the project's first image.
+- **Moved a project folder?** Its card turns grey. Right-click it, **locate…**, and point at where the folder is now.
 - **Find projects**: on first launch the app looks beside the projects it knows and adds any it finds. **Find projects…** picks a folder and adds every project inside it. The small **▾** beside Open stays a quick list of the eight newest.
 - **Cloud-sync safe**: a project inside Dropbox or OneDrive keeps saving while the sync client holds the file. The app retries the swap, and if the file stays locked it writes in place and keeps the full copy beside it. The red bar only shows when a save truly cannot land.
 - **Snapshots**: save a named state of the whole project (💾) and restore it later. The working copy stays where you are, nothing is overwritten until you choose.
@@ -716,6 +718,16 @@ Turn the timeline into a finished MP4. Full re-encode, music mix, and storyboard
 - **Timeline settings**: rename the timeline and set its aspect (16:9, 9:16, 1:1, 4:3, 3:4, or 21:9), with a clip count and total duration.
 
 ---
+
+## New in 0.45.0
+
+- Nano Banana 3 is in Image Edit and is the new default. Run it on fal, Google or your Higgsfield login.
+- Your Higgsfield login now runs every Image Edit model Higgsfield carries: Nano Banana 2.1, GPT Image 2 and 2.5, and MiniMax H3-Image.
+- ★ only stays on the shot you turned it on for. Other shots still show every take.
+- The Open window is new: groups as tabs, search, pins and your own cover for each project.
+- Watched › civit: pick which reactions to show, and ★ shows this project’s starred pictures.
+- Image Gen takes as many LoRAs as you like.
+- Fixed: Civitai downloads with your key always failed.
 
 ## New in 0.44.1
 

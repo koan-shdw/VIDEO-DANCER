@@ -2,6 +2,19 @@
  "app": "Video Dancer",
  "versions": [
   {
+   "v": "0.45.0",
+   "date": "2026-12-13",
+   "lines": [
+    "Nano Banana 3 is in Image Edit and is the new default. Run it on fal, Google or your Higgsfield login.",
+    "Your Higgsfield login now runs every Image Edit model Higgsfield carries: Nano Banana 2.1, GPT Image 2 and 2.5, and MiniMax H3-Image.",
+    "★ only stays on the shot you turned it on for. Other shots still show every take.",
+    "The Open window is new: groups as tabs, search, pins and your own cover for each project.",
+    "Watched › civit: pick which reactions to show, and ★ shows this project’s starred pictures.",
+    "Image Gen takes as many LoRAs as you like.",
+    "Fixed: Civitai downloads with your key always failed."
+   ]
+  },
+  {
    "v": "0.44.1",
    "date": "2026-12-10",
    "lines": [
