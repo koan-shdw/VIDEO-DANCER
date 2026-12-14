@@ -8,7 +8,18 @@
 > expand only when the user asks. The user may be mid-task inside the app. Prefer "click X,
 > then Y" over theory.
 
-*Covers Video Dancer v0.45.1 (2026-12-13).*
+*Covers Video Dancer v0.46.0 (2026-12-14).*
+
+## New in 0.46.0
+
+- Talk to the Co-Director: press Ctrl+D anywhere in the app (or the mic beside send) and your words appear as you speak. Enter sends. It listens through your ElevenLabs key.
+- Hear its replies: turn on speak beside send and each reply is read aloud in a local Kokoro voice. ▶ plays any reply. Install Kokoro once, from Models or Settings › Voice.
+- Settings › Voice: microphone, language, hold to talk, and the reply voice. Blend two voices, set the speed, add effects, and Test.
+- Previs studio: duplicate is now Ctrl+Shift+D, and ghost copy Ctrl+Alt+D.
+- The Co-Director builds sheets from any take and titles each panel. Every titling is a step in the sheet’s Image Edit history.
+- Library and Bin: ~ marks a keeper and ★ only shows just those. A folder shows everything it holds.
+- Sheet Gen takes get Clip Gen’s right-click, and load recipe puts a take’s words, model and seed back. Plate prompts are editable and remember how they started.
+- The Queue shows the newest renders on top. Fixed: a reference deleted from the Library broke the Image Edit render.
 
 ## New in 0.45.1
 
