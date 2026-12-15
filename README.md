@@ -188,6 +188,7 @@ Premiere's Lumetri Color in its own **Colour** panel. Right-click a block → **
 - **Export** from the strip: the animatic, storyboard sheets (PDF) or the shot list (CSV). For a model or another tool: the selected shot’s **camera path** (JSON) and, in a reshoot, the capture as a **3D reference** (a splat file a frame with its depth video).
 - **Cards**: a posed still for each camera run, on pages of up to six, sent as storyboard pages instead of the grey video. Clip Gen’s **CARDS** row keeps every version and sends the newest. Stand-ins dress from a character sheet, figures take colours, and a panel key in the prompt says who is who.
 - **Cards, video or depth**: every previs take gets a depth video, and Clip Gen sends a previs as **cards | video | depth**. A reshoot whose camera stood still adds **clay** (see below).
+- **Grey clay, at a detail level**: what a previs sends is plain grey with contact shading, whatever colours the scene was built in; characters and stand-ins that carry a label (a **stands for** and a colour) keep theirs. The tool row’s **sends** switch (grey clay | colour) is per previs. **detail** is per shot: **fine** draws every part, **medium** leaves out facade detail, **coarse** keeps only the big masses and roofs. The work views keep the built colours and every part; the camera views show what goes out.
 - **Scene check**: measured in the bake. The whole list sits in the studio’s Inspector, and Clip Gen’s preflight names the camera’s faults. An element set to **effect** is left out of the check.
 - Each card keeps its time and its camera line (`CAM FACING SE | 35 mm | 1.6 m eye level`). Before a render, the preflight says when the cards and the beats disagree. Redraw a set drawn before 0.35.0 to add them.
 - North and east: the studio floor shows N, E, S and W in the work views, with the grid. Send a compass plate (see Sheet Gen) with the cards and the prompt names the plate view behind each card.
@@ -401,7 +402,7 @@ requests cancellation of running jobs and keeps completed files.
 - **It learns from corrections**: every correction goes in a dated log; ask for a review and it proposes which ones become standing rules.
 - **Cold read**: with **cold read on** beside the renders switch, it reads the compiled prompt fresh before a render and flags what the model could get wrong.
 - **Readable replies**: bold, lists, tables, headings and code boxes with a copy button, in the panel, the Room and the tether. The tool log groups each tool with a count; refusals show in red; its test stills sit under the check that made them.
-- **MOODS**: style briefs it puts on. The ⌃ MOODS fold above the prompt box (panel and Room) lists them as chips: click = on for this session, right-click → pin = this project, `#name` in a message = that message only. Two ship: HARDCORE ANIME and 80S DARK FANTASY. **+ new** has it interview you and write one; **⇪ add** takes any `.vmd`, skill `.md` or two-file skill zip; **⇩ share** saves one out as a `.vmd` for anyone. It sees every installed mood and can switch one on or off when the work calls for it.
+- **MOODS**: style briefs it puts on. The ⌃ MOODS fold above the prompt box (panel and Room) lists them as chips: click = on for this session, right-click → pin = this project, `#name` in a message = that message only. Two ship: HARDCORE ANIME and KUNG FU ACTION. **+ new** has it interview you and write one; **⇪ add** takes any `.vmd`, skill `.md` or two-file skill zip; **⇩ share** saves one out as a `.vmd` for anyone. It sees every installed mood and can switch one on or off when the work calls for it.
 - **INTENSITY**: a five-step meter above every prompt box: how hard it writes field text, never how much. Click the lit step again for auto.
 - **The Tether** (Shift+D): a small floating window on a string. Park it beside a field, a section title, a beat, a char sheet, a Library image or a Bin clip and that becomes "this one". Drag the ⌖ onto anything to pin; click ⌖ to cut the string. Its box talks to the same conversation: he knows what you are looking at, and writes on your word exactly as in the panel.
 - **Many renders, one image gen**: ask for 20 variations of a gen. It lists them, you say go, and they render one after another on that gen, each with its own prompt. Your gen's prompt stays as it was. It also reads the prompt behind every take, your marks on each (every ★, colour, disabled) and looks at the pictures.
@@ -718,6 +719,16 @@ Turn the timeline into a finished MP4. Full re-encode, music mix, and storyboard
 - **Timeline settings**: rename the timeline and set its aspect (16:9, 9:16, 1:1, 4:3, 3:4, or 21:9), with a clip count and total duration.
 
 ---
+
+## New in 0.47.0
+
+- Previs sends grey clay: cards, stills and the previs video go out in plain grey, whatever colours the scene was built in, so the model stops copying set colours. Characters and labelled stand-ins keep theirs.
+- Previs studio: sends (grey clay | colour) in the tool row sets it per previs. The work views keep your colours; the camera views show what goes out.
+- Previs detail, per shot: fine draws every part, medium leaves out facade detail, coarse keeps only the big masses and roofs, so the model takes more from your photos.
+- Previs shots bake again once after this update. Redraw older card sets before a render: they show out of date.
+- KUNG FU ACTION: a new built-in mood. A black and white kung fu film with hyperkinetic fighting.
+- Bin: drag a card onto another to reorder it, on every tab. Library and Bin: hide disabled, a switch at the end of the chip row.
+- Talk: pressing the mic while a reply is read stops it for good. ▶ still reads any reply again.
 
 ## New in 0.46.0
 

@@ -2,6 +2,19 @@
  "app": "Video Dancer",
  "versions": [
   {
+   "v": "0.47.0",
+   "date": "2026-12-15",
+   "lines": [
+    "Previs sends grey clay: cards, stills and the previs video go out in plain grey, whatever colours the scene was built in, so the model stops copying set colours. Characters and labelled stand-ins keep theirs.",
+    "Previs studio: sends (grey clay | colour) in the tool row sets it per previs. The work views keep your colours; the camera views show what goes out.",
+    "Previs detail, per shot: fine draws every part, medium leaves out facade detail, coarse keeps only the big masses and roofs, so the model takes more from your photos.",
+    "Previs shots bake again once after this update. Redraw older card sets before a render: they show out of date.",
+    "KUNG FU ACTION: a new built-in mood. A black and white kung fu film with hyperkinetic fighting.",
+    "Bin: drag a card onto another to reorder it, on every tab. Library and Bin: hide disabled, a switch at the end of the chip row.",
+    "Talk: pressing the mic while a reply is read stops it for good. ▶ still reads any reply again."
+   ]
+  },
+  {
    "v": "0.46.0",
    "date": "2026-12-14",
    "lines": [

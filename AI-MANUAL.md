@@ -8,7 +8,17 @@
 > expand only when the user asks. The user may be mid-task inside the app. Prefer "click X,
 > then Y" over theory.
 
-*Covers Video Dancer v0.46.0 (2026-12-14).*
+*Covers Video Dancer v0.47.0 (2026-12-15).*
+
+## New in 0.47.0
+
+- Previs sends grey clay: cards, stills and the previs video go out in plain grey, whatever colours the scene was built in, so the model stops copying set colours. Characters and labelled stand-ins keep theirs.
+- Previs studio: sends (grey clay | colour) in the tool row sets it per previs. The work views keep your colours; the camera views show what goes out.
+- Previs detail, per shot: fine draws every part, medium leaves out facade detail, coarse keeps only the big masses and roofs, so the model takes more from your photos.
+- Previs shots bake again once after this update. Redraw older card sets before a render: they show out of date.
+- KUNG FU ACTION: a new built-in mood. A black and white kung fu film with hyperkinetic fighting.
+- Bin: drag a card onto another to reorder it, on every tab. Library and Bin: hide disabled, a switch at the end of the chip row.
+- Talk: pressing the mic while a reply is read stops it for good. ▶ still reads any reply again.
 
 ## New in 0.46.0
 
@@ -1095,6 +1105,7 @@ filmstrip frames filling the blocks edge to edge.
 - **Export** from the strip: the animatic, storyboard sheets (PDF) or the shot list (CSV). For a model or another tool: the selected shot’s **camera path** (JSON: every frame’s place, turn and lens, in the scene or, in a reshoot, from the source camera) and, in a reshoot, the capture as a **3D reference** (a .ply splat file a frame with its depth video, in a folder of their own).
 - **Cards**: a posed still for each camera run, on pages of up to six, sent as storyboard pages instead of the grey video. Clip Gen’s **CARDS** row keeps every version and sends the newest. Stand-ins dress from a character sheet, figures take colours, and a panel key in the prompt says who is who.
 - **Cards, video or depth**: every previs take gets a depth video, and Clip Gen sends a previs as **cards | video | depth**. A reshoot starts on **depth**; any other previs starts on **video**. A reshoot whose camera stood still adds **clay**, and starts on it on HappyWan and Seedance 2.5 (see A reshoot in Clip Gen, below).
+- **Grey clay, at a detail level**: what a previs sends is plain grey with contact shading, whatever colours the scene was built in; characters and stand-ins that carry a label (a **stands for** and a colour) keep theirs. The tool row’s **sends** switch (grey clay | colour) is per previs. **detail** is per shot: **fine** draws every part, **medium** leaves out facade detail, **coarse** keeps only the big masses and roofs. The work views keep the built colours and every part; the camera views show what goes out.
 - **Scene check**: measured in the bake. The whole list sits in the studio’s Inspector, and Clip Gen’s preflight names the camera’s faults. An element set to **effect** is left out of the check.
 - Each card keeps its time and its camera line (`CAM FACING SE | 35 mm | 1.6 m eye level`). Before a render, the preflight says when the cards and the beats disagree. Redraw a set drawn before 0.35.0 to add them.
 - North and east: the studio floor shows N, E, S and W in the work views, with the grid. Send a compass plate (§4, Sheet Gen) with the cards and the prompt names the plate view behind each card: NE sits between the north and east views; a camera looking straight up or down has none.
@@ -1189,7 +1200,7 @@ tinted until accepted as keep-or-revert cards. Every write is undoable.
 - **MOODS**: style briefs it puts on. The **⌃ MOODS** fold above the prompt box (panel and
   Room) lists the installed ones as chips: click = on for this session, right-click → pin =
   this project, `#name` in a message = that message only. Two ship:
-  **HARDCORE ANIME** and **80S DARK FANTASY**. **+ new** has the Co-Director interview you and
+  **HARDCORE ANIME** and **KUNG FU ACTION**. **+ new** has the Co-Director interview you and
   write one; **⇪ add** takes any `.vmd`, a skill `.md`, or a two-file skill zip (they convert);
   **⇩ share** saves one as a `.vmd` file for anyone. Typing a mood's trigger word with it off
   shows a "matches, turn on?" chip. It sees every installed mood and can switch one on or off
