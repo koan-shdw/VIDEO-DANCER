@@ -720,6 +720,12 @@ Turn the timeline into a finished MP4. Full re-encode, music mix, and storyboard
 
 ---
 
+## New in 0.47.1
+
+- Library and Bin: right-click a lit folder chip to delete every lit folder in its row at once, after one confirm that names them. An unlit chip still deletes only itself.
+- Voice: Japanese lines in a reply are said in Japanese. Before, the English reader named the characters one by one.
+- Panels dock on a newer version of the docking library. Tabs, splits, floating windows and your saved workspaces look and behave as before.
+
 ## New in 0.47.0
 
 - Previs sends grey clay: cards, stills and the previs video go out in plain grey, whatever colours the scene was built in, so the model stops copying set colours. Characters and labelled stand-ins keep theirs.

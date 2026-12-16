@@ -2,6 +2,15 @@
  "app": "Video Dancer",
  "versions": [
   {
+   "v": "0.47.1",
+   "date": "2026-12-16",
+   "lines": [
+    "Library and Bin: right-click a lit folder chip to delete every lit folder in its row at once, after one confirm that names them. An unlit chip still deletes only itself.",
+    "Voice: Japanese lines in a reply are said in Japanese. Before, the English reader named the characters one by one.",
+    "Panels dock on a newer version of the docking library. Tabs, splits, floating windows and your saved workspaces look and behave as before."
+   ]
+  },
+  {
    "v": "0.47.0",
    "date": "2026-12-15",
    "lines": [

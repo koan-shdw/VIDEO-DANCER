@@ -8,7 +8,13 @@
 > expand only when the user asks. The user may be mid-task inside the app. Prefer "click X,
 > then Y" over theory.
 
-*Covers Video Dancer v0.47.0 (2026-12-15).*
+*Covers Video Dancer v0.47.1 (2026-12-16).*
+
+## New in 0.47.1
+
+- Library and Bin: right-click a lit folder chip to delete every lit folder in its row at once, after one confirm that names them. An unlit chip still deletes only itself.
+- Voice: Japanese lines in a reply are said in Japanese. Before, the English reader named the characters one by one.
+- Panels dock on a newer version of the docking library. Tabs, splits, floating windows and your saved workspaces look and behave as before.
 
 ## New in 0.47.0
 
