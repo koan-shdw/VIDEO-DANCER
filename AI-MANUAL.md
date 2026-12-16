@@ -8,7 +8,15 @@
 > expand only when the user asks. The user may be mid-task inside the app. Prefer "click X,
 > then Y" over theory.
 
-*Covers Video Dancer v0.47.1 (2026-12-16).*
+*Covers Video Dancer v0.48.0 (2026-12-16).*
+
+## New in 0.48.0
+
+- Monitors (Windows): put panels on your other monitors. The new Monitors button in the header lists each monitor by where it sits. Click one to open a window on it, then drag tabs in. The Mac follows.
+- Inside a monitor window panels dock, split and tab as they do in the main window, and shortcuts, drags, menus and dialogs work there.
+- Monitors ▸ send … to moves the panel you last clicked to a monitor, or back to the main window. Closing a monitor’s window puts its panels back where they were.
+- Workspaces remember their monitor windows: they come back at the next start and when you switch workspace.
+- For now: a playing video may start over when its panel changes window, and toasts, the tour, the Co-Director tether and the Director’s Room stay on the main window.
 
 ## New in 0.47.1
 

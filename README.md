@@ -720,6 +720,14 @@ Turn the timeline into a finished MP4. Full re-encode, music mix, and storyboard
 
 ---
 
+## New in 0.48.0
+
+- Monitors (Windows): put panels on your other monitors. The new Monitors button in the header lists each monitor by where it sits. Click one to open a window on it, then drag tabs in. The Mac follows.
+- Inside a monitor window panels dock, split and tab as they do in the main window, and shortcuts, drags, menus and dialogs work there.
+- Monitors ▸ send … to moves the panel you last clicked to a monitor, or back to the main window. Closing a monitor’s window puts its panels back where they were.
+- Workspaces remember their monitor windows: they come back at the next start and when you switch workspace.
+- For now: a playing video may start over when its panel changes window, and toasts, the tour, the Co-Director tether and the Director’s Room stay on the main window.
+
 ## New in 0.47.1
 
 - Library and Bin: right-click a lit folder chip to delete every lit folder in its row at once, after one confirm that names them. An unlit chip still deletes only itself.
