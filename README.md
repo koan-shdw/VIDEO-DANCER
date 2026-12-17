@@ -722,6 +722,15 @@ Turn the timeline into a finished MP4. Full re-encode, music mix, and storyboard
 
 ---
 
+## New in 0.50.0
+
+- Timeline: press D to disable or enable the selected clips. A disabled clip is invisible and silent in playback and export and keeps its place; its sound stays on its lane, greyed out.
+- Timeline: Shift+click picks several blocks in any mix: clips, unlinked sounds and scores. Drag one and they all move together, each on its own track. , and . nudge them, D switches them off and Delete removes them.
+- Timeline: Ctrl+G groups the picked blocks and Ctrl+Shift+G ungroups them. A click on one block of a group selects them all, Alt+click takes one, and each wears the group’s colour stripe. An unlinked sound grouped with a clip moves with it.
+- A clip’s right-click menu is regrouped: disable on top, then speed, dissolve, loop, effects and colour, then frames, audio, this take and nest as groups, and remove last. Shortcuts show beside their rows and the menu no longer scrolls.
+- Shift+drag on a sound or a score keeps its time and changes its track only, as it does on a clip.
+- Windows: scrubbing stays fast with panels open on two monitors. Before, it could crawl for minutes at a time.
+
 ## New in 0.49.0
 
 - Kling 4.5 Preview is in Clip Gen: 3 to 45 seconds with sound, from words or a start and end frame, at 480p or 1080p.
