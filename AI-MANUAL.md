@@ -8,7 +8,15 @@
 > expand only when the user asks. The user may be mid-task inside the app. Prefer "click X,
 > then Y" over theory.
 
-*Covers Video Dancer v0.51.0 (2026-12-18).*
+*Covers Video Dancer v0.52.0 (2026-12-18).*
+
+## New in 0.52.0
+
+- Timeline: M with a clip, a sound or a score selected and the playhead over it puts the marker on that clip. It rides the clip, and a right-click on it gives colour, rename and delete. With nothing selected, M marks the timeline as before.
+- Clips lock onto each other by their markers: a dragged clip’s markers snap onto the playhead, a timeline marker, another clip’s edge or another clip’s marker.
+- Timeline wheel: over the tracks it pans left and right only. Shift+wheel, or the wheel over the track names, scrolls the tracks up and down.
+- Bin and Library: each section reopens on the folder you were last in.
+- Clip Gen: the take player keeps the mute you chose from take to take, and starts with sound on. A playing timeline mutes it.
 
 ## New in 0.51.0
 
