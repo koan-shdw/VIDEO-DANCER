@@ -2,6 +2,17 @@
  "app": "Video Dancer",
  "versions": [
   {
+   "v": "0.49.0",
+   "date": "2026-12-17",
+   "lines": [
+    "Kling 4.5 Preview is in Clip Gen: 3 to 45 seconds with sound, from words or a start and end frame, at 480p or 1080p.",
+    "VIA picks who runs it: your Kling login or Kling API key, fal, Venice, a Higgsfield API key or your Higgsfield login. The Higgsfield login also takes up to 6 reference pictures. Not proven live yet: the first take on each is the test.",
+    "A 480p Kling take is a draft: right-click it within 14 days to finish the same video at 1080p. Not on Venice.",
+    "Kling is a supplier now: a login in the Bridge with its credits in the pool, and an API key in Settings.",
+    "Scrubbing the timeline shows the picture live as you drag, with effects on and while Clip Gen plays a take. Other previews pause while you hold the ruler and play on when you let go."
+   ]
+  },
+  {
    "v": "0.48.0",
    "date": "2026-12-16",
    "lines": [

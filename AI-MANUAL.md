@@ -8,7 +8,15 @@
 > expand only when the user asks. The user may be mid-task inside the app. Prefer "click X,
 > then Y" over theory.
 
-*Covers Video Dancer v0.48.0 (2026-12-16).*
+*Covers Video Dancer v0.49.0 (2026-12-17).*
+
+## New in 0.49.0
+
+- Kling 4.5 Preview is in Clip Gen: 3 to 45 seconds with sound, from words or a start and end frame, at 480p or 1080p.
+- VIA picks who runs it: your Kling login or Kling API key, fal, Venice, a Higgsfield API key or your Higgsfield login. The Higgsfield login also takes up to 6 reference pictures. Not proven live yet: the first take on each is the test.
+- A 480p Kling take is a draft: right-click it within 14 days to finish the same video at 1080p. Not on Venice.
+- Kling is a supplier now: a login in the Bridge with its credits in the pool, and an API key in Settings.
+- Scrubbing the timeline shows the picture live as you drag, with effects on and while Clip Gen plays a take. Other previews pause while you hold the ruler and play on when you let go.
 
 ## New in 0.48.0
 
@@ -496,8 +504,8 @@ plain text where it is not. A banner reminds the user until at least one supplie
 connected; any one supplier unlocks cloud rendering.
 
 - **fal.ai (recommended).** One key powers everything: Seedance 2 (with video and audio
-  references), Seedance 2.5, HappyWan (clips, edits and extends), Kling O3 video edits, and
-  image generation. Gemini Omni Flash 1.2 runs on the Google AI key.
+  references), Seedance 2.5, HappyWan (clips, edits and extends), Kling 4.5 Preview, Kling O3
+  video edits, and image generation. Gemini Omni Flash 1.2 runs on the Google AI key.
   Pay-per-use in dollars. Key at fal.ai → **Settings → Keys** (format `id:secret`). An optional
   fal **admin** (billing-scope) key shows the live $ balance in the header.
 - **BytePlus ModelArk.** Seedance 2 and 2.5 direct from ByteDance: image and audio refs, first/last
@@ -511,10 +519,17 @@ connected; any one supplier unlocks cloud rendering.
   time. Their page lists the model as "Contact sales": a key without it is refused. Not proven
   live yet. The same key runs HappyWan and HappyWan Prime (clips, edits and extends) at
   $0.05 / $0.10 / $0.20 a second by size, one job at a time, not proven live yet either.
+  And Kling 4.5 Preview at $0.049 / $0.197 a second (480p / 1080p), not proven live yet.
   Their developer API still doesn't serve Seedance; use the Bridge login below for
   that. A connected key gets an `HF ↗` chip.
 - **Sand AI.** MAGI-2 on its maker's own API: pay-per-use in dollars, $0.08 a second, five jobs
   at once. Key at platform.sand.ai (API keys). Not proven live yet. No chip in the header.
+- **Kling.** Kling 4.5 Preview on Kling's own API: $0.049 a second at 480p and $0.197 at 1080p
+  while Kling's launch price holds ($0.066 / $0.246 after), paid from prepaid units or balance.
+  Key at kling.ai (Developer Platform, API Keys). Kling opens this model on its API to select
+  developers for now: a key without it is refused, and the row says so. The units left show on
+  a "Kling API" row in the Bridge panel (Kling's number can be 12 hours behind; an account with
+  no prepaid pack reads n/a). Not proven live yet. Kling's LOGIN is a Bridge row (§3).
 - **Google AI (Gemini).** Runs Gemini Omni Flash 1.2 in Clip Gen and the Video Editor (edit and
   extend), billed by Google on this key. Lets the Co-Director WATCH video: ask "how's the latest render?" and
   it hands the take to Gemini Flash and answers from what it saw. Score Gen's compose reads the
@@ -549,14 +564,16 @@ and renders spend that account's subscription credits. No API keys anywhere on t
   the app's own public page; not proven live yet), Morphic (its login goes through the app's
   own public page) and PromptWise (a PromptWise plan required): sign in only, no models yet,
   not proven live yet. Suno (login proven live): music in Score and speech in Voice (§4). Its
-  credits show on its row and stay out of the video pool.
+  credits show on its row and stay out of the video pool. Kling (its own login, kling.ai):
+  Kling 4.5 Preview on your Kling plan's credits, which count in the pool; not proven live yet.
 - **The pool**: the top of the panel shows each account's credits in the supplier's own words,
   one stacked bar of who holds what share, and estimated render minutes at 480/720/1080
   (marked est; estimates sharpen as real renders teach real rates).
 - **Engines**: every login adds its Seedance rows to the model dropdown as "(... Bridge)"
-  picks, and a Higgsfield login adds MAGI-2 and HappyWan (Higgsfield Bridge). **Bridge (auto)** spends from
+  picks, and a Higgsfield login adds MAGI-2, HappyWan and Kling 4.5 Preview (Higgsfield
+  Bridge). A Kling login adds Kling 4.5 Preview (Kling Bridge). **Bridge (auto)** spends from
   whichever logged-in account holds the most credit, and the Queue names the account it
-  picked. MAGI-2 and HappyWan have no Bridge (auto) pick.
+  picked. MAGI-2, HappyWan and Kling 4.5 Preview have no Bridge (auto) pick.
 - **The conversation**: while a Bridge render runs, the app and the supplier talk in faint
   speech bubbles behind the Queue: the ask, the reply, the job accepted, in plain words.
 - **Claude answers questions**: some suppliers reply with a question instead of a render (a
@@ -845,6 +862,29 @@ pinned into every prompt.
 - **HappyWan Prime**: each of the four has a Prime row: the same model, faster and dearer
   ($0.068 / $0.14 / $0.28 a second on fal and on the Higgsfield key).
 - **HappyWan in the Video Editor**: edit, extend and re-gen. No lip-sync.
+- **Kling 4.5 Preview**: Kling's video model after 4.0, one model with six VIA rows. 3 to 45
+  whole seconds (no auto), 480p or 1080p, 16:9, 9:16, 1:1, 4:3, 3:4, 21:9 or auto, its sound
+  always made with the picture (no switch), no seed. Text-to-video (mode t2v) or i2v with an
+  optional end frame. No reference pictures, videos or sounds, except on the Higgsfield Bridge
+  row. A **480p** take is a **draft**: **finish at 1080p** on the take (right-click) renders
+  the same video full size as a new take, within 14 days, on the account that made it, billed
+  again at the 1080p rate. The size dial and the **draft** switch are one choice here: 480p is
+  the draft, 1080p is not. Not proven live yet on any row.
+- **Kling 4.5 Preview (Kling Bridge)**: a Kling LOGIN (Bridge panel, §3), on your Kling plan's
+  credits, no dollar estimate. A free Kling account gets 480p and 10 s; 1080p, longer clips
+  and the draft finish need a paid plan, and Kling says so in its own words.
+- **Kling 4.5 Preview (Kling)**: a Kling API key (Settings). $0.049 / $0.197 a second at 480p /
+  1080p while Kling's launch price holds. A frame must be a jpg or png. Kling opens the model
+  on its API to select developers for now: a key without it is refused.
+- **Kling 4.5 Preview (fal)** and **(Higgsfield)**: your fal key, or a Higgsfield API key (one
+  job at a time), at the same launch prices. The Higgsfield key's row has no auto aspect.
+- **Kling 4.5 Preview (Venice)**: a Venice key. Venice quotes the price, shown on the queue row
+  before it submits. No draft finish: its 480p is a plain small render and the switch is grey.
+- **Kling 4.5 Preview (Higgsfield Bridge)**: a Higgsfield LOGIN, on that account's plan
+  credits. The one row with references: ref2v with up to 6 pictures of characters, objects or
+  a place, never together with a start or end frame.
+- **Kling 4.5 Preview is not in the Video Editor**: it has no edit or extend and takes no video
+  reference. Kling O3 Edit there is a different model.
 - **MiniMax H3 (local)**: the second local video engine, on the same bundled engine as LTX.
   Installs from its own area of the Models card; refs, 4 to 15 seconds, an upscale switch, and
   LoRAs from the Image Gen side panel (it sits beside Clip Gen for the local engines). Its own
