@@ -30,7 +30,7 @@ Let's start by tackling the biggest headache: managing references. In tools like
 Local-first. Your files, your disk. And every way to render, side by side in one dropdown:
 
 - **Seedance 2 and 2.5** through fal, ByteDance's own ModelArk, Astria, or your **Bridge logins** (Higgsfield, Runway, Magnific, Pika: sign into the account, renders spend its subscription credits, no API key). Plus **Gemini Omni Flash 1.2** straight from Google on your own key, and **MAGI-2** on your Sand AI key or your Higgsfield account, and **HappyWan** on fal, Venice, a Higgsfield API key or your Higgsfield account, and **Kling 4.5 Preview** on your Kling account or Kling API key, fal, Venice or Higgsfield.
-- **LTX 2.5 locally**, free on your own NVIDIA GPU, sound included, with a live **lora shelf**: browse Civitai, pull the official Lightricks adapters, drop in your own files, stack them with strength sliders.
+- **MiniMax H3 locally**, free on your own NVIDIA GPU, sound included, with a live **lora shelf**: browse Civitai, pull the H3 loras published on Hugging Face, drop in your own files, stack them with strength sliders. Point it at a folder of your own H3 models and each one is a size in Clip Gen.
 - **Krea 2 locally**, image generation on the same GPU: two refs (scene and subject), a LoRA stack, a sidebar that reads your LoRA folders and browses Civitai, and a PNG reader that lifts the prompt and LoRAs out of any Comfy render.
 - **Bridge (auto)** spends from whichever of your logged-in accounts holds the most credit, and the Bridge panel shows the whole pool: every account's balance, one stacked bar, estimated render minutes.
 - The **Co-Director**, a Claude copilot that writes fields with you, drives the cut, and even answers suppliers' questions mid-render so the queue never stalls on a chatbot.
@@ -331,18 +331,17 @@ Every way to render, side by side in one dropdown. **MODEL** picks the model; **
 - **Kling 4.5 Preview (Kling Bridge, Kling API, fal, Venice, Higgsfield API, Higgsfield Bridge)**: Kling's video model after 4.0. 3 to 45 seconds at 480p or 1080p in 16:9, 9:16, 1:1, 4:3, 3:4, 21:9 or auto, its sound always made with the picture, no seed. Text-to-video, or a start frame with an optional end frame. It takes no reference pictures, except on your **Higgsfield login** (Bridge): up to 6 there, never together with a start or end frame. A **480p** take is a **draft**: right-click it within 14 days to finish the same video at 1080p, billed again at the 1080p rate (not on Venice, whose 480p is a plain small render). The size dial and the draft switch move together on this model.
 - **Kling's six ways**: on your **Kling login** (Bridge), your Kling plan's credits, with no dollar estimate; a free Kling account gets 480p and 10 seconds, and 1080p, longer clips and the draft finish need a paid plan. On your **Kling API key**, $0.049 a second at 480p and $0.197 at 1080p while Kling's launch price holds ($0.066 and $0.246 after); Kling opens this model on its API to select developers for now, so a key may be refused. On your **fal key** and on a **Higgsfield API key**, the same launch prices. On your **Venice key**, Venice's own quote, shown on the queue row before it submits. On your **Higgsfield login** (Bridge), that account's plan credits. Kling has no cancel: ✕ in the Queue ends the wait, and a job that finishes anyway lands the next time the project opens. Not proven live yet: the first take on each of the six is the test.
 - **Models folder**: **change** at the top of the Models card picks where downloads go. It applies on the next start; files already there stay where they are.
-- **LTX 2.5 (local)**: renders on your own NVIDIA GPU, free, sound included. The Models panel installs everything once: a private Python runtime, the engine, and your pick of sizes from quality (int8) down to minimum (Q2), plus the full dev bf16 model. Multi-subject reference images ride in through MSR.
-- **MiniMax H3 (local)**: a second video engine on your own NVIDIA GPU, installed from its own area of the Models card. Refs, 4 to 15 seconds, an upscale switch, and LoRAs from the same side panel Image Gen uses.
+- **MiniMax H3 (local)**: the video engine on your own NVIDIA GPU, free, sound included. The Models panel installs everything once: a private Python runtime, the engine and your pick of sizes. Refs, 4 to 15 seconds, an upscale switch, and LoRAs from the same side panel Image Gen uses.
 - **H3's own dials**: **attention** (off, sage, sol-attn, or veda: about 2.6x faster, softer faces and smear in fast action, its five settings under it), **turbo 3-step** (a one-pass draft, about 3 minutes for 15 s), **ref video sound** (each ref video sends its own sound), **ref size** (max for likeness, match for speed) and **video vae** (fp16, or int8 at half the size). Veda installs with the speed kernels row; turbo 3-step and the int8 VAE have their own rows. 720p renders at H3's trained 1344x768.
+- **Your own MiniMax H3 models**: in the Models panel under MiniMax H3, **choose folder…** points at a folder on your drive. Every MiniMax H3 model file in it (.safetensors, 4 GB and up) is a size in Clip Gen, read where it is: nothing is copied, downloaded or checked. **add file…** copies one file into the app's own H3 folder instead.
+- **LTX 2.5 is retired**: it is no longer offered in Clip Gen, Sheet Gen or the Models panel. Takes it made still play. A clip still set to it says so and needs another engine. Files an older version downloaded stay on the drive until you delete them from the one line the Models panel shows for them; they are shared with Sprite Dancer and KOAN.img.
 - **Krea 2 (local, image)**: the Models panel's image section installs the official turbo rows (fp8, int8, nvfp4, bf16), the essentials, and Civitai checkpoints; Image Gen renders them on the same bundled engine.
 - **MiniMax H3-Image (local, image)**: a second image model on your own NVIDIA GPU, under Krea 2 in the Models panel's image section: three sizes (full bf16, quality int8, small), its VAE, the text encoder it shares with MiniMax H3 (one download for both) and an optional prompt expander. Text to image in Image Gen, edits in the Image Editor. Its licence covers the world except the EU, the UK, South Korea and the USA.
 - **Iris-Z small (local, depth)**: a depth model on your own NVIDIA GPU, with its own engine row in the Models panel (about 21 GB in all). It makes the Effects depth pass and **make depth video** on this PC, free. Its weights are under the FLUX Non-Commercial licence.
 - **Reshoot (local)**: one Models panel row holding the two models a reshoot runs on, Depth Anything 3 Base and MoGe-2 (1.2 GB). See PREVIS.
-- **Pick your LTX size in the model dropdown**: every installed size is its own entry, "LTX 2.5 (quality int8)" next to "(standard Q5)". Only what's on disk shows; nothing installed yet and picking the entry opens the Models panel. The pick saves with the clip, and a size you later delete stays visible, falls back down the ladder, and says so in the Queue.
-- **Full dev bf16**: the biggest LTX model renders with its own recipe (20 steps, true guidance, its own negative line). Download the full row, pick it in the dropdown.
-- **The negative box**: a small field under the prompt for what must never appear. Live on the bf16 pick; greyed with the reason everywhere else.
-- **The LoRA shelf**: the Models panel's loras section browses Civitai live (search, sort, ★ favorites pinned on top), lists the official Lightricks adapters scanned straight off their Hugging Face (new ones appear on their own), and picks up any .safetensors you drop in models/loras/. One click installs, with the same size, hash and weight checks as every model file. Installed loras group by model family with a search box and source filters. Civitai downloads want your Civitai API key (Settings); browsing needs none.
-- **Pick loras in Clip Gen**: a "＋ lora" button under the prompt on LTX renders. Each pick has its own 0-2 strength slider, picks chain in order, and the mix freezes into the take. A lora's trigger words ride as tap-in chips, and they matter: a style lora without its trigger word barely shows.
+- **Pick your local size in the model dropdown**: every installed MiniMax H3 size is its own entry, "MiniMax H3 (full int8)" next to "(pruned int8)". Only what's on disk shows; nothing installed yet and picking the entry opens the Models panel. The pick saves with the clip, and a size you later delete stays visible, falls back down the ladder, and says so in the Queue.
+- **The LoRA shelf**: the Models panel's loras section browses Civitai live (search, sort, ★ favorites pinned on top), lists the MiniMax H3 loras published on Hugging Face (new ones appear on their own), and picks up any .safetensors you drop in models/loras/. One click installs, with the same size, hash and weight checks as every model file. Installed loras group by model family with a search box and source filters. Civitai downloads want your Civitai API key (Settings); browsing needs none.
+- **Pick loras in Clip Gen**: a "＋ lora" button under the prompt on MiniMax H3 renders. Each pick has its own 0-2 strength slider, picks chain in order, and the mix freezes into the take. A lora's trigger words ride as tap-in chips, and they matter: a style lora without its trigger word barely shows.
 - **Honest model downloads**: every file is size- and hash-verified, downloads resume file by file ("resume · 3/5 done · 21 GB left"), failures show a red reason that survives a restart and raise a toast wherever you are.
 - **Takes name their model**: hover a take card for the exact size that rendered it, the seed, and the transformer file the engine itself confirmed it loaded.
 
@@ -423,7 +422,7 @@ Every paid job (renders, video edits and Image Edit runs) lines up and runs one 
 - **Auto-surfaces**: the Queue panel opens itself the moment a job joins.
 - **The running job**: streams its live fal status (uploading, queue position, rendering, downloading) with a spinner in the tab even when it's tabbed away.
 - **An honest ETA**: the app remembers how long similar jobs really took on *your* machine and fills a progress bar toward that average with a "~40s left" readout, parking near the end until fal actually says done. It learns from render one.
-- **Local renders show the real thing**: LTX jobs drive the bar with the engine's own step counter ("sampling step 5/20 · 4s/step"), from model load to frame decode. Switching sizes restarts the engine cleanly first, and the row says so.
+- **Local renders show the real thing**: local jobs drive the bar with the engine's own step counter ("sampling step 5/20 · 4s/step"), from model load to frame decode. Switching sizes restarts the engine cleanly first, and the row says so.
 - **The line**: every waiting job shows its clip thumbnail, name, engine, and estimated cost.
 - **Reorder**: bump a job up or down the line with ↑ ↓.
 - **Pause**: the running job always finishes (it's already billing). Pause just stops the next one from starting. Resume when ready.
@@ -507,7 +506,7 @@ A node-tree image editor with its own results history. Generate, branch, tag the
 
 ## Image Gen
 
-Krea 2 on your own GPU, free, through the same bundled engine LTX runs on. A panel beside Image Editor, in Clip Gen's grammar: prompt, refs, model, takes.
+Krea 2 on your own GPU, free, through the same bundled engine MiniMax H3 runs on. A panel beside Image Editor, in Clip Gen's grammar: prompt, refs, model, takes.
 
 - **Refs**: two drag boxes, scene and subject, a boost number under each (2.1 and 1.0 by default) and a REFS switch. Off = plain text-to-image, the refs stay parked.
 - **Take as reference**: drag a take card into reference A or B, including a take from another Image Gen card. It joins the Library and fills the slot without changing your prompt or other settings.
@@ -721,6 +720,14 @@ Turn the timeline into a finished MP4. Full re-encode, music mix, and storyboard
 - **Timeline settings**: rename the timeline and set its aspect (16:9, 9:16, 1:1, 4:3, 3:4, or 21:9), with a clip count and total duration.
 
 ---
+
+## New in 0.51.0
+
+- LTX 2.5 is retired: it is no longer offered in Clip Gen, Sheet Gen, the setup wizard or the Models panel. MiniMax H3 is the local video model.
+- Takes made with LTX still play. A clip still set to LTX says so and needs another engine before it renders.
+- LTX files an older version downloaded stay on your drive. The Models panel shows one line for them with a delete button; Sprite Dancer and KOAN.img share those files.
+- The negative box under the prompt is gone: only LTX read it.
+- In the Models panel the engine row is now called Local engine, and the lora shelf shows MiniMax H3.
 
 ## New in 0.50.0
 

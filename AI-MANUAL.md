@@ -8,7 +8,15 @@
 > expand only when the user asks. The user may be mid-task inside the app. Prefer "click X,
 > then Y" over theory.
 
-*Covers Video Dancer v0.50.0 (2026-12-17).*
+*Covers Video Dancer v0.51.0 (2026-12-18).*
+
+## New in 0.51.0
+
+- LTX 2.5 is retired: it is no longer offered in Clip Gen, Sheet Gen, the setup wizard or the Models panel. MiniMax H3 is the local video model.
+- Takes made with LTX still play. A clip still set to LTX says so and needs another engine before it renders.
+- LTX files an older version downloaded stay on your drive. The Models panel shows one line for them with a delete button; Sprite Dancer and KOAN.img share those files.
+- The negative box under the prompt is gone: only LTX read it.
+- In the Models panel the engine row is now called Local engine, and the lora shelf shows MiniMax H3.
 
 ## New in 0.50.0
 
@@ -501,7 +509,7 @@ The core mental model, in one line: **the storyboard is the movie; renders are v
 
 ### Suppliers (required for cloud engines)
 Cloud rendering runs on the user's OWN account at an AI supplier; they pay the supplier
-directly. There is no shared or bundled key. Local LTX 2.5 renders need NO supplier and no
+directly. There is no shared or bundled key. Local MiniMax H3 renders need NO supplier and no
 key: they run free on the machine's own NVIDIA GPU (see Models below). The first launch walks
 through the options with paste-and-test boxes. **⚙ Settings → Connections** shows each
 supplier as its own card: paste a key and press **Check and save** (a free check, it never
@@ -894,7 +902,7 @@ pinned into every prompt.
   a place, never together with a start or end frame.
 - **Kling 4.5 Preview is not in the Video Editor**: it has no edit or extend and takes no video
   reference. Kling O3 Edit there is a different model.
-- **MiniMax H3 (local)**: the second local video engine, on the same bundled engine as LTX.
+- **MiniMax H3 (local)**: the local video engine, on the app's bundled engine, free, sound included.
   Installs from its own area of the Models card; refs, 4 to 15 seconds, an upscale switch, and
   LoRAs from the Image Gen side panel (it sits beside Clip Gen for the local engines). Its own
   dials: **attention** off / sage / sol-attn / veda (Veda sparse attention: about 2.6x faster,
@@ -908,28 +916,34 @@ pinned into every prompt.
   sets every one (set_clip_settings.h3).
 - **Models folder**: **change** at the top of the Models card picks where downloads go. It
   applies on the next start; files already there stay where they are.
-- **LTX 2.5 (local)**: renders on the machine's own NVIDIA GPU, free, sound included, no
-  supplier key. Everything installs from the **Models card**: a private Python runtime, the
-  engine, and a pick of sizes: quality (int8), standard (Q5), compact (Q4), small (Q3),
-  minimum (Q2), plus **full (dev bf16)**. Every installed size is its OWN entry in the model
-  dropdown ("LTX 2.5 (quality int8)"); only what's on disk shows, and picking the bare entry
-  with nothing installed opens the Models card. The pick saves with the clip and freezes into
-  the take; a deleted size stays visible, falls down the ladder, and the Queue row says so.
-  int8 measured ~40x faster than the GGUF sizes on a 16 GB card, so the download wizard
-  recommends it from 12 GB up. A small **negative field** under the prompt is live on the
-  bf16 pick only (true CFG); distilled sizes and cloud engines grey it with the reason.
-  Local jobs show REAL step progress in the Queue ("sampling step 5/20 · 4s/step");
-  switching sizes restarts the engine cleanly first. Model downloads verify size and hash on
-  every file, resume file by file, remember failures in red across restarts, and raise a
-  toast if one dies in the background. Take cards record the size that rendered them and the
-  transformer file the engine confirmed (hover the card). Multi-subject refs ride through
-  MSR (up to 4 subjects + background).
-- **LoRAs (LTX only)**: the Models card's loras section is a live shelf: a Civitai browser
-  (search, sort, ★ favorites), the official Lightricks adapters scanned live from their
-  Hugging Face, and any .safetensors dropped into `loras/` under the models folder (the Models card's **change** button says where that is; the default is `models/` in the app's data folder). Installs pass the
+- **Local sizes and downloads**: everything installs from the **Models card**: a private
+  Python runtime, the engine, and a pick of MiniMax H3 sizes. Every installed size is its OWN
+  entry in the model dropdown ("MiniMax H3 (full int8)"); only what's on disk shows, and picking
+  the bare entry with nothing installed opens the Models card. The pick saves with the clip and
+  freezes into the take; a deleted size stays visible, falls down the ladder, and the Queue row
+  says so. Local jobs show REAL step progress in the Queue; switching sizes restarts the engine
+  cleanly first. Model downloads verify size and hash on every file, resume file by file,
+  remember failures in red across restarts, and raise a toast if one dies in the background.
+  Take cards record the size that rendered them and the file the engine confirmed (hover the card).
+- **The user's own MiniMax H3 models**: in the Models card under MiniMax H3, **choose folder…**
+  points at a folder on the drive. Every MiniMax H3 model file in it (.safetensors, 4 GB and up,
+  not named like an encoder, a VAE or a lora) is a size in Clip Gen ("MiniMax H3 (file name)"),
+  read where it is: nothing is copied, downloaded or checked, and the first render is the proof.
+  **forget** stops reading a folder and deletes nothing. **add file…** copies one file into the
+  app's own H3 folder instead. It uses the installed encoder and essentials. The engine restarts
+  at its next render to learn a new folder.
+- **LTX 2.5 is retired** (0.51.0): it is no longer offered in Clip Gen, Sheet Gen, the
+  setup wizard or the Models card, and its negative field went with it. Takes it made still play
+  and keep their label. A clip still set to it shows "LTX 2.5 (no longer in Video Dancer)" and
+  cannot render until another engine is picked. Files an older version downloaded stay on the
+  drive; the Models card shows one line for them with **delete LTX files**. They sit in the
+  shared models folder, so Sprite Dancer and KOAN.img use the same files.
+- **LoRAs (MiniMax H3)**: the Models card's loras section is a live shelf: a Civitai browser
+  (search, sort, ★ favorites), the MiniMax H3 loras published on Hugging Face, scanned
+  live, and any .safetensors dropped into `loras/` under the models folder (the Models card's **change** button says where that is; the default is `models/` in the app's data folder). Installs pass the
   same size + hash + weight checks as model files; a JSON sidecar carries name, trigger
   words, base model and thumb. Civitai downloads need the user's Civitai key (Settings);
-  browsing does not. In Clip Gen a "＋ lora" button under the prompt (LTX renders only,
+  browsing does not. In Clip Gen a "＋ lora" button under the prompt (MiniMax H3 renders only,
   greyed with the reason elsewhere) picks installed loras: each has a 0-2 strength slider,
   picks chain into the render graph in order, and the mix freezes into the take. Trigger
   words show as tap-in chips and are load-bearing: without its trigger a style lora renders
