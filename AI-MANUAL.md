@@ -8,7 +8,18 @@
 > expand only when the user asks. The user may be mid-task inside the app. Prefer "click X,
 > then Y" over theory.
 
-*Covers Video Dancer v0.52.0 (2026-12-18).*
+*Covers Video Dancer v0.53.0 (2026-12-18).*
+
+## New in 0.53.0
+
+- Clip Gen, the panel is the prompt: the top holds the prompt, look, motion, sound and negatives, and every beat shows its camera, action, look, motion, sound and dialogue. The title is your label and is no longer sent. The lines the app adds by itself are listed, each with a switch, and you can reword them.
+- Clip Gen: each dialogue line has a language dropdown. A line with none set is read from its own writing.
+- Rerun exactly: right-click a take in Clip Gen to send the same words, pictures, length and settings again. It lands as a new take.
+- Right-click menus follow one layout everywhere: switches first, then changes, the make and send groups, organising, and delete last in red.
+- Timeline Editor: the frame at the playhead in the export shape, presets, whole cut or in to out, and an export button that fills with the real progress, with cancel. Exports and saved images show in the Queue.
+- Timeline: the drag box picks sounds and scores too, a nest takes the picked sounds in with the clips, a grouped block moves its whole group, a right-click on the in/out bar clears the range, and tracks stay under the ruler with more than five video tracks.
+- Watched: right-click a civitai image to make an Image Gen from it, with its prompt, seed, size and the loras you already have.
+- Depth: the Effects depth pass can run online on fal (Depth Anything Video, $0.04 a second), its price on the button. The right-click "make depth video" row says fal.
 
 ## New in 0.52.0
 
