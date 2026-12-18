@@ -721,6 +721,15 @@ Turn the timeline into a finished MP4. Full re-encode, music mix, and storyboard
 
 ---
 
+## New in 0.55.0
+
+- Timeline: time remapping works like the volume line. Ctrl-click the speed line for a keyframe, drag a keyframe for its speed and its moment, and right-click one for Linear, Bezier, Hold, Ease In or Ease Out. The keyframes after the one you touch stay on their frames.
+- Timeline: copy, cut and paste take every block you picked. Clips with their linked sounds, free sounds and scores go together with their gaps and tracks, into this timeline or another, and land picked.
+- Timeline: the A tool also picks the free sounds and scores after the clip you click, and a drag moves them all as one.
+- Timeline: expand nest. Right-click a nest block, nest, expand nest: its clips, sounds and scores come out onto the timeline in its place. The nest's own timeline stays in the Bin.
+- Export: effects bake once and are kept, so an export bakes only the stretches whose picture changed. The Timeline Editor has "rebake all" for one export.
+- Export: a cut with many edits comes out the timeline's exact length, with every cut on its frame and the sound in step.
+
 ## New in 0.54.0
 
 - Timeline: a ripple button by the snap buttons. On (as before), trimming a clip's end moves what follows and Alt leaves a gap. Off, the end stops at the next clip, and Alt ripples that one drag.

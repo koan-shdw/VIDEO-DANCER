@@ -8,7 +8,16 @@
 > expand only when the user asks. The user may be mid-task inside the app. Prefer "click X,
 > then Y" over theory.
 
-*Covers Video Dancer v0.54.0 (2026-12-18).*
+*Covers Video Dancer v0.55.0 (2026-12-19).*
+
+## New in 0.55.0
+
+- Timeline: time remapping works like the volume line. Ctrl-click the speed line for a keyframe, drag a keyframe for its speed and its moment, and right-click one for Linear, Bezier, Hold, Ease In or Ease Out. The keyframes after the one you touch stay on their frames.
+- Timeline: copy, cut and paste take every block you picked. Clips with their linked sounds, free sounds and scores go together with their gaps and tracks, into this timeline or another, and land picked.
+- Timeline: the A tool also picks the free sounds and scores after the clip you click, and a drag moves them all as one.
+- Timeline: expand nest. Right-click a nest block, nest, expand nest: its clips, sounds and scores come out onto the timeline in its place. The nest's own timeline stays in the Bin.
+- Export: effects bake once and are kept, so an export bakes only the stretches whose picture changed. The Timeline Editor has "rebake all" for one export.
+- Export: a cut with many edits comes out the timeline's exact length, with every cut on its frame and the sound in step.
 
 ## New in 0.54.0
 
@@ -1061,6 +1070,17 @@ filmstrip frames filling the blocks edge to edge.
   keyframe: Linear, Bezier, Auto Bezier, Continuous Bezier, Hold, Ease In, Ease Out; handles
   show on the selected keyframe and drag. Lane header while tall: ◁ ◇ ▷ = previous keyframe,
   add / remove at the playhead, next.
+- **Time remapping (speed keyframes)**: right-click a video block → time remapping ▸ speed puts a
+  speed line on it, 100 % in the middle, 1000 % at the top, 10 % at the bottom. It works like the
+  volume line: with no keyframes, drag the line for one speed; Ctrl-click the line (or click it
+  with the Pen) for a keyframe ON the line; drag a keyframe for its speed and its moment (Shift
+  locks one axis); drag the line between two keyframes to move both; double-click = 100 %.
+  Right-click a keyframe: Linear (the default, a smooth slope), Bezier, Auto Bezier, Continuous
+  Bezier, Hold (a jump at the next keyframe), Ease In, Ease Out, delete. Ctrl-click a keyframe =
+  Linear ↔ Auto Bezier; handles show on the selected one. With the Pen, a box on empty space
+  selects keyframes. The block grows or shrinks as you drag and stops at the next block; the
+  keyframes after the one you touch stay on their frames. Its sound plays at normal speed.
+  Time remapping ▸ remove = one speed again.
 - **Fades = audio transitions**: select a block, Ctrl+Shift+D = a 1 s Constant Power fade on
   both free edges. Drag a fade's inner edge for length, double-click it to type one, right-click
   it for Constant Power, Constant Gain or Exponential, or to remove it. Playback and export
@@ -1073,12 +1093,22 @@ filmstrip frames filling the blocks edge to edge.
   block's content inside its window. Undo covers everything.
 - **Selection**: click selects; marquee-drag empty space selects a group (drag any member to
   move them all); **A** arms select-forward (click a clip to grab it and everything after it on
-  every track; V or Esc cancels); click the gap between clips to select the gap itself, and
+  every video track, plus the unlinked sounds and ♪ scores that start from there; linked sounds
+  ride their clips; V or Esc cancels); click the gap between clips to select the gap itself, and
   **Del** closes it, rippling every channel left.
 - **Copy/cut/paste**: **Ctrl+C** / **Ctrl+X** copy or cut the selected block: video, audio or
-  score (a linked clip goes as one). **Ctrl+V** pastes at the playhead on the block's own track
+  score (a linked clip goes as one). With several blocks picked (box, Shift+click, **A**, a
+  group) they all go together: clips with their linked sounds, free sounds, scores, their gaps
+  and tracks kept. **Ctrl+V** pastes at the playhead (in this timeline or any other; several
+  blocks land with the first at the playhead and come out picked) on the block's own track
   and OVERWRITES; **Ctrl+Shift+V** inserts (everything after shifts right). Right-click empty
   track space for **paste here** (overwrite) and **close gap**.
+- **Expand nest**: right-click a nest block ▸ nest ▸ **expand nest**. Its clips, sounds and
+  scores come out onto this timeline in its place, at the same times, trimmed to the nest's
+  window, video stacked from the nest's track up. They overwrite whatever sits under them. The
+  nest's own timeline stays in the Bin. Refused for a nest with a speed change, time
+  remapping, reverse or loop, on PREVIS, or landing on a locked track; the nest block's own
+  effects, dissolve, volume changes or markers are named first and dropped if you go on.
 - **Trim**: drag block edges (speed-aware, source-accurate). An **end trim ripples** so the
   sequence stays flush (hold **Alt** to leave the gap instead). **Ctrl on a flush edge =
   rolling trim** (the join slides, both neighbors adjust). Switching a slot's take ripples the
