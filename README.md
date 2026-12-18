@@ -721,6 +721,12 @@ Turn the timeline into a finished MP4. Full re-encode, music mix, and storyboard
 
 ---
 
+## New in 0.54.0
+
+- Timeline: a ripple button by the snap buttons. On (as before), trimming a clip's end moves what follows and Alt leaves a gap. Off, the end stops at the next clip, and Alt ripples that one drag.
+- Timeline: a clip's take reads large under its name, white when it is pinned and blue with a star when it follows the keeper. The take picker is the ▾ at the block's right end.
+- Co-Director: it can make a subtitle with its two languages and put it on the SUB track, listen to the cut for the lines and their timings, and add, delete, split and retime lines. Give it your script and it does the whole subtitle pass.
+
 ## New in 0.53.0
 
 - Clip Gen, the panel is the prompt: the top holds the prompt, look, motion, sound and negatives, and every beat shows its camera, action, look, motion, sound and dialogue. The title is your label and is no longer sent. The lines the app adds by itself are listed, each with a switch, and you can reword them.
