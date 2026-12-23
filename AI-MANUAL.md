@@ -8,7 +8,32 @@
 > expand only when the user asks. The user may be mid-task inside the app. Prefer "click X,
 > then Y" over theory.
 
-*Covers Video Dancer v0.55.0 (2026-12-19).*
+*Covers Video Dancer v0.57.0 (2026-12-23).*
+
+## New in 0.57.0
+
+- Timeline: a new look. The track rail has chips in fixed columns, a name for each track and a right-click menu on every track. A clip shows its take beside its name and its render state on the block, and one bar holds the tools with one armed at a time.
+- Timeline: every drag says what it does. A line beside the pointer reads out the move and what it snaps to, the drop shows where the clip, its sounds and the copy will land, and what it would overwrite turns red before you let go. Esc calls off a drag, and a locked track says why it refuses.
+- Timeline: Ctrl inserts a drop and Alt swaps the take in place. Roll and slip work on sounds and scores. In and out drag by their handles on the ruler.
+- Timeline: delete any empty track. "delete V2" removes that track and renumbers the rest in one undo step. The same for sound and score tracks.
+- Timeline: one selection for video, sound, score and subtitle blocks. Shift+click picks sounds and scores at any track height, and dragging a grouped block takes its whole group.
+- Timeline: fade handles in the top corners of every sound and score. Drag for longer or shorter, right-click for the shape.
+- Timeline: right-click menus on the ruler, tabs, dissolves, subtitles and loop tails. A gap has "make a shot for this gap…", which opens Clip Gen at the gap's length and lands the render in the gap. A failed render has try again with its price.
+- Timeline: new keys. G sets audio gain in dB, Shift+Del ripple deletes and Ctrl+arrows step takes. The keys sheet lists them all.
+- Timeline: an empty timeline floats the Bin's clips over its tracks, ready to drop. Zoomed in, every thumbnail stays whole.
+- Co-Director: it can set a block's effects, sort timelines into folders, swap a block's clip and export timelines, takes and Library media into a folder you pick. Opus 5.6 and Sonnet 5.6 join its model list.
+- Subtitles: a sides slider keeps room clear on the left and right. Lines wrap inside it on the Monitor and in the burn-in.
+- Tooltips: every tooltip is drawn in the app's own face. The Models card names KOAN.img as the app sharing the models folder.
+
+## New in 0.56.0
+
+- Bin and Library: folders everywhere. The Bin's timelines and the Library's videos and music get folders like every other list: new folder… on the empty space, subfolders, drag onto a folder, or move to folder in the right-click menu.
+- Clip Gen: Seedance 2.6 on ModelArk. 4 to 30 seconds, 720p, 1080p or 4K, with image and audio refs. Seedance 2.5 stays the default.
+- Subtitles: the panel is redrawn, with saved styles. A style or font under the pointer shows on the Monitor, and the subtitle drags up or down on the Monitor.
+- Saved settings: one dropdown everywhere. Subtitle styles, effect stacks, colour presets, previs layouts and workspaces save, update, duplicate, rename and delete from the same menu.
+- Image Gen: right-click a take, load recipe, prompt opens what ran in a box beside your prompt instead of replacing it. Highlight words and right-click to insert or append them, or load the whole prompt.
+- Image Gen: test seed. Tick it and every Krea 2 run also renders one image at a held seed, beside the new take, so a tweak shows as itself. Every test is kept in a row per seed, labelled with what changed, and ☆ adds one to the takes.
+- Watched: the watched folder's subfolders show as folder chips, like the Library's. The watched folder stays picked between sessions until you press Stop.
 
 ## New in 0.55.0
 
@@ -48,7 +73,7 @@
 
 - LTX 2.5 is retired: it is no longer offered in Clip Gen, Sheet Gen, the setup wizard or the Models panel. MiniMax H3 is the local video model.
 - Takes made with LTX still play. A clip still set to LTX says so and needs another engine before it renders.
-- LTX files an older version downloaded stay on your drive. The Models panel shows one line for them with a delete button; Sprite Dancer and KOAN.img share those files.
+- LTX files an older version downloaded stay on your drive. The Models panel shows one line for them with a delete button; KOAN.img shares those files.
 - The negative box under the prompt is gone: only LTX read it.
 - In the Models panel the engine row is now called Local engine, and the lora shelf shows MiniMax H3.
 
@@ -676,7 +701,9 @@ the Co-Director panel header; the **Tether** is a small floating window (Shift+D
   count (an empty one is dim). Click = that tab only, ctrl-click adds or drops one, shift-click
   opens every tab between. Open tabs share one scroll, each under its heading (the Bin's with
   its + button). Drag a tab to move it. Each panel remembers its open tabs.
-- **Folders**: a row of chips over the grid in the Library and Bin. Click a chip for that folder
+- **Folders**: a row of chips over the grid in the Library and Bin, on every list: the Bin's clips,
+  timelines and every other tab, and the Library's images, videos and music. Right-click the empty
+  space for new folder…, or use move to folder in an item's right-click. Click a chip for that folder
   (its subfolders open as a row under it), ctrl-click adds another, click a lit chip to back
   out; nothing lit = everything not in a folder. Drag cards onto chips, drag a chip onto a chip
   to nest it. Right-click a chip to rename, add a subfolder, open it as its own panel, delete.
@@ -971,7 +998,7 @@ pinned into every prompt.
   and keep their label. A clip still set to it shows "LTX 2.5 (no longer in Video Dancer)" and
   cannot render until another engine is picked. Files an older version downloaded stay on the
   drive; the Models card shows one line for them with **delete LTX files**. They sit in the
-  shared models folder, so Sprite Dancer and KOAN.img use the same files.
+  shared models folder, so KOAN.img uses the same files.
 - **LoRAs (MiniMax H3)**: the Models card's loras section is a live shelf: a Civitai browser
   (search, sort, ★ favorites), the MiniMax H3 loras published on Hugging Face, scanned
   live, and any .safetensors dropped into `loras/` under the models folder (the Models card's **change** button says where that is; the default is `models/` in the app's data folder). Installs pass the
@@ -1296,10 +1323,12 @@ tinted until accepted as keep-or-revert cards. Every write is undoable.
   sound. Click any playing pop to put that exact take on the Screen; the Co-Director can put
   takes up or clear them itself. ▾ folds it to a corner; ✕ clears it.
 - **Model dial**: the ⚭ chip in the Room flips between the newest Sonnet and the newest Opus
-  (Sonnet 5.5 ⇄ Opus 5.5) with one click (Sonnet for routine passes, Opus for the heavy creative
-  ones). Settings lists every bridge model: Fable 5.1 (the bridge default), Opus 5.5, Sonnet 5.5,
-  Fable 5, Opus 5, Sonnet 5, Haiku 4.5; the API lane lists the same seven with Sonnet 5.5
-  recommended. **A− / A+** sizes the type in both chats.
+  (Sonnet 5.6 ⇄ Opus 5.6) with one click (Sonnet for routine passes, Opus for the heavy creative
+  ones). Settings lists every bridge model: Fable 5.1 (the bridge default), Opus 5.6, Sonnet 5.6,
+  Opus 5.5, Sonnet 5.5, Fable 5, Opus 5, Sonnet 5, Haiku 4.5; the API lane lists the same nine
+  with Sonnet 5.6 recommended. Opus 5.6 and Sonnet 5.6 need Claude Code 2.1.354 or newer on the
+  bridge; on an API key, Opus 5.6 needs 30-day data retention on the Anthropic account.
+  **A− / A+** sizes the type in both chats.
 - **Claude Code too old**: a model newer than the installed Claude Code gets a plain line in the
   chat with **update claude code**; it runs the update and sends the message again. Settings
   shows the same line, and whether Claude Code is logged in.

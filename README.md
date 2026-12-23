@@ -334,7 +334,7 @@ Every way to render, side by side in one dropdown. **MODEL** picks the model; **
 - **MiniMax H3 (local)**: the video engine on your own NVIDIA GPU, free, sound included. The Models panel installs everything once: a private Python runtime, the engine and your pick of sizes. Refs, 4 to 15 seconds, an upscale switch, and LoRAs from the same side panel Image Gen uses.
 - **H3's own dials**: **attention** (off, sage, sol-attn, or veda: about 2.6x faster, softer faces and smear in fast action, its five settings under it), **turbo 3-step** (a one-pass draft, about 3 minutes for 15 s), **ref video sound** (each ref video sends its own sound), **ref size** (max for likeness, match for speed) and **video vae** (fp16, or int8 at half the size). Veda installs with the speed kernels row; turbo 3-step and the int8 VAE have their own rows. 720p renders at H3's trained 1344x768.
 - **Your own MiniMax H3 models**: in the Models panel under MiniMax H3, **choose folder…** points at a folder on your drive. Every MiniMax H3 model file in it (.safetensors, 4 GB and up) is a size in Clip Gen, read where it is: nothing is copied, downloaded or checked. **add file…** copies one file into the app's own H3 folder instead.
-- **LTX 2.5 is retired**: it is no longer offered in Clip Gen, Sheet Gen or the Models panel. Takes it made still play. A clip still set to it says so and needs another engine. Files an older version downloaded stay on the drive until you delete them from the one line the Models panel shows for them; they are shared with Sprite Dancer and KOAN.img.
+- **LTX 2.5 is retired**: it is no longer offered in Clip Gen, Sheet Gen or the Models panel. Takes it made still play. A clip still set to it says so and needs another engine. Files an older version downloaded stay on the drive until you delete them from the one line the Models panel shows for them; they are shared with KOAN.img.
 - **Krea 2 (local, image)**: the Models panel's image section installs the official turbo rows (fp8, int8, nvfp4, bf16), the essentials, and Civitai checkpoints; Image Gen renders them on the same bundled engine.
 - **MiniMax H3-Image (local, image)**: a second image model on your own NVIDIA GPU, under Krea 2 in the Models panel's image section: three sizes (full bf16, quality int8, small), its VAE, the text encoder it shares with MiniMax H3 (one download for both) and an optional prompt expander. Text to image in Image Gen, edits in the Image Editor. Its licence covers the world except the EU, the UK, South Korea and the USA.
 - **Iris-Z small (local, depth)**: a depth model on your own NVIDIA GPU, with its own engine row in the Models panel (about 21 GB in all). It makes the Effects depth pass and **make depth video** on this PC, free. Its weights are under the FLUX Non-Commercial licence.
@@ -397,7 +397,7 @@ requests cancellation of running jobs and keeps completed files.
 - **@mention images**: type @ in the chat to hand it a Library image; it looks at the picture, not just the name.
 - **Type while it thinks**: queue notes mid-response. All waiting notes are sent together in order as one follow-up after the current reply. Notes arriving during that follow-up form the next batch; individual waiting notes can still be removed.
 - **Two engines**: your Anthropic API key by default, or (Settings → Co-Director) a **Claude Code bridge** that drives your own installed Claude Code through your subscription login. The bridge loads its tools up front, so no search round before the first write.
-- **Pick the model**: the bridge offers Fable 5.1 (its default), Opus 5.5, Sonnet 5.5, Fable 5, Opus 5, Sonnet 5 and Haiku 4.5 in Settings; the API lane lists the same seven with Sonnet 5.5 recommended. The Room's chip flips between the newest Opus and the newest Sonnet (Opus 5.5 ⇄ Sonnet 5.5). If your Claude Code is too old for a model, the chat says so and **update claude code** runs the update and sends your message again. Settings shows whether Claude Code is logged in, and an expired login is named in plain words.
+- **Pick the model**: the bridge offers Fable 5.1 (its default), Opus 5.6, Sonnet 5.6, Opus 5.5, Sonnet 5.5, Fable 5, Opus 5, Sonnet 5 and Haiku 4.5 in Settings; the API lane lists the same nine with Sonnet 5.6 recommended. The Room's chip flips between the newest Opus and the newest Sonnet (Opus 5.6 ⇄ Sonnet 5.6). Opus 5.6 and Sonnet 5.6 need Claude Code 2.1.354 or newer on the bridge. If your Claude Code is too old for a model, the chat says so and **update claude code** runs the update and sends your message again. Settings shows whether Claude Code is logged in, and an expired login is named in plain words.
 - **It shows what it read**: under send, after every exchange: rounds, tokens read per round, tokens written. Hover for the split (fresh against cached) and what the prompt was made of. The exact prompt lands in `codir-last-prompt.txt` in the app data folder.
 - **Its guides**: eight markdown files with load toggles (Settings → Co-Director): who it is and how it works, operations (the procedure and reply shapes), library (prompting knowledge per engine), gaffer (camera, action and effects), previs, ideas (the idea engine for loose ideas), fail (the misreads it checks before you pay) and learning. Fork them, tune them, feed it your own rules. It saves a rule only when you say save; those rules live in their own file, so every update reaches its instructions.
 - **It learns from corrections**: every correction goes in a dated log; ask for a review and it proposes which ones become standing rules.
@@ -410,7 +410,7 @@ requests cancellation of running jobs and keeps completed files.
 - **Lora examples and ~ tags**: it reads a lora's Civitai examples with their prompts and pictures ("remake the samurai ones"). Press **~** on pictures in Watched or a lora's examples and it sees every tagged one, with its prompt, in each message.
 - **It watches video**: with a Google AI key, "how's the latest render of KATA?" makes it watch the take with Gemini Flash and answer from what it saw. Without the key it reads still frames and says so.
 - **Subtitles**: it reads a subtitle (its languages, where its blocks sit, every line with its times) and writes the text of the lines you name in either language, times kept. One Ctrl+Z undoes it.
-- **Watch cut**: review the whole timeline or its marked in/out range from the Timeline toolbar, or ask the Co-Director to watch the assembled story. The temporary video includes trims, effects, transitions and mixed audio. Watch defaults to Gemini 3.8 Flash, configurable in Settings → Watch. Google failures can fall back to Claude still frames, clearly labelled **no motion or sound**. This reviews the prepared edit, not live playback glitches.
+- **Review cut…**: review the whole timeline or its marked in/out range from the Timeline's bar, or ask the Co-Director to watch the assembled story. The temporary video includes trims, effects, transitions and mixed audio. Watch defaults to Gemini 3.8 Flash, configurable in Settings → Watch. Google failures can fall back to Claude still frames, clearly labelled **no motion or sound**. This reviews the prepared edit, not live playback glitches.
 - **SPND**: the header chip tracks what this project has spent, with a per-render cost breakdown on click. **GEM** beside it shows what the watching has cost.
 
 ---
@@ -721,6 +721,31 @@ Turn the timeline into a finished MP4. Full re-encode, music mix, and storyboard
 
 ---
 
+## New in 0.57.0
+
+- Timeline: a new look. The track rail has chips in fixed columns, a name for each track and a right-click menu on every track. A clip shows its take beside its name and its render state on the block, and one bar holds the tools with one armed at a time.
+- Timeline: every drag says what it does. A line beside the pointer reads out the move and what it snaps to, the drop shows where the clip, its sounds and the copy will land, and what it would overwrite turns red before you let go. Esc calls off a drag, and a locked track says why it refuses.
+- Timeline: Ctrl inserts a drop and Alt swaps the take in place. Roll and slip work on sounds and scores. In and out drag by their handles on the ruler.
+- Timeline: delete any empty track. "delete V2" removes that track and renumbers the rest in one undo step. The same for sound and score tracks.
+- Timeline: one selection for video, sound, score and subtitle blocks. Shift+click picks sounds and scores at any track height, and dragging a grouped block takes its whole group.
+- Timeline: fade handles in the top corners of every sound and score. Drag for longer or shorter, right-click for the shape.
+- Timeline: right-click menus on the ruler, tabs, dissolves, subtitles and loop tails. A gap has "make a shot for this gap…", which opens Clip Gen at the gap's length and lands the render in the gap. A failed render has try again with its price.
+- Timeline: new keys. G sets audio gain in dB, Shift+Del ripple deletes and Ctrl+arrows step takes. The keys sheet lists them all.
+- Timeline: an empty timeline floats the Bin's clips over its tracks, ready to drop. Zoomed in, every thumbnail stays whole.
+- Co-Director: it can set a block's effects, sort timelines into folders, swap a block's clip and export timelines, takes and Library media into a folder you pick. Opus 5.6 and Sonnet 5.6 join its model list.
+- Subtitles: a sides slider keeps room clear on the left and right. Lines wrap inside it on the Monitor and in the burn-in.
+- Tooltips: every tooltip is drawn in the app's own face. The Models card names KOAN.img as the app sharing the models folder.
+
+## New in 0.56.0
+
+- Bin and Library: folders everywhere. The Bin's timelines and the Library's videos and music get folders like every other list: new folder… on the empty space, subfolders, drag onto a folder, or move to folder in the right-click menu.
+- Clip Gen: Seedance 2.6 on ModelArk. 4 to 30 seconds, 720p, 1080p or 4K, with image and audio refs. Seedance 2.5 stays the default.
+- Subtitles: the panel is redrawn, with saved styles. A style or font under the pointer shows on the Monitor, and the subtitle drags up or down on the Monitor.
+- Saved settings: one dropdown everywhere. Subtitle styles, effect stacks, colour presets, previs layouts and workspaces save, update, duplicate, rename and delete from the same menu.
+- Image Gen: right-click a take, load recipe, prompt opens what ran in a box beside your prompt instead of replacing it. Highlight words and right-click to insert or append them, or load the whole prompt.
+- Image Gen: test seed. Tick it and every Krea 2 run also renders one image at a held seed, beside the new take, so a tweak shows as itself. Every test is kept in a row per seed, labelled with what changed, and ☆ adds one to the takes.
+- Watched: the watched folder's subfolders show as folder chips, like the Library's. The watched folder stays picked between sessions until you press Stop.
+
 ## New in 0.55.0
 
 - Timeline: time remapping works like the volume line. Ctrl-click the speed line for a keyframe, drag a keyframe for its speed and its moment, and right-click one for Linear, Bezier, Hold, Ease In or Ease Out. The keyframes after the one you touch stay on their frames.
@@ -759,7 +784,7 @@ Turn the timeline into a finished MP4. Full re-encode, music mix, and storyboard
 
 - LTX 2.5 is retired: it is no longer offered in Clip Gen, Sheet Gen, the setup wizard or the Models panel. MiniMax H3 is the local video model.
 - Takes made with LTX still play. A clip still set to LTX says so and needs another engine before it renders.
-- LTX files an older version downloaded stay on your drive. The Models panel shows one line for them with a delete button; Sprite Dancer and KOAN.img share those files.
+- LTX files an older version downloaded stay on your drive. The Models panel shows one line for them with a delete button; KOAN.img shares those files.
 - The negative box under the prompt is gone: only LTX read it.
 - In the Models panel the engine row is now called Local engine, and the lora shelf shows MiniMax H3.
 
