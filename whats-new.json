@@ -2,6 +2,25 @@
  "app": "Video Dancer",
  "versions": [
   {
+   "v": "0.58.0",
+   "date": "2026-12-24",
+   "lines": [
+    "Model settings: one card on every panel that makes or edits. Clip Gen, the Video Editor, Image Gen, Image Edit, Sheet Gen, Score, Voice, Sound FX and Enhance show the same settings in the same order, and only what the picked model has. A setting the model decides is plain words, one it can't do turns amber and says why, and the folded card reads as one line.",
+    "Muse Video 2: Meta's video model in Clip Gen and the Video Editor, on fal, Venice, a Higgsfield API key or your Higgsfield login. 4 to 30 seconds at 720p, always with sound, with up to 20 pictures, 5 videos and 5 sounds as references.",
+    "Co-Director: one window in place of the panel and the Director's Room. The last exchange sits above the text box with the chat over it, the pictures a reply names show beside the words, and expand fills the workspace.",
+    "Co-Director: the Talk bar is one gesture. Tap to record and tap again to send, or hold, talk and let go. Stop keeps the words unsent and Esc throws them away.",
+    "Co-Director: its words show in its own colour wherever it writes, with a NEW mark until you look. Yours stay white.",
+    "Co-Director: it can write the prompt in the Image Editor and the Video Editor and add references there, for you to read and press Generate. It asks before it replaces words of yours.",
+    "Character cards: build card shows the four views picked under sheet tiles, and the Co-Director can build one and choose which part of each picture it keeps. A new card replaces the char sheet's picture in every clip linked to it, in one undo step.",
+    "Sheet Gen: project medium. Set live action, cel animation, CGI or your own words once and every plate follows it, except a plate whose prompt you typed over.",
+    "Clip Gen: what to add to a plate's words is a hint beside the box and is never sent.",
+    "Bin, Library and Watched: every item is the same card: a picture, its name and one line about it. The small amber outline in the corner is the picture's real shape.",
+    "Timeline: a beat's reference picture no longer covers a rendered clip. It shows when the clip has no take yet or S-B is picked.",
+    "Monitors: the drag bar sits right under every preview again.",
+    "Workspaces: leaving a workspace that has a monitor window no longer leaves the dock empty. A workspace that will not load puts your layout back and stays as saved, and the message you were typing to the Co-Director survives a switch."
+   ]
+  },
+  {
    "v": "0.57.0",
    "date": "2026-12-23",
    "lines": [

@@ -8,7 +8,23 @@
 > expand only when the user asks. The user may be mid-task inside the app. Prefer "click X,
 > then Y" over theory.
 
-*Covers Video Dancer v0.57.0 (2026-12-23).*
+*Covers Video Dancer v0.58.0 (2026-12-24).*
+
+## New in 0.58.0
+
+- Model settings: one card on every panel that makes or edits. Clip Gen, the Video Editor, Image Gen, Image Edit, Sheet Gen, Score, Voice, Sound FX and Enhance show the same settings in the same order, and only what the picked model has. A setting the model decides is plain words, one it can't do turns amber and says why, and the folded card reads as one line.
+- Muse Video 2: Meta's video model in Clip Gen and the Video Editor, on fal, Venice, a Higgsfield API key or your Higgsfield login. 4 to 30 seconds at 720p, always with sound, with up to 20 pictures, 5 videos and 5 sounds as references.
+- Co-Director: one window in place of the panel and the Director's Room. The last exchange sits above the text box with the chat over it, the pictures a reply names show beside the words, and expand fills the workspace.
+- Co-Director: the Talk bar is one gesture. Tap to record and tap again to send, or hold, talk and let go. Stop keeps the words unsent and Esc throws them away.
+- Co-Director: its words show in its own colour wherever it writes, with a NEW mark until you look. Yours stay white.
+- Co-Director: it can write the prompt in the Image Editor and the Video Editor and add references there, for you to read and press Generate. It asks before it replaces words of yours.
+- Character cards: build card shows the four views picked under sheet tiles, and the Co-Director can build one and choose which part of each picture it keeps. A new card replaces the char sheet's picture in every clip linked to it, in one undo step.
+- Sheet Gen: project medium. Set live action, cel animation, CGI or your own words once and every plate follows it, except a plate whose prompt you typed over.
+- Clip Gen: what to add to a plate's words is a hint beside the box and is never sent.
+- Bin, Library and Watched: every item is the same card: a picture, its name and one line about it. The small amber outline in the corner is the picture's real shape.
+- Timeline: a beat's reference picture no longer covers a rendered clip. It shows when the clip has no take yet or S-B is picked.
+- Monitors: the drag bar sits right under every preview again.
+- Workspaces: leaving a workspace that has a monitor window no longer leaves the dock empty. A workspace that will not load puts your layout back and stays as saved, and the message you were typing to the Co-Director survives a switch.
 
 ## New in 0.57.0
 
@@ -580,8 +596,8 @@ plain text where it is not. A banner reminds the user until at least one supplie
 connected; any one supplier unlocks cloud rendering.
 
 - **fal.ai (recommended).** One key powers everything: Seedance 2 (with video and audio
-  references), Seedance 2.5, HappyWan (clips, edits and extends), Kling 4.5 Preview, Kling O3
-  video edits, and image generation. Gemini Omni Flash 1.2 runs on the Google AI key.
+  references), Seedance 2.5, HappyWan and Muse Video 2 (clips, edits and extends), Kling 4.5
+  Preview, Kling O3 video edits, and image generation. Gemini Omni Flash 1.2 runs on the Google AI key.
   Pay-per-use in dollars. Key at fal.ai → **Settings → Keys** (format `id:secret`). An optional
   fal **admin** (billing-scope) key shows the live $ balance in the header.
 - **BytePlus ModelArk.** Seedance 2 and 2.5 direct from ByteDance: image and audio refs, first/last
@@ -596,6 +612,8 @@ connected; any one supplier unlocks cloud rendering.
   live yet. The same key runs HappyWan and HappyWan Prime (clips, edits and extends) at
   $0.05 / $0.10 / $0.20 a second by size, one job at a time, not proven live yet either.
   And Kling 4.5 Preview at $0.049 / $0.197 a second (480p / 1080p), not proven live yet.
+  And Muse Video 2 (clips, edits and extends) at $0.08 a second, $0.16 for an edit, an extend or
+  a clip with a video reference, not proven live yet.
   Their developer API still doesn't serve Seedance; use the Bridge login below for
   that. A connected key gets an `HF ↗` chip.
 - **Sand AI.** MAGI-2 on its maker's own API: pay-per-use in dollars, $0.08 a second, five jobs
@@ -646,10 +664,10 @@ and renders spend that account's subscription credits. No API keys anywhere on t
   one stacked bar of who holds what share, and estimated render minutes at 480/720/1080
   (marked est; estimates sharpen as real renders teach real rates).
 - **Engines**: every login adds its Seedance rows to the model dropdown as "(... Bridge)"
-  picks, and a Higgsfield login adds MAGI-2, HappyWan and Kling 4.5 Preview (Higgsfield
-  Bridge). A Kling login adds Kling 4.5 Preview (Kling Bridge). **Bridge (auto)** spends from
+  picks, and a Higgsfield login adds MAGI-2, HappyWan, Muse Video 2 and Kling 4.5 Preview
+  (Higgsfield Bridge). A Kling login adds Kling 4.5 Preview (Kling Bridge). **Bridge (auto)** spends from
   whichever logged-in account holds the most credit, and the Queue names the account it
-  picked. MAGI-2, HappyWan and Kling 4.5 Preview have no Bridge (auto) pick.
+  picked. MAGI-2, HappyWan, Muse Video 2 and Kling 4.5 Preview have no Bridge (auto) pick.
 - **The conversation**: while a Bridge render runs, the app and the supplier talk in faint
   speech bubbles behind the Queue: the ask, the reply, the job accepted, in plain words.
 - **Claude answers questions**: some suppliers reply with a question instead of a render (a
@@ -669,8 +687,8 @@ button in the middle of the top bar). One panel can be maximized (Esc restores).
 one panel failing never takes the app down. Panels: Library, Bin, Timeline, Timeline Monitor
 (program), Clip Monitor (source), Clip Gen, Video Editor, Char Sheet, Co-Director, Project
 Styles, Image Editor, Image Gen, Queue, Watched, Timeline Editor, Bridge (supplier logins, see §3), Sheet
-Gen, Assembly, and Folder panels. The **Director's Room** is a full-screen overlay opened from
-the Co-Director panel header; the **Tether** is a small floating window (Shift+D, see §10).
+Gen, Assembly, and Folder panels. The **Co-Director** expands to fill the workspace from its own
+head (see §10); the **Tether** is a small floating window (Shift+D, see §10).
 
 - **Library**: the project's images, music, AND videos. Import via buttons, drop files in, paste
   a screen grab (Ctrl+V), drag an image in from a browser, or double-click empty space for the
@@ -693,6 +711,10 @@ the Co-Director panel header; the **Tether** is a small floating window (Shift+D
   (the footage becomes take 1 of a new clip), **add as take** to an existing clip, rename, or
   delete. Or just drag it onto the timeline and the clip is made automatically at the drop
   point.
+- **Cards**: every Bin, Library and Watched folder item is the same card: a 16:10 picture cropped to
+  the middle, the name, one grey line (takes, shots, length, `used in 3 clips` / `not used`). The
+  small amber outline in the picture's bottom right corner is the media's own shape (hover = the
+  ratio); cards under 84 px wide leave it out.
 - **Bin**: clips and timelines as tiles. **+ New clip** starts a storyboard clip. Dashed outline
   = no render yet; ⑂ = a clip born from a video edit. Also holds **char sheets**. Right-click
   for rename / duplicate / export as / send to project / disable / delete. Alt-drag a clip tile to the
@@ -724,17 +746,34 @@ the Co-Director panel header; the **Tether** is a small floating window (Shift+D
   Library folder named after the take (`viking char sheet · T2`), the sheet at the root, tagged
   so every prompt that attaches it reads "take identity from all its panels, copy none of its
   framings". The panel's preview shows takes and built sheets; ⤢ opens them big.
+  A plate's own words name no medium, so they hold for live action, animation and CGI alike.
+  **medium · whole project**, beside the model, is one setting for the project (photoreal live
+  action, cel animation, CGI, stop motion, or your own words): it is written once, first in the
+  look of every plate whose prompt is not typed over. Not set, the reference image alone says it;
+  the Nano Banana prompt never names it. In Clip Gen, a plate's features box and its detail beat
+  show what to add as a hint; hints are never sent.
   A scene plate turns on one spot: east (the picture itself, 3 s), then north, west and south
   (4 s each). **▤ build sheet** makes the **compass plate**: the four views, each labelled
   FACING EAST, NORTH, WEST or SOUTH. Scene plates made before 0.35.0 keep their five views and
   the 2×2. On a character plate, **build card** (top of the panel, or under a take) makes the
-  **character card**: the front, side, back and face side by side, with the char sheet printed
-  in a white column beside them (NAME, CHARACTER, FEATURES, VOICE), one 21:9 picture. It
-  acts on the selected take, else the keeper. The card lands in the Library and becomes the
-  char sheet's picture; a prompt that attaches it reads the printed text as the character's
-  exact description. If the char sheet is empty, it opens instead and Codi fills it in from the
-  picture; press **build card** again when it is done. A field too long to fit is cut with "…"
+  **character card**: the four views picked under **sheet tiles**, in that order, side by side,
+  with the char sheet printed in a white column beside them (NAME, CHARACTER, FEATURES, VOICE),
+  one 21:9 picture. The tiles are saved with each plate. It acts on the selected take, else the
+  keeper. Or ask the Co-Director for a character card: it uses the same tiles unless you name
+  others. The card lands in the Library and becomes the
+  char sheet's picture, replacing the one before; clips linked to that char sheet switch to it,
+  and finished takes keep theirs. Older cards stay in the Library: drag one onto the char
+  sheet's picture to go back to it. A prompt that attaches the card reads the printed text as
+  the character's exact description. Nothing is ever written in the char sheet for you: if it is empty, the card
+  has the views and the name. A field too long to fit is cut with "…"
   and the toast says so, as it does when a figure runs past its window.
+  A card or a sheet cuts each view from its centre. When a detail sits off to one side, ask the
+  Co-Director to build it with the crop moved, per view: 0% is the far left, 50% the centre, 100%
+  the far right, and on a sheet also top (0%) to bottom (100%). "Face 90% to the right" keeps the
+  right side of the face view; views you don't name stay centred. It looks at the frames first,
+  checks the result, and tells you the positions it used; the picture's note in the Library keeps
+  them. A view that fits whole has nothing to move, and it says so. The build buttons always cut
+  from the centre.
 - **Assembly**: the Co-Director's first cut. **Assembly concept** reads the conversation and
   the storyboard and writes the cut as an outline; correct it in the box under it (Enter
   re-runs), then **lock**. **▶ assemble** watches every take of every shot (keeper plus two),
@@ -963,6 +1002,30 @@ pinned into every prompt.
   a place, never together with a start or end frame.
 - **Kling 4.5 Preview is not in the Video Editor**: it has no edit or extend and takes no video
   reference. Kling O3 Edit there is a different model.
+- **Muse Video 2**: Meta's video model, one model with four VIA rows. 4 to 30 whole seconds (no
+  auto), 720p only, 16:9, 9:16, 1:1, 4:3, 3:4 or 21:9, its sound always made with the picture (no
+  switch), no seed, no end frame. Text-to-video or ref2v: up to 20 pictures, 5 videos and 5
+  sounds; a video of 4 s or longer, 30 s of video in all. It reads references by a tag, and the
+  app writes it for a mention: "@Image1", "@Video1", "@Audio1", capitals included. A tag for
+  media that is not sent is refused. A previs goes as a video reference, and so does a grey clay
+  pass (**clay** in Clip Gen, yours to switch on). Say what @Video1 is for ("follow the camera,
+  positions and timing of @Video1"), what each figure becomes, and set the clip to the previs's
+  own length; do not write "render", "mannequin" or "placeholder". About 10 s is where it follows
+  a prompt best (Meta's guide). Celebrities and film characters are refused.
+- **Muse Video 2 (fal)**: your fal key. Also i2v from a start frame, and an auto aspect. $0.08 a
+  second made, and a video sent at the same rate; fal charges half until 1 January 2027, so the
+  estimate reads high until then. Not proven live yet.
+- **Muse Video 2 (Venice)**: a Venice key. Also i2v from a start frame, and an auto aspect. With a
+  video reference the aspect is auto, 16:9 or 9:16. Media rides inside the request, 25 MB a file.
+  Venice quotes the price, shown on the queue row before it submits. Not proven live yet.
+- **Muse Video 2 (Higgsfield)**: a Higgsfield API key (Settings). References only, no start
+  frame. $0.08 a second, $0.16 once a video reference rides. Not proven live yet.
+- **Muse Video 2 (Higgsfield Bridge)**: a Higgsfield LOGIN (Bridge panel, §3), on that account's
+  plan credits, with no dollar estimate. References only, no start frame. Proven on
+  2026-12-23 over that login, outside the app: a 10-second clip followed a grey previs's moves
+  and camera, for 10 credits.
+- **Muse Video 2 in the Video Editor**: edit, extend and re-gen. No lip-sync, and no edit or
+  extend on the Higgsfield login.
 - **MiniMax H3 (local)**: the local video engine, on the app's bundled engine, free, sound included.
   Installs from its own area of the Models card; refs, 4 to 15 seconds, an upscale switch, and
   LoRAs from the Image Gen side panel (it sits beside Clip Gen for the local engines). Its own
@@ -1288,7 +1351,7 @@ filmstrip frames filling the blocks edge to edge.
 - **make** beside a language: the spoken language gets what was heard; any other language is translated line by line through the model in **translate**, times kept.
 - The Co-Director reads a subtitle (its languages, where its blocks sit, every line with its times) and writes the text of the lines you name in either language, times kept. One Ctrl+Z undoes it.
 
-## 10. Co-Director and the Director's Room
+## 10. Co-Director
 
 The copilot reads the whole project (clips, beats, the actual reference images, char sheets,
 styles, timelines, folders, and the field last clicked) and writes real values into the forms,
@@ -1313,22 +1376,77 @@ tinted until accepted as keep-or-revert cards. Every write is undoable.
   name). Keep typing while it thinks; all waiting messages are sent together in order as one
   follow-up after the current reply. Messages arriving during that follow-up form the next
   batch. Each waiting message can still be removed separately.
-- **The Director's Room**: a full-screen overlay for the conversation, opened from the
-  Co-Director panel header (or the Window menu). The app blurs beneath; the chat sits center; a
-  moodboard rail collects every image and take the conversation touches (click to zoom, mark
-  two to compare); context cards track **On the Table · Still to Decide · Changes**. Name a
-  clip and its take starts playing in a floating context pop ("take 2" picks that one). The
-  writing cloud drifts beside the chat while it writes into fields.
-- **The Screen**: say "show the latest take" and it floats up big beside the chat, playing with
-  sound. Click any playing pop to put that exact take on the Screen; the Co-Director can put
-  takes up or clear them itself. ▾ folds it to a corner; ✕ clears it.
-- **Model dial**: the ⚭ chip in the Room flips between the newest Sonnet and the newest Opus
-  (Sonnet 5.6 ⇄ Opus 5.6) with one click (Sonnet for routine passes, Opus for the heavy creative
-  ones). Settings lists every bridge model: Fable 5.1 (the bridge default), Opus 5.6, Sonnet 5.6,
+- **The window**: one panel for the whole conversation. The head names what is happening (speaking,
+  listening, working, waiting for you). The last exchange is at reading size at the bottom, just
+  above the text box, with the chat so far filling the height above it: scroll up for more,
+  **back to now** returns. A reply taller than the panel opens at its first line. Under it are the text box, the **Talk
+  bar**, and one row with the model and rules chips and the playback. **⋯** in the head holds type size (kept apart
+  for docked and expanded), compact, wrap up into the brief, ask, voice and microphone, connections
+  and clear conversation.
+- **Talk**: the amber Talk bar, one gesture with no setting. **Tap** it and it records, your words
+  going into the text box as you say them; tap again and they are sent. **Hold** it, talk, and let
+  go: they are sent. Nothing waits in between. **Space** does the same while the Co-Director is
+  the active panel; **Ctrl+D** does the same from anywhere in the app. While a tapped recording
+  runs, **stop** beside the bar (or Shift+Enter) ends it and keeps the words in the text box,
+  unsent; Enter sends at once; Esc throws the recording away. A recording in which nothing was
+  said sends nothing. Right-click the bar for the microphone and language. It listens through
+  your ElevenLabs key.
+- **Read along**: with **speak on** each reply is read aloud in a local Kokoro voice (install it
+  once, from Models or Settings › Voice), and the piece being read is lit in the text while the
+  words already read dim. The playback row has pause, skip, play again, speak on or off and the
+  speed. ▶ under any reply reads that one.
+- **The pictures with the words**: the images a reply names or you attached, the take on the
+  screen, new stills and the takes of a clip it names sit with the reply; the one being read about
+  lights up. Click one to see it large inside the panel: ← → step through, **compare** puts two
+  side by side, **talk about it** starts a message about it.
+- **The text box** folds away with **type** (typing a letter brings it back). The app remembers
+  what you left: the text box open or folded, speak on or off, the type size.
+- **Expanded**: the expand button in the head fills the workspace with the Co-Director (Esc, or the
+  button again, puts the layout back). A side column joins the chat: **In view** (the pictures of
+  this exchange), **On the table** (the clip it is working on, ‹ › to change it) and **Still to
+  decide** (its open questions; click one to answer it).
+- **The Screen**: say "show the latest take" and it comes up large with the reply, playing with
+  sound. The Co-Director can put takes up or clear them itself; **take it off** clears it.
+- **Who wrote what**: wherever the Co-Director writes text, its words show in its own colour (the
+  cyan of Clip Gen) and yours stay white; a MOOD's closing phrases are pink, the app's own lines
+  amber. That holds in Clip Gen, Image Gen's prompt, the Style Sheet, the Char Sheet, a Sheet Gen
+  plate's prompt, the Score, SFX and Voice cards, the Subtitle panel's lines and the Assembly
+  outline. The colour goes phrase by phrase: change a phrase and that phrase is yours, the rest
+  stays the Co-Director's. A one-line field (a score beat, a subtitle line) is its colour whole
+  until you change it. What it added or changed since you last looked wears a small **NEW** mark
+  beside the field (and beside a reference it attached in Image Gen): click the mark, or type in
+  the field, and it goes. A subtitle with several new lines has one NEW in the lines header that
+  clears them all. Undo takes a write and its marks back together, in one step. No box is tinted
+  amber for a Co-Director write any more: amber is only the app's own lines and the last-clicked
+  ring. Text it wrote before this version shows white (nothing was recorded then), except Style
+  Sheet fields that carried the old amber mark, which show in its colour.
+- **It can fill an editor's prompt box**: ask it to draft an image edit or a video edit and it
+  opens the Image Editor on that Library image, or the Video Editor on that take or Library
+  video, with its text in the prompt box. Nothing is generated: you read it, change it and press
+  Generate. The box is Clip Gen's box in both editors now: it grows to show all its text, the
+  Co-Director's words are cyan phrase by phrase, yours white, and a **NEW** mark sits beside the
+  label until you click it or type. The model and dials on the panel stay as you
+  left them. If the editor is closed or on another item, the text is there when it opens on that
+  item. Say **go** instead and it queues the edit itself, as before. The text in these two boxes
+  is kept on this PC, not in the project, so Ctrl+Z does not take a write here back. For that
+  reason it never writes over words it did not put there: when the box holds your own text it
+  tells you what the box holds and asks first.
+- **It can add references**: ask it to use a picture as a reference and it puts it in the Image
+  Editor's refs row, or in the Video Editor's, where it can add videos and sounds too. They join
+  what is there, with a **NEW** mark on the row; it takes one off only when you ask. If the model
+  or engine you picked takes fewer, or none, it adds nothing and tells you which ones do. Say
+  **go** and an image edit, or a video edit on a re-gen engine, is queued with its references. In
+  Image Gen it can fill A and B when it makes the card; the refs switch goes on with them. A take
+  from Image Gen or a result from the Image Editor can be the next reference: it is saved to the
+  Library first.
+- **Models**: the model chip under the text box names the model in use and opens the model and
+  account card. Settings lists every bridge model: Fable 5.1 (the bridge default), Opus 5.6, Sonnet 5.6,
   Opus 5.5, Sonnet 5.5, Fable 5, Opus 5, Sonnet 5, Haiku 4.5; the API lane lists the same nine
   with Sonnet 5.6 recommended. Opus 5.6 and Sonnet 5.6 need Claude Code 2.1.354 or newer on the
   bridge; on an API key, Opus 5.6 needs 30-day data retention on the Anthropic account.
-  **A− / A+** sizes the type in both chats.
+- **Rules**: the rules chip beside it says **renders on** or **renders off** in words, and opens
+  the render switch, cold read, INTENSITY and MOODS. A plan waiting for you has **go** and
+  **keep planning** buttons; go is the word GO, and renders still have to be switched on.
 - **Claude Code too old**: a model newer than the installed Claude Code gets a plain line in the
   chat with **update claude code**; it runs the update and sends the message again. Settings
   shows the same line, and whether Claude Code is logged in.
@@ -1337,7 +1455,7 @@ tinted until accepted as keep-or-revert cards. Every write is undoable.
   stay lean on a subscription's usage window. Sessions reset themselves cleanly when the log
   clears or the project, model, or guides change. The bridge loads its tools up front: no
   search round before the first write.
-- **The usage line**: under send, after every exchange: rounds, tokens read per round, tokens
+- **The usage line**: beside the playback row, after every exchange: rounds, tokens read per round, tokens
   written. Hover for the split (fresh against cached) and what the prompt was made of: guides,
   project state, history, message, images. The exact prompt of the last exchange is written to
   `codir-last-prompt.txt` in the app data folder (`%APPDATA%\vi-dancer` on Windows,
@@ -1353,13 +1471,12 @@ tinted until accepted as keep-or-revert cards. Every write is undoable.
   data folder, with a running summary in `codi/learning.json`; ask for a review and it proposes
   which ones become standing rules, saved into `guides/learned.md`. The project brief it reads
   each exchange carries your corrections word for word as well, so every lane sees them.
-- **Cold read**: with **cold read on** beside the renders switch, it reads the compiled prompt
+- **Cold read**: with **cold read on** in the rules card, it reads the compiled prompt
   fresh before a render and flags what the model could get wrong.
 - **Readable replies**: bold, lists, tables, headings and code boxes with a copy button, in the
-  panel, the Room and the tether. The tool log groups each tool with a count; refusals show in
+  panel and the tether. The tool log groups each tool with a count; refusals show in
   red; its test stills sit under the check that made them.
-- **MOODS**: style briefs it puts on. The **⌃ MOODS** fold above the prompt box (panel and
-  Room) lists the installed ones as chips: click = on for this session, right-click → pin =
+- **MOODS**: style briefs it puts on. The **⌃ MOODS** fold in the rules card lists the installed ones as chips: click = on for this session, right-click → pin =
   this project, `#name` in a message = that message only. Two ship:
   **HARDCORE ANIME** and **KUNG FU ACTION**. **+ new** has the Co-Director interview you and
   write one; **⇪ add** takes any `.vmd`, a skill `.md`, or a two-file skill zip (they convert);
@@ -1371,7 +1488,7 @@ tinted until accepted as keep-or-revert cards. Every write is undoable.
   **⇣ community** lists the shared MOODS with their makers; one click installs one. Right-click
   a MOOD you made → **share to the community** (it asks for your name once if Settings has none).
   MOOD names are outlines while off and turn yellow when on.
-- **INTENSITY**: a five-step meter above every prompt box, how HARD it writes field text,
+- **INTENSITY**: a five-step meter in the rules card and on the Tether, how HARD it writes field text,
   never how much. Click the lit step again for auto.
 - **The Tether** (Shift+D): a small floating window on a string. Park it beside a field, a
   section title (PROMPT, SCENE, BEATS), a beat, a char sheet, a Library image or a Bin clip
@@ -1579,7 +1696,7 @@ clips.)
   right-click a Library video → **⑂ edit v2v**. The tree opens rooted on that video. A timeline
   block's trims ride in as the edit window.
 - **The window**: edits take up to 15 seconds at a time (a HappyWan edit or extend takes 2 to
-  45). Slide the amber window along the
+  45, a Muse Video 2 one 4 to 30). Slide the amber window along the
   source (drag the edges to trim, drag the middle to move) to pick exactly which part gets
   edited. Only the windowed piece uploads.
 - **Model, via and mode**: Clip Gen's model and via rows, then the mode. Switching keeps every
@@ -1591,20 +1708,25 @@ clips.)
     HappyWan, on fal, Venice or a Higgsfield API key: a window of 2 to 45 seconds, 480p to
     1080p out, the same length back with its sound made again; $0.10 a second at 720p on fal
     and Higgsfield, and the source is billed by the second too.
+    Muse Video 2, on the same three: a window of 4 to 30 seconds, 720p out, the same length back
+    to the whole second. It makes new sound unless the words end with "Keep @Video1's original
+    audio unchanged." $0.08 a second on fal and the source billed the same, $0.16 on Higgsfield,
+    Venice's own quote on Venice.
   - **extend**: adds 3 to 10 seconds to the end of the video (a length, or auto), prompt only,
     up to 30 seconds in all. A video it made itself continues from its session on Google.
     HappyWan, on fal, Venice or a Higgsfield API key, adds 2 to 45 seconds (auto on fal
     only) and the new part comes back on its own, as its own take: drag it to the timeline
-    behind the source.
+    behind the source. Muse Video 2 does the same on the same three: 4 to 30 seconds more after a
+    source of 4 to 30. Call the source "the previous video" and say what happens next.
   - **lip-sync**: re-times the mouths to a voice, no words. When the voice and video lengths
     differ: cut off, loop, bounce, silence or remap.
-  - **re-gen** (Seedance, MAGI-2, HappyWan): the source rides as `@video1` with the full reference suite around
+  - **re-gen** (Seedance, MAGI-2, HappyWan, Muse Video 2): the source rides as `@video1` with the full reference suite around
     it: image refs, extra videos, audio windows, plus output duration / resolution / aspect
     (up to 1080p on Seedance 2.5). Runs on fal or on your Higgsfield Bridge login (Seedance 2 / 2.5).
     MAGI-2 re-gens on Sand AI, your Higgsfield login or a Higgsfield API key: the source rides
     as a video reference, the dials show MAGI-2's own lengths, size and aspects, and the window
-    still takes up to 15 seconds. No rewrite switch there. HappyWan re-gens the same way, on
-    fal, Venice, a Higgsfield API key or your Higgsfield login.
+    still takes up to 15 seconds. No rewrite switch there. HappyWan and Muse Video 2 re-gen
+    the same way, on fal, Venice, a Higgsfield API key or your Higgsfield login.
 - **The bar** under the picture shows the video's frames with play, mute and timecode on one
   row; the window's brackets stay dim until it is trimmed.
 - **Every generation is a take card** in the **takes** sidebar (the Image Editor's grammar).
@@ -1750,6 +1872,6 @@ Ctrl on a flush edge = rolling trim. All suppressed while typing in a field.
 Unsigned installers; macOS has no auto-update. Seedance 2.5 is token-billed, so its price is
 an estimate that assumes 16:9. ModelArk video refs aren't wired; Higgsfield's developer API has
 no Seedance engine yet (the Bridge login does). MAGI-2 is not proven live yet on any of its
-three ways, has no edit, extend or lip-sync, and a Sand AI job cannot be cancelled. HappyWan is proven on the Higgsfield login only: fal, Venice and the Higgsfield key await a first take. Video edits (EDIT mode) come back fixed at 720p / 16:9 / 24fps and window sources
+three ways, has no edit, extend or lip-sync, and a Sand AI job cannot be cancelled. HappyWan is proven on the Higgsfield login only: fal, Venice and the Higgsfield key await a first take. Muse Video 2 has one landed clip, on a Higgsfield login; fal, Venice, the Higgsfield key and every Muse edit and extend await a first take. Video edits (EDIT mode) come back fixed at 720p / 16:9 / 24fps and window sources
 longer than 10s. Waiting queue jobs don't auto-resume after a quit (they persist and offer a
 re-queue; a render already sent to the supplier is rescued).
