@@ -8,7 +8,12 @@
 > expand only when the user asks. The user may be mid-task inside the app. Prefer "click X,
 > then Y" over theory.
 
-*Covers Video Dancer v0.58.0 (2026-12-24).*
+*Covers Video Dancer v0.59.0 (2026-12-25).*
+
+## New in 0.59.0
+
+- Phone preview: the Timeline Monitor plays live on a phone on the same Wi-Fi, picture and sound. Press the phone button on the Monitor and scan the code with the phone's camera. The phone follows as you play, scrub and cut. It can only watch, and nothing is exported or uploaded.
+- Co-Director on a Claude Code login: a message sends what changed since the last one, not the whole project again, and a long conversation starts over before Claude Code has to shrink it.
 
 ## New in 0.58.0
 

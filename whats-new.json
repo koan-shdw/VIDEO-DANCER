@@ -2,6 +2,14 @@
  "app": "Video Dancer",
  "versions": [
   {
+   "v": "0.59.0",
+   "date": "2026-12-25",
+   "lines": [
+    "Phone preview: the Timeline Monitor plays live on a phone on the same Wi-Fi, picture and sound. Press the phone button on the Monitor and scan the code with the phone's camera. The phone follows as you play, scrub and cut. It can only watch, and nothing is exported or uploaded.",
+    "Co-Director on a Claude Code login: a message sends what changed since the last one, not the whole project again, and a long conversation starts over before Claude Code has to shrink it."
+   ]
+  },
+  {
    "v": "0.58.0",
    "date": "2026-12-24",
    "lines": [

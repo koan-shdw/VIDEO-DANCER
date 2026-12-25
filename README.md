@@ -733,6 +733,11 @@ Turn the timeline into a finished MP4. Full re-encode, music mix, and storyboard
 
 ---
 
+## New in 0.59.0
+
+- Phone preview: the Timeline Monitor plays live on a phone on the same Wi-Fi, picture and sound. Press the phone button on the Monitor and scan the code with the phone's camera. The phone follows as you play, scrub and cut. It can only watch, and nothing is exported or uploaded.
+- Co-Director on a Claude Code login: a message sends what changed since the last one, not the whole project again, and a long conversation starts over before Claude Code has to shrink it.
+
 ## New in 0.58.0
 
 - Model settings: one card on every panel that makes or edits. Clip Gen, the Video Editor, Image Gen, Image Edit, Sheet Gen, Score, Voice, Sound FX and Enhance show the same settings in the same order, and only what the picked model has. A setting the model decides is plain words, one it can't do turns amber and says why, and the folded card reads as one line.
