@@ -2,6 +2,26 @@
  "app": "Video Dancer",
  "versions": [
   {
+   "v": "0.60.0",
+   "date": "2026-12-27",
+   "lines": [
+    "One look across the app: every panel draws its buttons, switches, tabs, cards and menus from one shared set. A panel has one filled button for its main action, a switch that is on shows the tint, and a control that can't be used fades the same way everywhere.",
+    "Sliders: one slider across the app, in the app's amber. Hold Shift for fine steps and double-click to reset.",
+    "Co-Director: the moods row over the text box. The moods button, the names of the moods that are on, and what they add to every message in tokens. manage… opens the mood window: every mood is a card with its switch, a card opens the mood's page to read, change and save it, and community moods install from the same window.",
+    "Co-Director: Hyperkinetic, the action director. A switch on the moods row. On, it writes fights and fast action by the Hyperkinetic guide, on whichever video model the clip uses.",
+    "Co-Director: send now. A message sent while it works waits on a QUEUED card. send now on the card, or Ctrl+Enter in the text box, stops the reply and sends everything waiting at once. What the reply already wrote into the project stays, and the conversation carries on.",
+    "Co-Director: render and cold read are two switches on the panel's title bar. One bar under Talk holds type, the model and reading aloud.",
+    "Co-Director: the pictures in front are the ones the exchange going on now names, reads, writes or puts on the Screen.",
+    "Bin: add a clip or a take to a timeline. Right-click → add to timeline, a new one or one that exists, or drag it onto a timeline's tile. A timeline copies and pastes as its duplicate, with Ctrl+C and Ctrl+V too.",
+    "Effects: a switch on every effect's row. Off keeps the effect and its settings and draws nothing, on the Monitor and in the export.",
+    "Effects and Colour: updating a saved effect stack or a colour preset updates every block and colour that came from it, on every timeline of the project. One you changed on its own since keeps what it has.",
+    "Watched: double-click a tile to open it in the Image Editor. Right-click is its menu: tag for Co-Director, edit, open in, reveal file, make image gen from it, send to Co-Director, import to Library and make clip. With several picked it acts on all of them.",
+    "Image Gen: one local render at a time. Generate pressed while a local render runs joins the queue and starts when that one ends.",
+    "Clip Gen: in image-to-video the start and end frames are the same cards as reference pictures.",
+    "Bin, Library and Watched: bigger folder and filter chips."
+   ]
+  },
+  {
    "v": "0.59.0",
    "date": "2026-12-25",
    "lines": [
@@ -11,7 +31,7 @@
   },
   {
    "v": "0.58.0",
-   "date": "2026-12-24",
+   "date": "2026-12-23",
    "lines": [
     "Model settings: one card on every panel that makes or edits. Clip Gen, the Video Editor, Image Gen, Image Edit, Sheet Gen, Score, Voice, Sound FX and Enhance show the same settings in the same order, and only what the picked model has. A setting the model decides is plain words, one it can't do turns amber and says why, and the folded card reads as one line.",
     "Muse Video 2: Meta's video model in Clip Gen and the Video Editor, on fal, Venice, a Higgsfield API key or your Higgsfield login. 4 to 30 seconds at 720p, always with sound, with up to 20 pictures, 5 videos and 5 sounds as references.",

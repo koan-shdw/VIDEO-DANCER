@@ -8,7 +8,24 @@
 > expand only when the user asks. The user may be mid-task inside the app. Prefer "click X,
 > then Y" over theory.
 
-*Covers Video Dancer v0.59.0 (2026-12-25).*
+*Covers Video Dancer v0.60.0 (2026-12-27).*
+
+## New in 0.60.0
+
+- One look across the app: every panel draws its buttons, switches, tabs, cards and menus from one shared set. A panel has one filled button for its main action, a switch that is on shows the tint, and a control that can't be used fades the same way everywhere.
+- Sliders: one slider across the app, in the app's amber. Hold Shift for fine steps and double-click to reset.
+- Co-Director: the moods row over the text box. The moods button, the names of the moods that are on, and what they add to every message in tokens. manage… opens the mood window: every mood is a card with its switch, a card opens the mood's page to read, change and save it, and community moods install from the same window.
+- Co-Director: Hyperkinetic, the action director. A switch on the moods row. On, it writes fights and fast action by the Hyperkinetic guide, on whichever video model the clip uses.
+- Co-Director: send now. A message sent while it works waits on a QUEUED card. send now on the card, or Ctrl+Enter in the text box, stops the reply and sends everything waiting at once. What the reply already wrote into the project stays, and the conversation carries on.
+- Co-Director: render and cold read are two switches on the panel's title bar. One bar under Talk holds type, the model and reading aloud.
+- Co-Director: the pictures in front are the ones the exchange going on now names, reads, writes or puts on the Screen.
+- Bin: add a clip or a take to a timeline. Right-click → add to timeline, a new one or one that exists, or drag it onto a timeline's tile. A timeline copies and pastes as its duplicate, with Ctrl+C and Ctrl+V too.
+- Effects: a switch on every effect's row. Off keeps the effect and its settings and draws nothing, on the Monitor and in the export.
+- Effects and Colour: updating a saved effect stack or a colour preset updates every block and colour that came from it, on every timeline of the project. One you changed on its own since keeps what it has.
+- Watched: double-click a tile to open it in the Image Editor. Right-click is its menu: tag for Co-Director, edit, open in, reveal file, make image gen from it, send to Co-Director, import to Library and make clip. With several picked it acts on all of them.
+- Image Gen: one local render at a time. Generate pressed while a local render runs joins the queue and starts when that one ends.
+- Clip Gen: in image-to-video the start and end frames are the same cards as reference pictures.
+- Bin, Library and Watched: bigger folder and filter chips.
 
 ## New in 0.59.0
 
@@ -1384,8 +1401,8 @@ tinted until accepted as keep-or-revert cards. Every write is undoable.
 - **The window**: one panel for the whole conversation. The head names what is happening (speaking,
   listening, working, waiting for you). The last exchange is at reading size at the bottom, just
   above the text box, with the chat so far filling the height above it: scroll up for more,
-  **back to now** returns. A reply taller than the panel opens at its first line. Under it are the text box, the **Talk
-  bar**, and one row with the model and rules chips and the playback. **⋯** in the head holds type size (kept apart
+  **back to now** returns. A reply taller than the panel opens at its first line. Under it are the moods row, the text box, the **Talk
+  bar**, and one bar with type, the model (**answers**) and reading aloud (**reads aloud**). **⋯** in the head holds type size (kept apart
   for docked and expanded), compact, wrap up into the brief, ask, voice and microphone, connections
   and clear conversation.
 - **Talk**: the amber Talk bar, one gesture with no setting. **Tap** it and it records, your words
@@ -1396,10 +1413,8 @@ tinted until accepted as keep-or-revert cards. Every write is undoable.
   unsent; Enter sends at once; Esc throws the recording away. A recording in which nothing was
   said sends nothing. Right-click the bar for the microphone and language. It listens through
   your ElevenLabs key.
-- **Read along**: with **speak on** each reply is read aloud in a local Kokoro voice (install it
-  once, from Models or Settings › Voice), and the piece being read is lit in the text while the
-  words already read dim. The playback row has pause, skip, play again, speak on or off and the
-  speed. ▶ under any reply reads that one.
+- **Send now**: a message sent while it works waits on a QUEUED card and goes when the reply ends. **send now** on the card, or **Ctrl+Enter** in the text box, stops the reply and sends everything waiting at once. What the reply already wrote into the project stays, and the conversation carries on from there.
+- **Read along**: with **speak on** each reply is read aloud in a local Kokoro voice, and the piece being read is lit in the text. **Reads aloud**, in the bar under Talk, holds speak, the speed, play again and skip (pause and skip while a reply is read). ▶ under any reply reads that one. Install the voice once, from Models or Settings › Voice.
 - **The pictures with the words**: the images a reply names or you attached, the take on the
   screen, new stills and the takes of a clip it names sit with the reply; the one being read about
   lights up. Click one to see it large inside the panel: ← → step through, **compare** puts two
@@ -1444,14 +1459,12 @@ tinted until accepted as keep-or-revert cards. Every write is undoable.
   Image Gen it can fill A and B when it makes the card; the refs switch goes on with them. A take
   from Image Gen or a result from the Image Editor can be the next reference: it is saved to the
   Library first.
-- **Models**: the model chip under the text box names the model in use and opens the model and
+- **Models**: the model chip under Talk (**answers**) names the model in use and opens the model and
   account card. Settings lists every bridge model: Fable 5.1 (the bridge default), Opus 5.6, Sonnet 5.6,
   Opus 5.5, Sonnet 5.5, Fable 5, Opus 5, Sonnet 5, Haiku 4.5; the API lane lists the same nine
   with Sonnet 5.6 recommended. Opus 5.6 and Sonnet 5.6 need Claude Code 2.1.354 or newer on the
   bridge; on an API key, Opus 5.6 needs 30-day data retention on the Anthropic account.
-- **Rules**: the rules chip beside it says **renders on** or **renders off** in words, and opens
-  the render switch, cold read, INTENSITY and MOODS. A plan waiting for you has **go** and
-  **keep planning** buttons; go is the word GO, and renders still have to be switched on.
+- **Render and cold read**: two switches on the panel’s title bar, beside its name (their icons alone when the panel is narrow; the hover text says the rest). **render** lets it render after your GO. With **cold** on it reads the compiled prompt fresh before a render and flags what the model could get wrong. A plan waiting for you has **go** and **keep planning** buttons; go is the word GO, and renders still have to be switched on.
 - **Claude Code too old**: a model newer than the installed Claude Code gets a plain line in the
   chat with **update claude code**; it runs the update and sends the message again. Settings
   shows the same line, and whether Claude Code is logged in.
@@ -1460,7 +1473,7 @@ tinted until accepted as keep-or-revert cards. Every write is undoable.
   stay lean on a subscription's usage window. Sessions reset themselves cleanly when the log
   clears or the project, model, or guides change. The bridge loads its tools up front: no
   search round before the first write.
-- **The usage line**: beside the playback row, after every exchange: rounds, tokens read per round, tokens
+- **The usage line**: in the bar under Talk, after every exchange: rounds, tokens read per round, tokens
   written. Hover for the split (fresh against cached) and what the prompt was made of: guides,
   project state, history, message, images. The exact prompt of the last exchange is written to
   `codir-last-prompt.txt` in the app data folder (`%APPDATA%\vi-dancer` on Windows,
@@ -1476,25 +1489,11 @@ tinted until accepted as keep-or-revert cards. Every write is undoable.
   data folder, with a running summary in `codi/learning.json`; ask for a review and it proposes
   which ones become standing rules, saved into `guides/learned.md`. The project brief it reads
   each exchange carries your corrections word for word as well, so every lane sees them.
-- **Cold read**: with **cold read on** in the rules card, it reads the compiled prompt
-  fresh before a render and flags what the model could get wrong.
 - **Readable replies**: bold, lists, tables, headings and code boxes with a copy button, in the
   panel and the tether. The tool log groups each tool with a count; refusals show in
   red; its test stills sit under the check that made them.
-- **MOODS**: style briefs it puts on. The **⌃ MOODS** fold in the rules card lists the installed ones as chips: click = on for this session, right-click → pin =
-  this project, `#name` in a message = that message only. Two ship:
-  **HARDCORE ANIME** and **KUNG FU ACTION**. **+ new** has the Co-Director interview you and
-  write one; **⇪ add** takes any `.vmd`, a skill `.md`, or a two-file skill zip (they convert);
-  **⇩ share** saves one as a `.vmd` file for anyone. Typing a mood's trigger word with it off
-  shows a "matches, turn on?" chip. It sees every installed mood and can switch one on or off
-  when the work calls for it. A `.vmd` is plain
-  markdown with a small header (name, triggers, not-for, author) and two halves: how to
-  write, what to know. Settings → General has "your name on MOODS" for the credit.
-  **⇣ community** lists the shared MOODS with their makers; one click installs one. Right-click
-  a MOOD you made → **share to the community** (it asks for your name once if Settings has none).
-  MOOD names are outlines while off and turn yellow when on.
-- **INTENSITY**: a five-step meter in the rules card and on the Tether, how HARD it writes field text,
-  never how much. Click the lit step again for auto.
+- **MOODS**: style briefs it puts on. The moods row over the text box has the **moods** button, the names of the moods that are on, and what they add to every message in tokens. The button shows every mood as a button: click = on for this session, right-click → read · edit, this message only, pin to this project, export, share, delete. `#name` in a message = that message only. **manage…** opens the mood window: every mood a card with its switch; a card opens the mood’s page, where you read it, change it and save it. **+ new** makes one on a blank sheet or has the Co-Director interview you and write it; **⇪ install a file…** takes any `.vmd`, skill `.md` or two-file skill zip (a drop on the row does the same); **community** lists what other makers share. Two ship: HARDCORE ANIME and KUNG FU ACTION. It sees every installed mood and can switch one on or off when the work calls for it. A `.vmd` is plain markdown with a small header (name, triggers, not-for, author) and two halves: how to write, what to know. Settings → General has "your name on MOODS" for the credit.
+- **Hyperkinetic** (the action director): a switch on the moods row. On, it writes fights and fast action by the Hyperkinetic guide, on whichever video model the clip uses, and opens the guide’s index itself when it needs an entry. Off, it writes action the usual way. The guide and its index are two files; a copy of either in the app data’s `guides` folder takes the place of the built-in one, with no update needed.
 - **The Tether** (Shift+D): a small floating window on a string. Park it beside a field, a
   section title (PROMPT, SCENE, BEATS), a beat, a char sheet, a Library image or a Bin clip
   and that becomes "this one" for the Co-Director. Nearest wins as you drag; drag the **⌖**
