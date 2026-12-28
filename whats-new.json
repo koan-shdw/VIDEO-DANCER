@@ -2,6 +2,14 @@
  "app": "Video Dancer",
  "versions": [
   {
+   "v": "0.61.0",
+   "date": "2026-12-28",
+   "lines": [
+    "Drafts: a draft and its full version are one take. Click a draft take in Clip Gen and the Render button becomes Render Full Version With Kling; the same render sits at the top of the take's right-click. The full version takes the draft's place on that take, in the take list and on every timeline block that plays it.",
+    "Drafts: put back to draft, on the right-click of the take or of its timeline block, shows the draft again. The full version is kept, and the same row puts it back."
+   ]
+  },
+  {
    "v": "0.60.0",
    "date": "2026-12-27",
    "lines": [

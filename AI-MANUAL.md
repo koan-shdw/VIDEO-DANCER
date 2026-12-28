@@ -8,7 +8,12 @@
 > expand only when the user asks. The user may be mid-task inside the app. Prefer "click X,
 > then Y" over theory.
 
-*Covers Video Dancer v0.60.0 (2026-12-27).*
+*Covers Video Dancer v0.61.0 (2026-12-28).*
+
+## New in 0.61.0
+
+- Drafts: a draft and its full version are one take. Click a draft take in Clip Gen and the Render button becomes Render Full Version With Kling; the same render sits at the top of the take's right-click. The full version takes the draft's place on that take, in the take list and on every timeline block that plays it.
+- Drafts: put back to draft, on the right-click of the take or of its timeline block, shows the draft again. The full version is kept, and the same row puts it back.
 
 ## New in 0.60.0
 
@@ -934,8 +939,11 @@ pinned into every prompt.
   optional end frame). Structured YAML prompts. Seed supported.
 - **Seedance 2.5 (fal)**: up to 30 reference images, 10 videos and 10 audios (50 files in all),
   every integer duration 4–30 s or auto, 480p / 720p / 1080p. No seed input. Token-billed: the
-  $/s estimate assumes 16:9. A **draft** switch renders a cheap 480p draft first; **finish at
-  1080p** on a draft take renders the same video full size as a new take.
+  $/s estimate assumes 16:9. A **draft** switch renders a cheap 480p draft first; click a draft take
+  and press **Render Full Version**, or right-click it, to render the same video at 1080p. The
+  full version lands on the draft's own take (the take keeps its id): the take list and every
+  timeline block that plays it show the full version. **put back to draft**, on the take's or
+  the block's right-click, shows the draft again; the same row puts the full version back.
 - **Seedance 2 (ModelArk)**: image + audio refs, first/last frame, 10-bit 4K. No video refs yet,
   and no real human faces in reference images (their policy).
 - **Seedance 2.5 (ModelArk)**: the same lane for 2.5: native 30 s, 480p to 1080p, token-billed
@@ -1005,9 +1013,13 @@ pinned into every prompt.
   whole seconds (no auto), 480p or 1080p, 16:9, 9:16, 1:1, 4:3, 3:4, 21:9 or auto, its sound
   always made with the picture (no switch), no seed. Text-to-video (mode t2v) or i2v with an
   optional end frame. No reference pictures, videos or sounds, except on the Higgsfield Bridge
-  row. A **480p** take is a **draft**: **finish at 1080p** on the take (right-click) renders
-  the same video full size as a new take, within 14 days, on the account that made it, billed
-  again at the 1080p rate. The size dial and the **draft** switch are one choice here: 480p is
+  row. A **480p** take is a **draft**: click it and press **Render Full Version With Kling**, or
+  right-click it (**render T n full version at 1080p**, at the root of the menu), to render the
+  same video full size, within 14 days, on the account that made it, billed again at the 1080p
+  rate. The full version lands on the draft's own take (the take keeps its id): the take list
+  and every timeline block that plays it show the full version. **put back to draft**, on the
+  take's or the block's right-click, shows the draft again; the same row puts the full version
+  back. The size dial and the **draft** switch are one choice here: 480p is
   the draft, 1080p is not. Not proven live yet on any row.
 - **Kling 4.5 Preview (Kling Bridge)**: a Kling LOGIN (Bridge panel, §3), on your Kling plan's
   credits, no dollar estimate. A free Kling account gets 480p and 10 s; 1080p, longer clips
