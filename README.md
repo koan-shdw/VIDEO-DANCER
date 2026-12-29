@@ -734,6 +734,12 @@ Turn the timeline into a finished MP4. Full re-encode, music mix, and storyboard
 
 ---
 
+## New in 0.62.0
+
+- Phone preview: the code to scan shows over the Timeline Monitor's picture, as big as the room allows, and leaves when a phone joins. With a phone watching, the phone button opens a small box: each phone by name and for how long, add a phone, and stop sharing.
+- Phone preview: the phone's page names the project, the timeline and the block, with the time, the total, and live or paused. Under the picture are sound, full screen and an eye that leaves only the picture. When the connection drops, a card shows which part is down.
+- Timeline Monitor: cuts play clean. No frame from past a block's out-point shows at a cut, and a block cut in two plays straight through.
+
 ## New in 0.61.0
 
 - Drafts: a draft and its full version are one take. Click a draft take in Clip Gen and the Render button becomes Render Full Version With Kling; the same render sits at the top of the take's right-click. The full version takes the draft's place on that take, in the take list and on every timeline block that plays it.

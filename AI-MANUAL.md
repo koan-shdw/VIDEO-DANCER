@@ -8,7 +8,13 @@
 > expand only when the user asks. The user may be mid-task inside the app. Prefer "click X,
 > then Y" over theory.
 
-*Covers Video Dancer v0.61.0 (2026-12-28).*
+*Covers Video Dancer v0.62.0 (2026-12-29).*
+
+## New in 0.62.0
+
+- Phone preview: the code to scan shows over the Timeline Monitor's picture, as big as the room allows, and leaves when a phone joins. With a phone watching, the phone button opens a small box: each phone by name and for how long, add a phone, and stop sharing.
+- Phone preview: the phone's page names the project, the timeline and the block, with the time, the total, and live or paused. Under the picture are sound, full screen and an eye that leaves only the picture. When the connection drops, a card shows which part is down.
+- Timeline Monitor: cuts play clean. No frame from past a block's out-point shows at a cut, and a block cut in two plays straight through.
 
 ## New in 0.61.0
 
