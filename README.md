@@ -734,6 +734,15 @@ Turn the timeline into a finished MP4. Full re-encode, music mix, and storyboard
 
 ---
 
+## New in 0.63.0
+
+- Midjourney in Watched: log in to Midjourney in the Bridge and Watched gets a midjourney tab with your moodboards, creations, likes and folders, read only. A picture there acts as any Watched picture: tag, edit, make image gen, send to Co-Director, import, make clip. Midjourney doesn't like third party apps, and the Bridge says so before you log in: use at your own risk.
+- Watched: a tab row with numbers, as the Library and the Bin have. Several sources can be open at once, each in its own section, and ★ only is a switch in the chip row.
+- Co-Director: the brief is a page. The pencil swaps the conversation for it, or shows it beside the conversation in a wide panel. Each section is a card under its heading, and an outline jumps to a section. Every write is kept as a version: the history shows who wrote what and when, and any version can be read or used again. new shows beside the pencil when the Co-Director has written since you looked. Wrap up sits on the page.
+- Effects: stacked colours are named by place, colour 1, colour 2. Open on a row shows that colour in the Colour panel, the row that is open stays lit, and a colour made from a preset names it.
+- Bin: a new timeline, clip, sheet or any other new card lands in the folder that is open. One undo takes it away again.
+- Sheet Gen: your own medium is typed in the medium's own cell.
+
 ## New in 0.62.0
 
 - Phone preview: the code to scan shows over the Timeline Monitor's picture, as big as the room allows, and leaves when a phone joins. With a phone watching, the phone button opens a small box: each phone by name and for how long, add a phone, and stop sharing.
