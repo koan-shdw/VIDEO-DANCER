@@ -8,7 +8,11 @@
 > expand only when the user asks. The user may be mid-task inside the app. Prefer "click X,
 > then Y" over theory.
 
-*Covers Video Dancer v0.63.0 (2026-12-30).*
+*Covers Video Dancer v0.64.0 (2026-12-31).*
+
+## New in 0.64.0
+
+- Co-Director: its instructions are improved all round, with new skills and an updated prompt engine.
 
 ## New in 0.63.0
 
@@ -1506,10 +1510,13 @@ tinted until accepted as keep-or-revert cards. Every write is undoable.
   `codir-last-prompt.txt` in the app data folder (`%APPDATA%\vi-dancer` on Windows,
   `~/Library/Application Support/vi-dancer` on a Mac; `VIDEO_DANCER_DATA_DIR` moves it), so you
   can read what it read.
-- **Its guides**: eight markdown files with load toggles (Settings → Co-Director): who it is and
-  how it works, operations (the procedure and reply shapes), library (prompting knowledge per
-  engine), gaffer (camera, action and effects), previs, ideas (the idea engine for loose ideas),
-  fail (the misreads it checks before you pay) and learning. Fork them, tune them, feed it your
+- **Its guides**: twelve markdown files with load toggles (Settings → Co-Director), one per part
+  of the app or per job: codi (who it is and how it works), app (the project and its tools),
+  prompt (how a video model reads), clip (writing a clip and checking it), failures (the misreads
+  it checks before you pay), engines (notes per model family), image, sheets, previs, ideas (the
+  idea engine for loose ideas), reels (carrying on between clips) and learning. A copy you made
+  of an older guide moves to `guides/old-set-2026-12-31` at the first start, so the new text
+  loads; nothing is deleted. Fork them, tune them, feed it your
   own rules. It saves a new rule only when told to save; those rules live in their own file
   (`guides/learned.md`), never a fork of the instructions, so every app update reaches them.
 - **It learns from corrections**: a correction is logged to `codi/corrections.jsonl` in the app
@@ -1519,7 +1526,7 @@ tinted until accepted as keep-or-revert cards. Every write is undoable.
 - **Readable replies**: bold, lists, tables, headings and code boxes with a copy button, in the
   panel and the tether. The tool log groups each tool with a count; refusals show in
   red; its test stills sit under the check that made them.
-- **MOODS**: style briefs it puts on. The moods row over the text box has the **moods** button, the names of the moods that are on, and what they add to every message in tokens. The button shows every mood as a button: click = on for this session, right-click → read · edit, this message only, pin to this project, export, share, delete. `#name` in a message = that message only. **manage…** opens the mood window: every mood a card with its switch; a card opens the mood’s page, where you read it, change it and save it. **+ new** makes one on a blank sheet or has the Co-Director interview you and write it; **⇪ install a file…** takes any `.vmd`, skill `.md` or two-file skill zip (a drop on the row does the same); **community** lists what other makers share. Two ship: HARDCORE ANIME and KUNG FU ACTION. It sees every installed mood and can switch one on or off when the work calls for it. A `.vmd` is plain markdown with a small header (name, triggers, not-for, author) and two halves: how to write, what to know. Settings → General has "your name on MOODS" for the credit.
+- **MOODS**: style briefs it puts on. The moods row over the text box has the **moods** button, the names of the moods that are on, and what they add to every message in tokens. The button shows every mood as a button: click = on for this session, right-click → read · edit, this message only, pin to this project, export, share, delete. `#name` in a message = that message only. **manage…** opens the mood window: every mood a card with its switch; a card opens the mood’s page, where you read it, change it and save it. **+ new** makes one on a blank sheet or has the Co-Director interview you and write it; **⇪ install a file…** takes any `.vmd`, skill `.md` or two-file skill zip (a drop on the row does the same); **community** lists what other makers share. One ships: KUNG FU ACTION. It sees every installed mood and can switch one on or off when the work calls for it. A `.vmd` is plain markdown with a small header (name, triggers, not-for, author) and two halves: how to write, what to know. Settings → General has "your name on MOODS" for the credit.
 - **Hyperkinetic** (the action director): a switch on the moods row. On, it writes fights and fast action by the Hyperkinetic guide, on whichever video model the clip uses, and opens the guide’s index itself when it needs an entry. Off, it writes action the usual way. The guide and its index are two files; a copy of either in the app data’s `guides` folder takes the place of the built-in one, with no update needed.
 - **The Tether** (Shift+D): a small floating window on a string. Park it beside a field, a
   section title (PROMPT, SCENE, BEATS), a beat, a char sheet, a Library image or a Bin clip
