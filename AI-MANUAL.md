@@ -8,7 +8,21 @@
 > expand only when the user asks. The user may be mid-task inside the app. Prefer "click X,
 > then Y" over theory.
 
-*Covers Video Dancer v0.64.0 (2026-12-31).*
+*Covers Video Dancer v0.65.0 (2027-01-02).*
+
+## New in 0.65.0
+
+- Export: a timeline exports as it stood when you pressed export. Keep editing while it works: the edit lands in the next export, and this one carries on. Export all takes every timeline as it stood at the press.
+- Character sheets: a character is made in one place. Its sheet holds the hero image, turnaround, card, voice and expressions, one step each. In the Library, right-click an image and make character sheet.
+- Character sheets: the voice comes from a recording booth, a 15 second plate with sound whose lines are its beats. Use as voice on a take cuts its sound into the sheet's voice.
+- Prompts: select words in any prompt box, right-click and write another version. The old words stay with that spot, underlined with dots. Its right-click lists the versions, and Alt+Up and Alt+Down step through them.
+- Prompts: A- and A+ on the long prompt boxes set one type size for every prompt box.
+- Image Gen: the takes of one render join into one group, and a stack button folds them into one card.
+- Guide files: Edit in Settings opens a guide inside the app, section by section. A guide you wrote in keeps your changes when an app update changes it, and shows both where they meet. Every version is kept.
+- Co-Director: go and no buttons sit under a reply that asks for your go.
+- Co-Director: a picture comes up only when the talk names that clip or image gen.
+- Library: what comes in lands in the folder that is open.
+- Bin and Library: a dragged card lands in front of a card or behind it, by the half you let go over.
 
 ## New in 0.64.0
 
@@ -1516,8 +1530,16 @@ tinted until accepted as keep-or-revert cards. Every write is undoable.
   it checks before you pay), engines (notes per model family), image, sheets, previs, ideas (the
   idea engine for loose ideas), reels (carrying on between clips) and learning. A copy you made
   of an older guide moves to `guides/old-set-2026-12-31` at the first start, so the new text
-  loads; nothing is deleted. Fork them, tune them, feed it your
-  own rules. It saves a new rule only when told to save; those rules live in their own file
+  loads; nothing is deleted. **Edit** opens a guide in the app (the Co-Director's ⋯ menu has
+  **guide files…** for the list): it reads as its sections, each with its own **edit**, and
+  **+ section** adds one of yours. A guide you wrote in is your version (`guides/<name>.md`,
+  the text in use), and an app update is still written into it around your changes: what you
+  did not touch is the update's, marked in the app's colour; where you and the update changed
+  the same part, your text stays in use and the page shows both, with **keep mine** and
+  **take the update's**. The **history** tab keeps every version (yours, the Co-Director's,
+  the app's) and any of them can be used again; **revert**, per section or for the whole
+  guide, goes back to the app's text. It saves a new rule only when told to save; those
+  rules live in their own file
   (`guides/learned.md`), never a fork of the instructions, so every app update reaches them.
 - **It learns from corrections**: a correction is logged to `codi/corrections.jsonl` in the app
   data folder, with a running summary in `codi/learning.json`; ask for a review and it proposes

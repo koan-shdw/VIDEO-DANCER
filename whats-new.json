@@ -2,6 +2,23 @@
  "app": "Video Dancer",
  "versions": [
   {
+   "v": "0.65.0",
+   "date": "2027-01-02",
+   "lines": [
+    "Export: a timeline exports as it stood when you pressed export. Keep editing while it works: the edit lands in the next export, and this one carries on. Export all takes every timeline as it stood at the press.",
+    "Character sheets: a character is made in one place. Its sheet holds the hero image, turnaround, card, voice and expressions, one step each. In the Library, right-click an image and make character sheet.",
+    "Character sheets: the voice comes from a recording booth, a 15 second plate with sound whose lines are its beats. Use as voice on a take cuts its sound into the sheet's voice.",
+    "Prompts: select words in any prompt box, right-click and write another version. The old words stay with that spot, underlined with dots. Its right-click lists the versions, and Alt+Up and Alt+Down step through them.",
+    "Prompts: A- and A+ on the long prompt boxes set one type size for every prompt box.",
+    "Image Gen: the takes of one render join into one group, and a stack button folds them into one card.",
+    "Guide files: Edit in Settings opens a guide inside the app, section by section. A guide you wrote in keeps your changes when an app update changes it, and shows both where they meet. Every version is kept.",
+    "Co-Director: go and no buttons sit under a reply that asks for your go.",
+    "Co-Director: a picture comes up only when the talk names that clip or image gen.",
+    "Library: what comes in lands in the folder that is open.",
+    "Bin and Library: a dragged card lands in front of a card or behind it, by the half you let go over."
+   ]
+  },
+  {
    "v": "0.64.0",
    "date": "2026-12-31",
    "lines": [

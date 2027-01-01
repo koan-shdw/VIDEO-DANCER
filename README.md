@@ -411,7 +411,7 @@ requests cancellation of running jobs and keeps completed files.
 - **Two engines**: your Anthropic API key by default, or (Settings → Co-Director) a **Claude Code bridge** that drives your own installed Claude Code through your subscription login. The bridge loads its tools up front, so no search round before the first write.
 - **Pick the model**: the bridge offers Fable 5.1 (its default), Opus 5.6, Sonnet 5.6, Opus 5.5, Sonnet 5.5, Fable 5, Opus 5, Sonnet 5 and Haiku 4.5 in Settings; the API lane lists the same nine with Sonnet 5.6 recommended. The model chip under Talk (**answers**) names the model in use and opens the model and account card. Opus 5.6 and Sonnet 5.6 need Claude Code 2.1.354 or newer on the bridge. If your Claude Code is too old for a model, the chat says so and **update claude code** runs the update and sends your message again. Settings shows whether Claude Code is logged in, and an expired login is named in plain words.
 - **It shows what it read**: in the bar under Talk, after every exchange: rounds, tokens read per round, tokens written. Hover for the split (fresh against cached) and what the prompt was made of. The exact prompt lands in `codir-last-prompt.txt` in the app data folder.
-- **Its guides**: twelve markdown files with load toggles (Settings → Co-Director), one per part of the app or per job: codi (who it is and how it works), app (the project and its tools), prompt (how a video model reads), clip (writing a clip and checking it), failures (the misreads it checks before you pay), engines (notes per model family), image, sheets, previs, ideas (the idea engine for loose ideas), reels (carrying on between clips) and learning. A copy you made of an older guide moves to `guides/old-set-2026-12-31` at the first start, so the new text loads; nothing is deleted. Fork them, tune them, feed it your own rules. It saves a rule only when you say save; those rules live in their own file, so every update reaches its instructions.
+- **Its guides**: twelve markdown files with load toggles (Settings → Co-Director), one per part of the app or per job: codi (who it is and how it works), app (the project and its tools), prompt (how a video model reads), clip (writing a clip and checking it), failures (the misreads it checks before you pay), engines (notes per model family), image, sheets, previs, ideas (the idea engine for loose ideas), reels (carrying on between clips) and learning. A copy you made of an older guide moves to `guides/old-set-2026-12-31` at the first start, so the new text loads; nothing is deleted. **Edit** opens a guide in the app (the Co-Director's ⋯ menu has **guide files…** for the list): read it by section, write in any section, add sections of your own. A guide you wrote in is your version, and an app update is still written into it around your changes, marked so you can see what it wrote. Where you and an update changed the same part, your text stays in use and the page shows both, with **keep mine** and **take the update's**. Every version is kept and any of them can be used again; **Revert** goes back to the app's text. It saves a rule only when you say save; those rules live in their own file, so every update reaches its instructions.
 - **It learns from corrections**: every correction goes in a dated log; ask for a review and it proposes which ones become standing rules.
 - **Render and cold read**: two switches on the panel’s title bar, beside its name (their icons alone when the panel is narrow; the hover text says the rest). **render** lets it render after your GO. With **cold** on it reads the compiled prompt fresh before a render and flags what the model could get wrong.
 - **Readable replies**: bold, lists, tables, headings and code boxes with a copy button, in the panel and the tether. The tool log groups each tool with a count; refusals show in red; its test stills sit under the check that made them.
@@ -733,6 +733,20 @@ Turn the timeline into a finished MP4. Full re-encode, music mix, and storyboard
 - **Timeline settings**: rename the timeline and set its aspect (16:9, 9:16, 1:1, 4:3, 3:4, or 21:9), with a clip count and total duration.
 
 ---
+
+## New in 0.65.0
+
+- Export: a timeline exports as it stood when you pressed export. Keep editing while it works: the edit lands in the next export, and this one carries on. Export all takes every timeline as it stood at the press.
+- Character sheets: a character is made in one place. Its sheet holds the hero image, turnaround, card, voice and expressions, one step each. In the Library, right-click an image and make character sheet.
+- Character sheets: the voice comes from a recording booth, a 15 second plate with sound whose lines are its beats. Use as voice on a take cuts its sound into the sheet's voice.
+- Prompts: select words in any prompt box, right-click and write another version. The old words stay with that spot, underlined with dots. Its right-click lists the versions, and Alt+Up and Alt+Down step through them.
+- Prompts: A- and A+ on the long prompt boxes set one type size for every prompt box.
+- Image Gen: the takes of one render join into one group, and a stack button folds them into one card.
+- Guide files: Edit in Settings opens a guide inside the app, section by section. A guide you wrote in keeps your changes when an app update changes it, and shows both where they meet. Every version is kept.
+- Co-Director: go and no buttons sit under a reply that asks for your go.
+- Co-Director: a picture comes up only when the talk names that clip or image gen.
+- Library: what comes in lands in the folder that is open.
+- Bin and Library: a dragged card lands in front of a card or behind it, by the half you let go over.
 
 ## New in 0.64.0
 
